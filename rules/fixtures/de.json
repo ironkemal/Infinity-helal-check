@@ -633,16 +633,16 @@
     "id": "de-schellack",
     "lang": "de",
     "synthetic": true,
-    "note": "Sentetik örnek, gerçek ürün değil",
+    "note": "Sentetik örnek, gerçek ürün değil; 2026.12.13-4: E904 mezhep/otorite ihtilafı nedeniyle varsayılan şüpheli",
     "input": {
       "ingredientsText": "Zutaten: Zucker, Kakaomasse, Überzugsmittel: Schellack."
     },
     "expected": {
-      "status": "temiz_gorunuyor",
+      "status": "supheli",
       "mustInclude": [
         {
           "ruleId": "e904-schellack",
-          "status": "bilgi"
+          "status": "supheli"
         }
       ]
     }
@@ -1500,6 +1500,832 @@
       ],
       "mustNotInclude": [
         "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-prosciutto-pancetta",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Pizzateig, Tomaten, Prosciutto, Pancetta, Käse."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-fleischwaren",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-mortadella-gefluegel",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mortadella (Geflügel), Salz, Gewürze."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-wurst-typisch",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "domuz-schwein"
+      ]
+    }
+  },
+  {
+    "id": "de-bratwurst-halal-rind",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Bratwurst (Rind, halal), Salz, Gewürze."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-wurst-typisch",
+          "status": "temiz"
+        }
+      ],
+      "mustNotInclude": [
+        "domuz-schwein"
+      ]
+    }
+  },
+  {
+    "id": "de-blutwurst",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Blutwurst, Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "blut",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rotweinessig-kein-weinfund",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Madhab Hanefi (Varsayılan): Şarap sirkesi bilgi. Yanlış pozitif tuzağı: Rotwein im Wort",
+    "input": {
+      "ingredientsText": "Zutaten: Gurken, Rotweinessig, Salz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-weinessig-safii",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Şafii'de şarap sirkesi görüş ayrılığı -> şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Gurken, Weinessig, Salz."
+    },
+    "settings": {
+      "madhab": "safii",
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-balsamico-hanbeli",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Balsamico şarap sirkesi içerir, Hanbeli'de şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Salat, Aceto Balsamico di Modena, Öl."
+    },
+    "settings": {
+      "madhab": "hanbeli"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-r2-garnelen-safii",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Şafii'de karides helal",
+    "input": {
+      "ingredientsText": "Zutaten: Garnelen, Reis, Salz."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "garnele",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-r2-garnelen-hanefi",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Hanefi'de karides ihtilaflı -> şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Garnelen, Reis, Salz."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "garnele",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-krabben-hanefi",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Hanefi: balık olmayan deniz hayvanı -> şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Nordseekrabben, Mayonnaise, Salz."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "krebstiere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-krabben-maliki",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Maliki'de yengeç/karides genelde helal",
+    "input": {
+      "ingredientsText": "Zutaten: Nordseekrabben, Mayonnaise, Salz."
+    },
+    "settings": {
+      "madhab": "maliki"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "krebstiere",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-muscheln-hanefi",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Hanefi'de midye şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Miesmuscheln, Salz, Petersilie."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "weichtiere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-tintenfisch-safii",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Şafii'de kalamar/mürekkep balığı helal",
+    "input": {
+      "ingredientsText": "Zutaten: Tintenfisch, Olivenöl, Knoblauch."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "weichtiere",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-muschelnudeln-falsch-positiv",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yanlış pozitif tuzağı: Nudelform",
+    "input": {
+      "ingredientsText": "Zutaten: Muschelnudeln aus Hartweizengrieß, Wasser."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "weichtiere"
+      ]
+    }
+  },
+  {
+    "id": "de-austernpilz-falsch-positiv",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yanlış pozitif tuzağı: Pilz",
+    "input": {
+      "ingredientsText": "Zutaten: Austernpilze, Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "weichtiere"
+      ]
+    }
+  },
+  {
+    "id": "de-aal-maliki",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yılan balığı Maliki'de ihtilaflı",
+    "input": {
+      "ingredientsText": "Zutaten: Aal (geräuchert), Salz."
+    },
+    "settings": {
+      "madhab": "maliki"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aal",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-indigokarmin-kein-karmin",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yanlış pozitif tuzağı: E132 sentetik mavi boya",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Farbstoff: Indigokarmin."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "e120-karmin"
+      ]
+    }
+  },
+  {
+    "id": "de-cochenillerot-a-synthetisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yanlış pozitif tuzağı: E124 sentetik azo boyası",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Farbstoff: Cochenillerot A (E124)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "e120-karmin"
+      ]
+    }
+  },
+  {
+    "id": "de-karminsaeure-haram",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; karmin: çoğunlukla haram (Maliki hariç)",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Farbstoff: Karminsäure."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-lecithin-tierisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Lecithin (tierisch)."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e322-lecithin",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-lecithin-soja-ohne-emulgatorwort",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kakaomasse, Zucker, Sojalecithin."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e322-lecithin",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-emulgator-sorbitan",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Emulgator: Sorbitantristearat."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e491-495-sorbitan",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-polysorbat-80",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; önceki istisna kalkanı (emulgator: polysorbat) E430-436 kuralını yutuyordu, kalkan kaldırıldı",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Emulgator: Polysorbat 80."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e430-436-polysorbate",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-r2-cystein-synthetisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, L-Cystein (synthetisch)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e920-cystein",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-cystein-unbestimmt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Mehlbehandlungsmittel: E920."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e920-cystein",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-sojasauce-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; soya sosu: doğal fermantasyon alkolü, sıkı modda şüpheli",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Sojabohnen, Weizen, Salz, Sojasauce."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "sojasauce",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-sojasauce-locker",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Reis, Sojasauce."
+    },
+    "settings": {
+      "strict": false
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "sojasauce",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-kombucha",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kombucha (fermentierter Tee), Zucker."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kombucha",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-kefir-info",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Milch, Kefirkulturen."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kefir",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-grillenmehl",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Grillenmehl (Hausgrille)."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "insekten",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-heuschrecke-info",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; çekirge dört mezhepte helal",
+    "input": {
+      "ingredientsText": "Zutaten: Reis, Wanderheuschrecke (Pulver)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "heuschrecke",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "insekten"
+      ]
+    }
+  },
+  {
+    "id": "de-armagnac-aroma",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Armagnac-Aroma."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-getraenke-weitere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-wermut-haram",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Wermut, Zucker."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-getraenke-weitere",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-kalberlab",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Milch, Salz, Kälberlab."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "lab-tierisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-chymosin-mikrobiell",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Milch, Salz, mikrobielles Chymosin."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "lab-tierisch",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-vitamin-d3-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Maltodextrin, Vitamin D3 (Cholecalciferol)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "vitamin-d3",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-gelatine-ersatz-pflanzlich",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Gelatine-Ersatz (pflanzlich), Säuerungsmittel: Citronensäure."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-leber-rind",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Leber (Rind), Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "innereien",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-lebertran-fisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; yanlış pozitif tuzağı: Lebertran = balık yağı",
+    "input": {
+      "ingredientsText": "Zutaten: Fischöl (Lebertran), Vitamin E."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "innereien"
+      ]
+    }
+  },
+  {
+    "id": "de-pferdefleisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Pferdefleisch, Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "pferdefleisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-pflanzenkohle-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Farbstoff: Pflanzenkohle (E153)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e153-pflanzenkohle",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-bienenwachs-info",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Überzugsmittel: Bienenwachs (E901)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e901-bienenwachs",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-lanolin-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kaubonbon, Überzugsmittel: Lanolin (E913)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e913-lanolin",
+          "status": "supheli"
+        }
       ]
     }
   }

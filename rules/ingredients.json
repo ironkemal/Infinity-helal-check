@@ -17,14 +17,22 @@
         "=lard",
         "=saindoux",
         "=cerdo",
-        "=maiale"
+        "=maiale",
+        "=pig",
+        "=pigs",
+        "=hog",
+        "=swine",
+        "=hogs"
       ],
       "reason": {
         "tr": "Domuz ve domuz ürünleri haramdır",
         "de": "Schwein und Schweineprodukte sind haram"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -425,7 +433,9 @@
         "de": "Tierisches Fett; meist von Schwein oder Gans"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -587,7 +597,10 @@
         "de": "Alkohol als Zutat"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/"
       ],
       "reviewed": false
     },
@@ -667,26 +680,36 @@
       "id": "essig-wein",
       "name": {
         "tr": "Şarap/alkol sirkesi",
-        "de": "Weinessig / Branntweinessig"
+        "de": "Wein-/Branntweinessig, Balsamico"
       },
       "category": "diger",
-      "status": "bilgi",
+      "status": "supheli",
       "patterns": [
-        "weinessig",
+        "*weinessig",
         "branntweinessig",
         "spirituosenessig",
         "sarap sirkesi",
         "wine vinegar",
-        "alkol sirkesi"
+        "alkol sirkesi",
+        "balsamico",
+        "balsamessig",
+        "aceto balsamico",
+        "balsamik sirke"
       ],
       "reason": {
-        "tr": "Sirke istihale görüşüne göre çoğunlukla sorun görülmez; yalnız bilgi",
-        "de": "Essig: Nach der Umwandlungs-Ansicht (Istihala) mehrheitlich unbedenklich; nur zur Information"
+        "tr": "Şarabın sirkeye dönüşmesi (istihale): Hanefiler caiz sayar; diğer mezheplerde şarap kasıtlı sirkeye çevrildiyse görüş ayrılığı var; bu yüzden Hanefi dışında şüpheli",
+        "de": "Wein, der zu Essig wird (Istihala): Hanafiten erlauben ihn; in den anderen Rechtsschulen umstritten, wenn der Wein absichtlich umgewandelt wurde; daher außer bei Hanafiten zweifelhaft"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "MUI/LPPOM sirke: https://halalmui.org/en/apple-cider-vinegar-is-halal-if/",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "madhab": {
+        "hanefi": "bilgi"
+      }
     },
     {
       "id": "vanille-extrakt",
@@ -703,7 +726,12 @@
             "alkolsuz",
             "ohne alkohol",
             "glycerin",
-            "gliserin"
+            "gliserin",
+            "ohne ethanol",
+            "alcohol free",
+            "alcohol-free",
+            "propylenglykol",
+            "propylene glycol"
           ],
           "status": "bilgi",
           "reason": {
@@ -728,7 +756,11 @@
         "de": "Natürlicher Vanilleextrakt und natürliches Vanillearoma werden meist mit Alkohol (Ethanol) gewonnen; ohne Halal-Zertifikat können Alkoholreste enthalten sein."
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "SeekersGuidance (Hanefi), vanilya özü: https://seekersguidance.org/answers/hanafi-fiqh/is-vanilla-extract-permissible-if-it-was-extracted-with-non-wine-alcohol/",
+        "Dar al-Ifta Mısır, alkollü gıda/istihlak: https://dar-alifta.org/en/fatwa/details/6245/food-mixed-with-alcohol-is-it-permissible",
+        "Malezya Federal Bölge Müftülüğü, Irsyad al-Fatwa 290 (alkollü renklendirici, %0,5): https://muftiwp.gov.my/artikel/irsyad-fatwa/irsyad-fatwa-umum/3097-irsyad-al-fatwa-siri-ke-290-hukum-pewarna-makanan-20-peratus-alkohol",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
       "reviewed": false
     },
@@ -750,7 +782,11 @@
         "de": "Trägerstoff kann Alkohol (Ethanol) sein oder tierisch; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "Malezya Federal Bölge Müftülüğü, Irsyad al-Fatwa 290 (alkollü renklendirici, %0,5): https://muftiwp.gov.my/artikel/irsyad-fatwa/irsyad-fatwa-umum/3097-irsyad-al-fatwa-siri-ke-290-hukum-pewarna-makanan-20-peratus-alkohol",
+        "MUIS (Singapur) etanol fetvası: https://www.muis.gov.sg/officeofthemufti/Fatwa/English-Ethanol",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
       "reviewed": false,
       "overrides": [
@@ -1055,14 +1091,23 @@
         "peynir mayasi",
         "sirden",
         "rennet",
-        "stremsel"
+        "stremsel",
+        "*kalberlab",
+        "labferment",
+        "labpulver",
+        "chymosin",
+        "presure",
+        "kimozin"
       ],
       "reason": {
-        "tr": "Buzağı/kuzu midesinden elde edilebilir; kesim şekli belirsiz",
-        "de": "Kann aus Kälber-/Lämmermagen stammen; Schlachtart unklar"
+        "tr": "Buzağı/kuzu midesinden elde edilebilir. Mezhepler ayrışır: Ebu Hanife'ye göre kesilmemiş hayvandan bile temiz; diğer üç mezhebin çoğunluğuna göre necis. Mikrobiyal/bitkisel ise sorun yok",
+        "de": "Kann aus Kälber-/Lämmermagen stammen. Rechtsschulen uneinig: nach Abu Hanifa auch von nicht geschlachteten Tieren rein; nach der Mehrheit der drei anderen Schulen unrein. Mikrobiell/pflanzlich unproblematisch"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "IslamQA 2841 (hayvansal peynir mayası, mezhep görüşleri): https://islamqa.info/en/answers/2841/is-animal-rennet-halal",
+        "Darul Iftaa Chicago (Hanefi), peynir mayası: https://islamqa.org/hanafi/darul-iftaa-chicago/271078/is-cheese-from-grocery-stores-halal-the-islamic-ruling-on-rennet/",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
       "reviewed": false
     },
@@ -1112,7 +1157,9 @@
         "de": "Lab kann tierischer Herkunft sein; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "IslamQA 2841 (hayvansal peynir mayası, mezhep görüşleri): https://islamqa.info/en/answers/2841/is-animal-rennet-halal",
+        "Darul Iftaa Chicago (Hanefi), peynir mayası: https://islamqa.org/hanafi/darul-iftaa-chicago/271078/is-cheese-from-grocery-stores-halal-the-islamic-ruling-on-rennet/"
       ],
       "reviewed": false,
       "overrides": [
@@ -1173,7 +1220,9 @@
         "de": "Lab kann tierischer Herkunft sein; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "IslamQA 2841 (hayvansal peynir mayası, mezhep görüşleri): https://islamqa.info/en/answers/2841/is-animal-rennet-halal",
+        "Darul Iftaa Chicago (Hanefi), peynir mayası: https://islamqa.org/hanafi/darul-iftaa-chicago/271078/is-cheese-from-grocery-stores-halal-the-islamic-ruling-on-rennet/"
       ],
       "reviewed": false,
       "overrides": [
@@ -1273,7 +1322,9 @@
         "de": "Tierart und Schlachtart unklar"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -1351,7 +1402,9 @@
         "de": "Kann von Schwein, Rind oder Fisch stammen"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -1372,14 +1425,22 @@
         "=shrimp",
         "=prawn",
         "=prawns",
-        "=shrimps"
+        "=shrimps",
+        "scampi",
+        "=langoustine",
+        "=krill",
+        "*krillol"
       ],
       "reason": {
-        "tr": "Mezhebe göre karides hakkında görüş ayrılığı vardır (Hanefi: şüpheli)",
-        "de": "Je nach Rechtsschule unterschiedlich beurteilt (Hanafiten: zweifelhaft)"
+        "tr": "Karides: Şafii/Maliki/Hanbeli helal; Hanefi içinde ihtilaf (bazıları 'balık' sayıp caiz, bazıları mekruh/haram)",
+        "de": "Garnelen: Schafiiten/Malikiten/Hanbaliten halal; innerhalb der Hanafiten umstritten (teils als 'Fisch' erlaubt, teils makruh/haram)"
       },
       "sources": [
-        "Genel bilgi"
+        "Genel bilgi",
+        "SeekersGuidance (Hanefi), karides/deniz ürünleri: https://seekersguidance.org/answers/hanafi-fiqh/how-does-the-hanafi-school-classify-shrimp-and-other-seafood/",
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "Wikipedia (ikincil), helal balık listesi: https://en.wikipedia.org/wiki/List_of_halal_and_kosher_fish",
+        "Diyanet DİYK deniz ürünleri açıklaması (haber): https://www.haberturk.com/din-isleri-yuksek-kurulu-baskani-hackali-dan-deniz-urunleri-ile-ilgili-aciklama-haberler-3175879"
       ],
       "reviewed": false
     },
@@ -1462,7 +1523,9 @@
         "de": "Alkoholisches Getränk bzw. alkoholhaltige Zutat ist haram"
       },
       "sources": [
-        "Genel bilgi (kontrol edilecek)"
+        "Genel bilgi (kontrol edilecek)",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
       "reviewed": false
     },
@@ -1533,9 +1596,16 @@
         "de": "Enzyme können tierischer (z. B. Schwein) Herkunft sein; Herkunft nicht angegeben"
       },
       "sources": [
-        "Genel bilgi (kontrol edilecek)"
+        "Genel bilgi (kontrol edilecek)",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "IslamQA 2841 (hayvansal peynir mayası, mezhep görüşleri): https://islamqa.info/en/answers/2841/is-animal-rennet-halal",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "codes": [
+        "E1101",
+        "E1104"
+      ]
     },
     {
       "id": "istisna-enzym-attribut",
@@ -1620,7 +1690,9 @@
         "de": "Brühe aus Tierteilen; Schlachtungsart ungeklärt"
       },
       "sources": [
-        "Genel bilgi (kontrol edilecek)"
+        "Genel bilgi (kontrol edilecek)",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -1640,14 +1712,20 @@
         "=blood",
         "kan plazma",
         "=kan",
-        "kan proteini"
+        "kan proteini",
+        "=blood",
+        "*blutwurst",
+        "kan plazmasi",
+        "*blutprodukt"
       ],
       "reason": {
         "tr": "Akıtılmış kan haramdır",
         "de": "Fließendes Blut ist haram"
       },
       "sources": [
-        "Genel bilgi (kontrol edilecek)"
+        "Genel bilgi (kontrol edilecek)",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
       ],
       "reviewed": false
     },
@@ -1740,8 +1818,6 @@
         "emulgator: pflanzlich",
         "emulgator: bitkisel",
         "emulgator: mono",
-        "emulgator: polysorbat",
-        "emulgator: sorbitan",
         "emulgator: pektin",
         "emulgator: guar",
         "emulgator: xanthan",
@@ -1765,8 +1841,6 @@
         "emulgatoren: pflanzlich",
         "emulgatoren: bitkisel",
         "emulgatoren: mono",
-        "emulgatoren: polysorbat",
-        "emulgatoren: sorbitan",
         "emulgatoren: pektin",
         "emulgatoren: guar",
         "emulgatoren: xanthan",
@@ -1790,8 +1864,6 @@
         "emulgatorler: pflanzlich",
         "emulgatorler: bitkisel",
         "emulgatorler: mono",
-        "emulgatorler: polysorbat",
-        "emulgatorler: sorbitan",
         "emulgatorler: pektin",
         "emulgatorler: guar",
         "emulgatorler: xanthan",
@@ -1815,8 +1887,6 @@
         "emulsifier: pflanzlich",
         "emulsifier: bitkisel",
         "emulsifier: mono",
-        "emulsifier: polysorbat",
-        "emulsifier: sorbitan",
         "emulsifier: pektin",
         "emulsifier: guar",
         "emulsifier: xanthan",
@@ -1840,8 +1910,6 @@
         "emulsifiers: pflanzlich",
         "emulsifiers: bitkisel",
         "emulsifiers: mono",
-        "emulsifiers: polysorbat",
-        "emulsifiers: sorbitan",
         "emulsifiers: pektin",
         "emulsifiers: guar",
         "emulsifiers: xanthan",
@@ -1854,6 +1922,1021 @@
       },
       "sources": [
         "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-fleischwaren",
+      "name": {
+        "tr": "Domuz ürünleri (lard, pancetta, prosciutto, kasseler…)",
+        "de": "Schweineprodukte (Lard, Pancetta, Prosciutto, Kasseler …)"
+      },
+      "category": "domuz",
+      "status": "haram",
+      "patterns": [
+        "=lardo",
+        "=pancetta",
+        "=prosciutto",
+        "=guanciale",
+        "=gammon",
+        "*kasseler",
+        "*eisbein",
+        "=jamon",
+        "*jamon serrano"
+      ],
+      "reason": {
+        "tr": "Tanımı gereği domuz eti/yağıdır",
+        "de": "Per Definition Schweinefleisch/-fett"
+      },
+      "sources": [
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283",
+        "Domuz etinin haramlığı: Kur'an 2:173, 5:3, 6:145, 16:115 (tüm mezhepler ittifak)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-wurst-typisch",
+      "name": {
+        "tr": "Genelde domuzlu şarküteri (mortadella, bratwurst…)",
+        "de": "Meist Schweinewurst (Mortadella, Bratwurst …)"
+      },
+      "category": "domuz",
+      "status": "supheli",
+      "patterns": [
+        "=mortadella",
+        "*chorizo",
+        "=pepperoni",
+        "=salchichon",
+        "*leberwurst",
+        "*leberkase",
+        "*mettwurst",
+        "*teewurst",
+        "*bratwurst",
+        "*frankfurter",
+        "=wienerle",
+        "=wiener wurstchen",
+        "=cervelat",
+        "=nduja",
+        "=hot dog",
+        "=kielbasa"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "beef",
+            "sigir",
+            "dana",
+            "pute",
+            "truthahn",
+            "huhn",
+            "hahnchen",
+            "geflugel",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu",
+            "chicken",
+            "turkey"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Domuz değil, kesim şekli belirsiz",
+            "de": "Nicht Schwein; Schlachtart unklar"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Geleneksel olarak domuz etiyle yapılır, sığır/tavuk versiyonu da var; hayvan türü ve kesim belirtilmemiş",
+        "de": "Traditionell mit Schweinefleisch, aber auch aus Rind/Geflügel; Tierart und Schlachtung nicht angegeben"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-getraenke-weitere",
+      "name": {
+        "tr": "Alkollü içkiler (viski, votka, konyak…)",
+        "de": "Weitere alkoholische Getränke (Whisky, Wodka, Cognac …)"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*kognak",
+        "=armagnac",
+        "=calvados",
+        "=wermut",
+        "=vermouth",
+        "*champagner",
+        "=champagne",
+        "=tekila"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "aroma",
+            "flavour",
+            "flavor",
+            "aromasi"
+          ],
+          "status": "supheli",
+          "category": "alkol",
+          "reason": {
+            "tr": "Aroma olarak belirtilmiş; alkol içeriği belirsiz",
+            "de": "Als Aroma angegeben; Alkoholgehalt unklar"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Sarhoşluk veren içki; tüm mezheplerde haram (hamr)",
+        "de": "Berauschendes Getränk; in allen Rechtsschulen haram (Khamr)"
+      },
+      "sources": [
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "MUI/LPPOM alkolsüz şarap: https://halalmui.org/wine-no-alcohol-halalkah/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "kwas-kvass",
+      "name": {
+        "tr": "Kvas",
+        "de": "Kwas / Kvass"
+      },
+      "category": "alkol",
+      "status": "supheli",
+      "patterns": [
+        "=kwas",
+        "=kvass",
+        "=kvas"
+      ],
+      "reason": {
+        "tr": "Fermente içecek; %1,2'ye kadar alkol içerebilir",
+        "de": "Fermentiertes Getränk; kann bis ca. 1,2 % Alkohol enthalten"
+      },
+      "sources": [
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "SeekersGuidance, kefir ve kombucha: https://seekersguidance.org/answers/general-counsel/are-kefir-and-kombucha-licit/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "kombucha",
+      "name": {
+        "tr": "Kombucha",
+        "de": "Kombucha"
+      },
+      "category": "alkol",
+      "status": "supheli",
+      "patterns": [
+        "kombucha",
+        "=jun tea"
+      ],
+      "reason": {
+        "tr": "Fermantasyonla %0,5'in üstünde alkol oluşabilir; MUI %0,5'e kadar kabul eder, birçok sertifikacı kabul etmez",
+        "de": "Fermentation kann über 0,5 % Alkohol ergeben; MUI akzeptiert bis 0,5 %, viele Zertifizierer nicht"
+      },
+      "sources": [
+        "MUI/LPPOM kombucha: https://halalmui.org/en/kombucha-halalkah-drink-tea-fermented-mushroom/",
+        "Darul Iftaa Chicago, kombucha: https://islamqa.org/hanafi/darul-iftaa-chicago/271050/the-islamic-ruling-on-kombucha-and-its-alcohol-content/",
+        "SeekersGuidance, kefir ve kombucha: https://seekersguidance.org/answers/general-counsel/are-kefir-and-kombucha-licit/",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "kefir",
+      "name": {
+        "tr": "Kefir",
+        "de": "Kefir"
+      },
+      "category": "alkol",
+      "status": "bilgi",
+      "patterns": [
+        "kefir"
+      ],
+      "reason": {
+        "tr": "Süt kefiri genelde %0,3'ün altında alkol; çoğu otorite kabul eder, yalnız bilgi",
+        "de": "Milchkefir meist unter 0,3 % Alkohol; von den meisten Stellen akzeptiert, nur Information"
+      },
+      "sources": [
+        "SeekersGuidance, kefir ve kombucha: https://seekersguidance.org/answers/general-counsel/are-kefir-and-kombucha-licit/",
+        "Darul Iftaa Chicago, kombucha: https://islamqa.org/hanafi/darul-iftaa-chicago/271050/the-islamic-ruling-on-kombucha-and-its-alcohol-content/",
+        "IFANCA hakkında yalnız ikincil özet (resmi kaynak okunamadı): https://www.ingredicheck.app/blog/halal-diet-guide-pork-derived-e-numbers-alcohol-in-flavourings-and-certification-marks-explained"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "sojasauce",
+      "name": {
+        "tr": "Soya sosu / shoyu",
+        "de": "Sojasauce / Shoyu / Tamari"
+      },
+      "category": "alkol",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "patterns": [
+        "sojasauce",
+        "sojasosse",
+        "soy sauce",
+        "soya sauce",
+        "soya sosu",
+        "soja sosu",
+        "shoyu",
+        "tamari",
+        "teriyaki"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "alkoholfrei",
+            "alkolsuz",
+            "ohne alkohol",
+            "alcohol free"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Alkolsüz olduğu belirtilmiş",
+            "de": "Alkoholfrei angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Doğal fermantasyonla %1-3 alkol oluşur, bazen etanol eklenir; MUI kabul eder, diğerleri ayrışır",
+        "de": "Natürliche Fermentation bildet 1-3 % Alkohol, teils wird Ethanol zugesetzt; MUI akzeptiert, andere uneinig"
+      },
+      "sources": [
+        "MUI/LPPOM shoyu: https://halalmui.org/en/potentially-contains-alcohol-is-shoyu-halal/",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "Malezya Federal Bölge Müftülüğü, Irsyad al-Fatwa 290 (alkollü renklendirici, %0,5): https://muftiwp.gov.my/artikel/irsyad-fatwa/irsyad-fatwa-umum/3097-irsyad-al-fatwa-siri-ke-290-hukum-pewarna-makanan-20-peratus-alkohol",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "fischsauce",
+      "name": {
+        "tr": "Balık sosu",
+        "de": "Fischsauce"
+      },
+      "category": "deniz",
+      "status": "bilgi",
+      "patterns": [
+        "fischsauce",
+        "fish sauce",
+        "balik sosu",
+        "=nam pla"
+      ],
+      "reason": {
+        "tr": "Balık tüm mezheplerde helal; fermantasyon alkolü ve katkılar için yalnız bilgi",
+        "de": "Fisch ist in allen Schulen halal; Hinweis auf Fermentationsalkohol/Zusätze"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "krebstiere",
+      "name": {
+        "tr": "Yengeç, ıstakoz, kerevit",
+        "de": "Krabben, Hummer, Krebse"
+      },
+      "category": "deniz",
+      "status": "temiz",
+      "patterns": [
+        "*krabbe",
+        "*hummer",
+        "=languste",
+        "*langusten",
+        "=crab",
+        "=crabs",
+        "=lobster",
+        "=crayfish",
+        "*flusskrebs",
+        "*taschenkrebs",
+        "yengec",
+        "istakoz",
+        "kerevit"
+      ],
+      "madhab": {
+        "hanefi": "supheli"
+      },
+      "reason": {
+        "tr": "Şafii/Maliki/Hanbeli: çoğunlukla helal; Hanefi: balık olmayan deniz hayvanı (mekruh/haram)",
+        "de": "Schafiiten/Malikiten/Hanbaliten: überwiegend halal; Hanafiten: kein Fisch (makruh/haram)"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "Wikipedia (ikincil), helal balık listesi: https://en.wikipedia.org/wiki/List_of_halal_and_kosher_fish",
+        "SeekersGuidance (Hanefi), karides/deniz ürünleri: https://seekersguidance.org/answers/hanafi-fiqh/how-does-the-hanafi-school-classify-shrimp-and-other-seafood/",
+        "Diyanet DİYK deniz ürünleri açıklaması (haber): https://www.haberturk.com/din-isleri-yuksek-kurulu-baskani-hackali-dan-deniz-urunleri-ile-ilgili-aciklama-haberler-3175879"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "weichtiere",
+      "name": {
+        "tr": "Midye, istiridye, kalamar, ahtapot",
+        "de": "Muscheln, Austern, Tintenfisch, Oktopus"
+      },
+      "category": "deniz",
+      "status": "temiz",
+      "patterns": [
+        "*muschel",
+        "auster",
+        "=mussels",
+        "=mussel",
+        "=oyster",
+        "=oysters",
+        "=clam",
+        "=clams",
+        "=scallop",
+        "=scallops",
+        "*tintenfisch",
+        "=kalmar",
+        "=calamari",
+        "=squid",
+        "*oktopus",
+        "=octopus",
+        "=sepia",
+        "midye",
+        "istiridye",
+        "kalamar",
+        "ahtapot",
+        "murekkep baligi"
+      ],
+      "madhab": {
+        "hanefi": "supheli"
+      },
+      "reason": {
+        "tr": "Şafii/Maliki/Hanbeli: genelde helal; Hanefi: balık sayılmadığından çoğunlukla caiz değil/şüpheli",
+        "de": "Schafiiten/Malikiten/Hanbaliten: meist halal; Hanafiten: kein Fisch, mehrheitlich nicht erlaubt/zweifelhaft"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "Wikipedia (ikincil), helal balık listesi: https://en.wikipedia.org/wiki/List_of_halal_and_kosher_fish",
+        "SeekersGuidance (Hanefi), karides/deniz ürünleri: https://seekersguidance.org/answers/hanafi-fiqh/how-does-the-hanafi-school-classify-shrimp-and-other-seafood/",
+        "Diyanet DİYK deniz ürünleri açıklaması (haber): https://www.haberturk.com/din-isleri-yuksek-kurulu-baskani-hackali-dan-deniz-urunleri-ile-ilgili-aciklama-haberler-3175879"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "meeresfruechte",
+      "name": {
+        "tr": "Deniz ürünleri (karışık)",
+        "de": "Meeresfrüchte (gemischt)"
+      },
+      "category": "deniz",
+      "status": "temiz",
+      "patterns": [
+        "meeresfruchte",
+        "fruits de mer",
+        "=seafood",
+        "deniz urunleri",
+        "deniz mahsulleri"
+      ],
+      "madhab": {
+        "hanefi": "supheli"
+      },
+      "reason": {
+        "tr": "Karışık deniz ürünü kabuklu/yumuşakçalar içerebilir (Hanefi: şüpheli)",
+        "de": "Meeresfrüchte können Krusten-/Weichtiere enthalten (Hanafiten: zweifelhaft)"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "SeekersGuidance (Hanefi), karides/deniz ürünleri: https://seekersguidance.org/answers/hanafi-fiqh/how-does-the-hanafi-school-classify-shrimp-and-other-seafood/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "aal",
+      "name": {
+        "tr": "Yılan balığı",
+        "de": "Aal"
+      },
+      "category": "deniz",
+      "status": "temiz",
+      "patterns": [
+        "=aal",
+        "=aale",
+        "=eel",
+        "=eels",
+        "yilan baligi"
+      ],
+      "madhab": {
+        "hanefi": "supheli",
+        "maliki": "supheli"
+      },
+      "reason": {
+        "tr": "Çoğu mezhepte helal; Hanefi ve Maliki içinde yılan balığı için ihtilaf bildirilmiştir",
+        "de": "In den meisten Schulen halal; bei Hanafiten und Malikiten werden Einwände zum Aal berichtet"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/",
+        "Wikipedia (ikincil), helal balık listesi: https://en.wikipedia.org/wiki/List_of_halal_and_kosher_fish"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "insekten",
+      "name": {
+        "tr": "Böcek ürünleri (cırcır böceği, un kurdu…)",
+        "de": "Insektenprodukte (Grillen, Mehlwürmer …)"
+      },
+      "category": "bocek",
+      "status": "supheli",
+      "patterns": [
+        "*insekt",
+        "=cricket",
+        "=crickets",
+        "*grillenmehl",
+        "*grillenprotein",
+        "*hausgrille",
+        "*mehlwurm",
+        "*mehlkafer",
+        "*buffalowurm",
+        "=mealworm",
+        "bocek unu",
+        "bocek proteini"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "heuschrecke",
+            "locust",
+            "cekirge"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Çekirge: dört mezhepte helal",
+            "de": "Heuschrecke: in allen vier Schulen halal"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Böcekler çoğu mezhepte (Hanefi, Şafii, Hanbeli) haram; Maliki'de kolaylık var; çekirge hariç hepsinde ittifak yok",
+        "de": "Insekten in den meisten Schulen (Hanafiten, Schafiiten, Hanbaliten) haram; Malikiten großzügiger; außer Heuschrecken kein Konsens"
+      },
+      "sources": [
+        "IIUM Halal Studies, Karmin (E120) incelemesi: https://journals.iium.edu.my/inst/index.php/hs/article/view/124",
+        "Islamweb fetva 90369 (karmin): https://www.islamweb.net/en/fatwa/90369/the-ingredient-carmine",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "heuschrecke",
+      "name": {
+        "tr": "Çekirge",
+        "de": "Heuschrecken"
+      },
+      "category": "bocek",
+      "status": "bilgi",
+      "patterns": [
+        "*heuschrecke",
+        "=locust",
+        "=locusts",
+        "cekirge"
+      ],
+      "reason": {
+        "tr": "Çekirge dört mezhepte helal kabul edilir; yalnız bilgi",
+        "de": "Heuschrecken gelten in allen vier Rechtsschulen als halal; nur Information"
+      },
+      "sources": [
+        "Islamweb fetva 90369 (karmin): https://www.islamweb.net/en/fatwa/90369/the-ingredient-carmine",
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "aspik-sulze",
+      "name": {
+        "tr": "Aspik / sülze",
+        "de": "Aspik / Sülze"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "patterns": [
+        "*aspik",
+        "=sulze",
+        "*sulze",
+        "=aspic",
+        "=galantine"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "agar",
+            "pflanzlich",
+            "vegan",
+            "vegetarisch",
+            "bitkisel"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Bitkisel/vejetaryen olduğu belirtilmiş",
+            "de": "Pflanzlich/vegetarisch angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Jelatin/kemik suyundan; hayvan türü ve kesim belirsiz",
+        "de": "Aus Gelatine/Knochenbrühe; Tierart und Schlachtart unklar"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "innereien",
+      "name": {
+        "tr": "İşkembe/ciğer/kemik (sakatat)",
+        "de": "Innereien / Knochen"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "patterns": [
+        "leber",
+        "=nieren",
+        "=niere",
+        "=herz",
+        "*knochen",
+        "knochenmark",
+        "=kutteln",
+        "=ciger",
+        "=kemik",
+        "=iskembe",
+        "=liver",
+        "=kidney"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Hayvansal doku; hayvan türü ve kesim şekli belirsiz",
+        "de": "Tierisches Gewebe; Tierart und Schlachtart unklar"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "pferdefleisch",
+      "name": {
+        "tr": "At eti",
+        "de": "Pferdefleisch"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "patterns": [
+        "*pferdefleisch",
+        "at eti",
+        "=horse meat",
+        "=horsemeat",
+        "=pferd"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Hanefi (Ebu Hanife): mekruh/haram; Şafii/Hanbeli: helal; Maliki: mekruh",
+        "de": "Hanafiten (Abu Hanifa): makruh/haram; Schafiiten/Hanbaliten: halal; Malikiten: makruh"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "frosch",
+      "name": {
+        "tr": "Kurbağa",
+        "de": "Frosch / Froschschenkel"
+      },
+      "category": "diger",
+      "status": "supheli",
+      "patterns": [
+        "=frosch",
+        "*froschschenkel",
+        "=frog",
+        "=frogs",
+        "kurbaga"
+      ],
+      "reason": {
+        "tr": "Hanefi, Şafii, Hanbeli çoğunlukla haram; Maliki caiz görür",
+        "de": "Hanafiten, Schafiiten, Hanbaliten überwiegend haram; Malikiten erlauben"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "vitamin-d3",
+      "name": {
+        "tr": "D3 vitamini",
+        "de": "Vitamin D3"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "patterns": [
+        "vitamin d3",
+        "cholecalciferol",
+        "colecalciferol",
+        "kolekalsiferol",
+        "vitamin d 3"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "vegan",
+            "pflanzlich",
+            "flechten",
+            "lichen",
+            "algen",
+            "bitkisel"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel (liken) kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzlich (Flechten) angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Genellikle lanolinden (yün) veya balık yağından; kapsül jelatini ayrı sorun; kaynak belirtilmemiş",
+        "de": "Meist aus Lanolin (Wolle) oder Fischöl; Kapselhülle (Gelatine) separat zu prüfen; Herkunft nicht angegeben"
+      },
+      "sources": [
+        "Daruliftaa Birmingham, D3 vitamini: https://islamqa.org/hanafi/daruliftaa-birmingham/136115/is-vitamin-d3-from-sheep-wool-halal/",
+        "IslamQA (Hanefi) lanolin: https://islamqa.org/hanafi/fatwaa-dot-com/157576/permissibility-impermissibity-of-lanolin/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "glucosamin-chondroitin",
+      "name": {
+        "tr": "Glukozamin / kondroitin",
+        "de": "Glucosamin / Chondroitin"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "patterns": [
+        "glucosamin",
+        "glukosamin",
+        "glukozamin",
+        "chondroitin",
+        "kondroitin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pilz",
+            "mantar",
+            "fermentation",
+            "fermentasyon",
+            "mais",
+            "corn",
+            "vegan"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Mantar/fermantasyon kaynağı belirtilmiş",
+            "de": "Pilz-/Fermentationsquelle angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Kabuklu deniz hayvanı (Hanefi: şüpheli) veya sığır/domuz/köpekbalığı kıkırdağından olabilir",
+        "de": "Aus Krusten­tieren (Hanafiten: zweifelhaft) oder Knorpel von Rind/Schwein/Hai möglich"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "tiereiweiss",
+      "name": {
+        "tr": "Hayvansal protein",
+        "de": "Tierisches Eiweiß/Protein"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "patterns": [
+        "tierisches eiweis",
+        "tierisches protein",
+        "tierische proteine",
+        "tiereiweis",
+        "hayvansal protein",
+        "animal protein"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Hayvan türü ve kesim belirtilmemiş",
+        "de": "Tierart und Schlachtung nicht angegeben"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-indigokarmin",
+      "name": {
+        "tr": "İndigo karmin (E132, sentetik)",
+        "de": "Indigokarmin (E132, synthetisch)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "indigokarmin",
+        "indigo karmin",
+        "indigo carmine",
+        "indigotin"
+      ],
+      "reason": {
+        "tr": "Sentetik mavi boya; böcek karminiyle ilgisi yok",
+        "de": "Synthetischer Blaufarbstoff; hat nichts mit Cochenille-Karmin zu tun"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-cochenillerot",
+      "name": {
+        "tr": "Kokineal kırmızısı A (E124, sentetik)",
+        "de": "Cochenillerot A (E124, synthetisch)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "cochenillerot",
+        "cochineal red",
+        "kokineal kirmizisi",
+        "ponceau 4r"
+      ],
+      "reason": {
+        "tr": "Adına rağmen sentetik azo boyası; böcekten değil",
+        "de": "Trotz des Namens synthetischer Azofarbstoff, nicht aus Läusen"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-austernpilz",
+      "name": {
+        "tr": "İstiridye mantarı",
+        "de": "Austernpilz / Austernseitling"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "austernpilz",
+        "austernseitling",
+        "oyster mushroom",
+        "kayin mantari"
+      ],
+      "reason": {
+        "tr": "Mantardır, deniz hayvanı değil",
+        "de": "Pilz, kein Weichtier"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-lebertran",
+      "name": {
+        "tr": "Morina karaciğeri yağı (balık yağı)",
+        "de": "Lebertran (Fischöl)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "lebertran",
+        "dorschleberol",
+        "cod liver oil",
+        "balik yagi"
+      ],
+      "reason": {
+        "tr": "Balık yağıdır; balık tüm mezheplerde helal",
+        "de": "Fischöl; Fisch ist in allen Schulen halal"
+      },
+      "sources": [
+        "Al-Balagh, dört mezhepte deniz ürünleri: https://islamqa.org/hanafi/albalagh/22478/sea-food-in-the-four-madhahib/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-muschelnudeln",
+      "name": {
+        "tr": "Midye makarna (makarna şekli)",
+        "de": "Muschelnudeln (Nudelform)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "muschelnudeln",
+        "muschelpasta",
+        "conchiglie"
+      ],
+      "reason": {
+        "tr": "Makarna şeklidir, deniz hayvanı değil",
+        "de": "Nudelform, kein Weichtier"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
       ],
       "reviewed": false
     }

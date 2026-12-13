@@ -558,16 +558,16 @@
     "id": "tr-gomalak",
     "lang": "tr",
     "synthetic": true,
-    "note": "Sentetik örnek, gerçek ürün değil",
+    "note": "Sentetik örnek, gerçek ürün değil; 2026.12.13-4: E904 ihtilaf nedeniyle varsayılan şüpheli",
     "input": {
       "ingredientsText": "İçindekiler: Şeker, kakao, kaplama maddesi: gomalak (E904)."
     },
     "expected": {
-      "status": "temiz_gorunuyor",
+      "status": "supheli",
       "mustInclude": [
         {
           "ruleId": "e904-schellack",
-          "status": "bilgi"
+          "status": "supheli"
         }
       ]
     }
@@ -990,6 +990,414 @@
       "mustInclude": [
         {
           "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-pancetta",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Makarna, pancetta, krema."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-fleischwaren",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kefir-bilgi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Süt, kefir kültürü."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kefir",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kombucha",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Çay, şeker, kombucha kültürü."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kombucha",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-midye-hanefi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Midye, pirinç, baharat."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "weichtiere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-midye-safii",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Midye, pirinç, baharat."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "weichtiere",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kalamar-hanefi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Kalamar, un, yağ."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "weichtiere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-yengec-hanefi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Yengeç eti, mayonez."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "krebstiere",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-yilan-baligi-maliki",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Yılan balığı, tuz."
+    },
+    "settings": {
+      "madhab": "maliki"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aal",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-yilan-baligi-safii",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Yılan balığı, tuz."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "aal",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-soya-sosu-siki",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, soya sosu, şeker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "sojasauce",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-sarap-sirkesi-hanbeli",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Salatalık, su, şarap sirkesi, tuz."
+    },
+    "settings": {
+      "madhab": "hanbeli"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "tr-kosnil-haram",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, renklendirici: koşnil."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-hayvansal-lesitin",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, lesitin (hayvansal)."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e322-lecithin",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-soya-lesitini",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Kakao, soya lesitini."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e322-lecithin",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-hayvansal-protein",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, hayvansal protein, tuz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "tiereiweiss",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-cekirge-bilgi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Pirinç, çekirge unu."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "heuschrecke",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-bocek-proteini",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, böcek proteini."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "insekten",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-at-eti",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: At eti, tuz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "pferdefleisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kurbaga",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Kurbağa budu, tereyağı."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "frosch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-votka-haram",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Meyve suyu, votka."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-spirituosen",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-polisorbat",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek (yeni kural testi), gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, polisorbat 60."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e430-436-polysorbate",
           "status": "supheli"
         }
       ]

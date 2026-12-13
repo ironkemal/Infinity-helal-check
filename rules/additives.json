@@ -21,15 +21,26 @@
         "kosinil",
         "kosnil",
         "cochineal",
-        "echtes karmin"
+        "echtes karmin",
+        "karminsaure",
+        "natural red 4",
+        "naturrot 4",
+        "carminic acid",
+        "karminik asit"
       ],
       "reason": {
-        "tr": "Koşnil böceğinden elde edilen kırmızı boya",
-        "de": "Rotfarbstoff aus der Cochenille-Schildlaus"
+        "tr": "Koşnil böceğinden elde edilen kırmızı boya; çoğu kaynak haram sayar (böcek, Hanefi/Şafii/Hanbeli), Maliki ve bazı otoriteler (MUI, istihale görüşü) caiz görür",
+        "de": "Rotfarbstoff aus der Cochenille-Schildlaus; die meisten Quellen werten ihn als haram (Insekt), Malikiten und einige Stellen (MUI, Istihala-Ansicht) sehen ihn als zulässig"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IIUM Halal Studies, Karmin (E120) incelemesi: https://journals.iium.edu.my/inst/index.php/hs/article/view/124",
+        "Islamweb fetva 90369 (karmin): https://www.islamweb.net/en/fatwa/90369/the-ingredient-carmine",
+        "MUI/halalmui.org (kokineal, Fetva 33/2011 özeti): https://halalmui.org/?p=27068",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
       ],
       "reviewed": false
     },
@@ -114,24 +125,43 @@
             "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
             "de": "Von Geflügel/Lamm; Schlachtart unklar"
           }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetarisch",
+            "vegan",
+            "vejetaryen",
+            "agar"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Bitkisel/vejetaryen jelatin ikamesi belirtilmiş",
+            "de": "Pflanzlicher/vegetarischer Gelatine-Ersatz angegeben"
+          }
         }
       ],
       "codes": [
         "E441"
       ],
       "patterns": [
-        "*gelatine",
+        "*gelatin",
         "jelatin",
-        "gelatin",
         "gelatina"
       ],
       "reason": {
-        "tr": "Kaynağı belirtilmemişse domuz veya kesimi belirsiz hayvandan olabilir",
-        "de": "Ohne Herkunftsangabe kann sie vom Schwein oder von Tieren unklarer Schlachtung stammen"
+        "tr": "Kaynağı belirtilmemişse domuz veya kesimi belirsiz hayvandan olabilir. Domuz jelatini çoğunluğa göre haram (Diyanet DİYK dahil); istihale ile caiz diyen azınlık var (ECFR/Fıkıh akademisi tartışması)",
+        "de": "Ohne Herkunftsangabe kann sie vom Schwein oder von Tieren unklarer Schlachtung stammen. Schweinegelatine gilt mehrheitlich als haram (u. a. Diyanet-Rat); eine Minderheit erlaubt sie per Istihala"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "Diyanet DİYK jelatin açıklaması (haber özeti): https://www.haber7.com/dini-bilgiler/haber/3480599-haribo-helal-mi-jelibonda-domuz-var-mi-jelatin-yemek-caiz-mi",
+        "IIFA/Fıkıh Akademisi, istihale: https://iifa-aifi.org/en/33099.html",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -195,7 +225,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -260,7 +294,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -322,7 +360,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -389,7 +431,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -464,7 +510,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -529,7 +579,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -591,7 +645,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -654,7 +712,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -682,7 +744,9 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -745,7 +809,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -807,7 +875,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -869,7 +941,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -933,7 +1009,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -996,7 +1076,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -1058,7 +1142,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -1114,7 +1202,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -1194,7 +1286,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -1272,7 +1368,11 @@
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Verbraucherzentrale, halal essen: https://www.verbraucherzentrale.de/node/12283"
       ],
       "reviewed": false
     },
@@ -1293,14 +1393,17 @@
         "disodium guanylate"
       ],
       "reason": {
-        "tr": "Çoğunlukla fermantasyonla üretilir; yalnız bilgi",
-        "de": "Wird meist durch Fermentation hergestellt; nur zur Information"
+        "tr": "Çoğunlukla fermantasyonla üretilir ama et/balık kaynaklı da olabilir; kaynak belirtilmemiş",
+        "de": "Meist durch Fermentation, kann aber auch aus Fleisch/Fisch stammen; Herkunft nicht angegeben"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "strict_status": "supheli"
     },
     {
       "id": "e904-schellack",
@@ -1309,8 +1412,7 @@
         "de": "Schellack (E904)"
       },
       "category": "bocek",
-      "status": "bilgi",
-      "strict_status": "supheli",
+      "status": "supheli",
       "codes": [
         "E904"
       ],
@@ -1321,12 +1423,15 @@
         "gomlak"
       ],
       "reason": {
-        "tr": "Lak böceğinin salgısıdır (hayvansal); çoğu alim sorun görmez ancak şüpheli sayılabilir, varsayılan olarak şüpheli",
-        "de": "Sekret der Lackschildlaus (tierisch); von vielen Gelehrten als unbedenklich gesehen, standardmäßig zweifelhaft"
+        "tr": "Lak böceğinin salgısıdır (hayvansal); alimler ayrışır: HMC böcek kaynaklıları dışlar, bazı listeler haram der, bazı Hanbeli alimler caiz görür",
+        "de": "Sekret der Lackschildlaus (tierisch); Gelehrte uneinig: HMC schließt Insektenprodukte aus, manche Listen sagen haram, einige hanbalitische Gelehrte erlauben es"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "HMC Certification Guide (alkol, böcek, hayvansal yağ/jelatin hariç): https://halalhmc.org/wp-content/uploads/2019/02/Certification%20Guide%20for%20Food%20and%20Non-Food%20Consumables.pdf",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
       ],
       "reviewed": false
     },
@@ -1372,20 +1477,27 @@
         }
       ],
       "codes": [
-        "E920"
+        "E920",
+        "E921"
       ],
       "patterns": [
         "cystein",
         "sistein",
-        "cysteine"
+        "cysteine",
+        "cystin",
+        "sistin"
       ],
       "reason": {
-        "tr": "Tüy, boynuz veya insan saçından elde edilebilir; sentetik/mikrobiyal de olabilir",
-        "de": "Kann aus Federn, Borsten oder Haaren stammen; auch synthetisch/mikrobiell möglich"
+        "tr": "Tüy, boynuz, domuz kılı veya insan saçından elde edilebilir; sentetik/mikrobiyal de olabilir. Alimler ayrışır (IslamQA 248124 istihale ile caiz, diğerleri insan saçı/domuz kılını reddeder)",
+        "de": "Kann aus Federn, Schweineborsten oder Menschenhaar stammen; auch synthetisch/mikrobiell möglich. Gelehrte uneinig (IslamQA 248124 erlaubt per Istihala, andere lehnen Menschenhaar/Schweineborsten ab)"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "IslamQA 248124 (L-sistein): https://islamqa.info/en/answers/248124/ruling-on-eating-foods-that-contain-l-cysteine-e920",
+        "IslamQA.org 127236 (kuş tüyü L-sistein): https://islamqa.org/?p=127236",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
       ],
       "reviewed": false
     },
@@ -1408,12 +1520,964 @@
         "ethyl alcohol"
       ],
       "reason": {
-        "tr": "Taşıyıcı/çözücü olarak katılan alkol; miktar ve işlem belirsiz",
-        "de": "Alkohol als Träger/Lösungsmittel; Menge und Verarbeitung unklar"
+        "tr": "Taşıyıcı/çözücü olarak katılan alkol; kaynaklar ayrışır (SMIIC 1 tamamen yasaklar; MUI 10/2018 yalnız şarap-kaynaklı etanolü yasaklar; Malezya/Singapur nihai üründe eşik uygular)",
+        "de": "Alkohol als Träger/Lösungsmittel; Quellen uneinig (SMIIC 1 verbietet vollständig; MUI 10/2018 nur Khamr-Ethanol; Malaysia/Singapur mit Grenzwerten im Endprodukt)"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",
-        "OFF additives taxonomy"
+        "OFF additives taxonomy",
+        "MUI Fetva 10/2018 (etanol): https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/",
+        "Malezya Federal Bölge Müftülüğü, Irsyad al-Fatwa 290 (alkollü renklendirici, %0,5): https://muftiwp.gov.my/artikel/irsyad-fatwa/irsyad-fatwa-umum/3097-irsyad-al-fatwa-siri-ke-290-hukum-pewarna-makanan-20-peratus-alkohol",
+        "MUIS (Singapur) etanol fetvası: https://www.muis.gov.sg/officeofthemufti/Fatwa/English-Ethanol",
+        "OIC/SMIIC 1 ve SMIIC 24: https://smiic.org/en/technical-committees/1"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e153-pflanzenkohle",
+      "name": {
+        "tr": "Bitkisel karbon (E153)",
+        "de": "Pflanzenkohle (E153)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E153"
+      ],
+      "patterns": [
+        "pflanzenkohle",
+        "*pflanzenkohle",
+        "medizinische kohle",
+        "vegetable carbon",
+        "carbon black",
+        "bitkisel karbon",
+        "aktif komur"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Adı bitkisel ama bazı listeler kemik/hayvansal kömür ihtimali nedeniyle şüpheli sayar; bu oturumda birincil kaynak bulunamadı",
+        "de": "Name sagt pflanzlich, manche Listen verweisen auf möglichen tierischen Ursprung (Knochenkohle); in dieser Recherche keine Primärquelle gefunden"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e161-xanthophylle",
+      "name": {
+        "tr": "Ksantofiller (E161)",
+        "de": "Xanthophylle (E161, Lutein/Canthaxanthin)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E161"
+      ],
+      "patterns": [
+        "lutein",
+        "zeaxanthin",
+        "canthaxanthin",
+        "cryptoxanthin",
+        "xanthophyll",
+        "ksantofil",
+        "kantaksantin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Genelde bitkisel/sentetik; taşıyıcı (jelatin, yağ) hayvansal olabilir; kaynak belirtilmemiş",
+        "de": "Meist pflanzlich/synthetisch; Trägerstoffe (Gelatine, Öle) können tierisch sein; Herkunft nicht angegeben"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e322-lecithin",
+      "name": {
+        "tr": "Lesitin (E322)",
+        "de": "Lecithin (E322)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "patterns": [
+        "*lecithin",
+        "*lezithin",
+        "*lesitin",
+        "lecitin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "tierisch",
+            "animal",
+            "hayvansal",
+            "knochen",
+            "gewebe"
+          ],
+          "status": "supheli",
+          "reason": {
+            "tr": "Hayvansal kaynaklı olduğu belirtilmiş; kesim belirsiz",
+            "de": "Tierische Herkunft angegeben; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "soja",
+            "soy",
+            "sonnenblume",
+            "sunflower",
+            "ay cicegi",
+            "raps",
+            "rapeseed",
+            "canola",
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynak (soya/ayçiçeği/kolza) belirtilmiş",
+            "de": "Pflanzliche Herkunft (Soja/Sonnenblume/Raps) angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Genellikle soya/ayçiçeği (helal); yalnız hayvansal doku kaynaklıysa şüpheli. Doğrulanmış kaynaklarda E322 için görüş ayrılığı bulunamadı (Deoband listesi dışlamıyor)",
+        "de": "Meist Soja/Sonnenblume (halal); nur bei tierischem Gewebe zweifelhaft. In den geprüften Quellen kein Dissens zu E322 gefunden (Deoband-Liste schließt ihn nicht aus)"
+      },
+      "sources": [
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e430-436-polysorbate",
+      "name": {
+        "tr": "Polisorbat/polioksietilen (E430-E436)",
+        "de": "Polysorbate / Polyoxyethylenester (E430-E436)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "codes": [
+        "E430",
+        "E431",
+        "E432",
+        "E433",
+        "E434",
+        "E435",
+        "E436"
+      ],
+      "patterns": [
+        "polysorbat",
+        "polisorbat",
+        "polyoxyethylen",
+        "polioksietilen",
+        "tween 60",
+        "tween 65",
+        "tween 80"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Yağ asitleri bitkisel ya da hayvansal olabilir; kaynak belirtilmemiş",
+        "de": "Fettsäurebasis kann pflanzlich oder tierisch sein; Herkunft nicht angegeben"
+      },
+      "sources": [
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e478-lactylester",
+      "name": {
+        "tr": "Laktillenmiş gliserol/propilen glikol esterleri (E478)",
+        "de": "Lactylierte Fettsäureester von Glycerin/Propylenglykol (E478)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "codes": [
+        "E478"
+      ],
+      "patterns": [
+        "lactylierte fettsaureester",
+        "lactylated fatty acid"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Yağ asidi kaynağı hayvansal olabilir; Hanefi (Deoband) listesi E478'i şüpheli ayırır",
+        "de": "Fettsäurequelle kann tierisch sein; Hanafitische Liste (Deoband) führt E478 als zweifelhaft"
+      },
+      "sources": [
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e483-stearyltartrat",
+      "name": {
+        "tr": "Stearil tartarat (E483)",
+        "de": "Stearyltartrat (E483)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "codes": [
+        "E483"
+      ],
+      "patterns": [
+        "stearyltartrat",
+        "stearyl tartrate",
+        "stearil tartarat"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Stearik asit hayvansal yağdan olabilir",
+        "de": "Stearinsäure kann aus tierischem Fett stammen"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e479b-oxidiertes-sojaoel",
+      "name": {
+        "tr": "Oksitlenmiş soya yağı + mono/digliserit (E479b)",
+        "de": "Thermooxidiertes Sojaöl mit Mono-/Diglyceriden (E479b)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "codes": [
+        "E479"
+      ],
+      "patterns": [
+        "thermooxidiertes soja",
+        "thermally oxidised soya",
+        "thermally oxidized soy"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Gliserit kısmı hayvansal olabilir",
+        "de": "Glyceridanteil kann tierisch sein"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e626-guanylsaeure",
+      "name": {
+        "tr": "Guanilik asit ve tuzları (E626, E628, E629)",
+        "de": "Guanylsäure und Salze (E626, E628, E629)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E626",
+        "E628",
+        "E629"
+      ],
+      "patterns": [
+        "guanylsaure",
+        "guanylic acid",
+        "guanilik asit"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Çoğunlukla fermantasyon/maya; et/balık kaynaklı olabilir",
+        "de": "Meist Fermentation/Hefe; kann aus Fleisch/Fisch stammen"
+      },
+      "sources": [
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/",
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e630-inosinsaeure",
+      "name": {
+        "tr": "İnozinik asit ve tuzları (E630, E632-E634)",
+        "de": "Inosinsäure und Salze (E630, E632-E634)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "codes": [
+        "E630",
+        "E632",
+        "E633",
+        "E634"
+      ],
+      "patterns": [
+        "inosinsaure",
+        "inosinic acid",
+        "inozinik asit",
+        "kaliuminosinat",
+        "calciuminosinat",
+        "potassium inosinate",
+        "calcium inosinate"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Et, balık veya fermantasyondan; kaynak belirtilmemiş (E631 ile aynı gerekçe)",
+        "de": "Aus Fleisch, Fisch oder Fermentation; Herkunft nicht angegeben (wie E631)"
+      },
+      "sources": [
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e640-glycin",
+      "name": {
+        "tr": "Glisin (E640)",
+        "de": "Glycin und Natriumglycinat (E640)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E640"
+      ],
+      "patterns": [
+        "glycin",
+        "glycinat",
+        "glisin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Genelde sentetik; jelatin hidrolizinden de elde edilebilir; Hanefi (Deoband) listesi şüpheli ayırır",
+        "de": "Meist synthetisch; kann aus Gelatinehydrolyse stammen; Hanafitische Liste (Deoband) führt E640 als zweifelhaft"
+      },
+      "sources": [
+        "Darul Ifta Deoband (Hanefi) E473-E478, E631, E635, E640, E920: https://islamqa.org/hanafi/darulifta-deoband/109248/are-food-items-with-ingredients-codes-e473-e478-e631-e635-e640-e920-halaal-or-haraam/",
+        "IslamQA/MuftiSays (Hanefi) E-kod listesi: https://islamqa.org/hanafi/muftisays/9412/can-you-provide-a-list-of-halal-doubtful-and-haram-e-codes-for-food-ingredients/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e901-bienenwachs",
+      "name": {
+        "tr": "Balmumu (E901)",
+        "de": "Bienenwachs (E901)"
+      },
+      "category": "bocek",
+      "status": "bilgi",
+      "codes": [
+        "E901"
+      ],
+      "patterns": [
+        "bienenwachs",
+        "beeswax",
+        "balmumu",
+        "bal mumu"
+      ],
+      "reason": {
+        "tr": "Bal arısı ürünü; bal gibi dört mezhepte genellikle caiz kabul edilir, yalnız bilgi (resmi kaynak doğrulanamadı)",
+        "de": "Produkt der Honigbiene; wie Honig überwiegend als zulässig angesehen, nur Information (keine Primärquelle verifiziert)"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e913-lanolin",
+      "name": {
+        "tr": "Lanolin / yün mumu (E913)",
+        "de": "Lanolin / Wollwachs (E913)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E913"
+      ],
+      "patterns": [
+        "lanolin",
+        "wollwachs",
+        "wool wax",
+        "yun yagi"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Canlı koyun yününden (caiz görüşü); kesilmiş/ölü hayvandan olabileceği için bazı otoriteler temkinli",
+        "de": "Aus Schafwolle lebender Tiere (zulässig nach Hanafiten); Vorsicht bei Herkunft von toten/nicht geschlachteten Tieren"
+      },
+      "sources": [
+        "IslamQA (Hanefi) lanolin: https://islamqa.org/hanafi/fatwaa-dot-com/157576/permissibility-impermissibity-of-lanolin/",
+        "Daruliftaa Birmingham, D3 vitamini: https://islamqa.org/hanafi/daruliftaa-birmingham/136115/is-vitamin-d3-from-sheep-wool-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e1000-cholsaeure",
+      "name": {
+        "tr": "Kolik asit (E1000)",
+        "de": "Cholsäure (E1000)"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "codes": [
+        "E1000"
+      ],
+      "patterns": [
+        "cholsaure",
+        "cholic acid",
+        "kolik asit",
+        "ochsengalle",
+        "=safra"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Hayvan safrasından elde edilir; kesim şekli belirsiz",
+        "de": "Aus Tiergalle gewonnen; Schlachtart unklar"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e1105-lysozym",
+      "name": {
+        "tr": "Lizozim (E1105)",
+        "de": "Lysozym (E1105)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "codes": [
+        "E1105"
+      ],
+      "patterns": [
+        "lysozym",
+        "lizozim",
+        "lysozyme"
+      ],
+      "reason": {
+        "tr": "Genellikle tavuk yumurta akından (helal); yalnız bilgi",
+        "de": "Meist aus Hühnereiweiß (zulässig); nur Information"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e1518-triacetin",
+      "name": {
+        "tr": "Triasetin (E1518)",
+        "de": "Triacetin / Glycerintriacetat (E1518)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E1518"
+      ],
+      "patterns": [
+        "triacetin",
+        "glycerintriacetat",
+        "triasetin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Domuz kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Gliserinden üretilir; gliserin kaynağı hayvansal olabilir",
+        "de": "Aus Glycerin hergestellt; Glycerinquelle kann tierisch sein"
+      },
+      "sources": [
+        "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)",
+        "Halalspy E-numbers (ikincil, resmi değil): https://halalspy.com/halal-knowledge/ingredients/e-numbers-halal/"
       ],
       "reviewed": false
     }
