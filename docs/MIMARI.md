@@ -2,13 +2,13 @@
 
 Amaç: Marketteki bir ürünün barkodunu okutunca, içindekiler listesinde **haram** veya
 **şüpheli** bir madde olup olmadığını reklamsız, hızlı ve gerekçesiyle göstermek.
-Uygulama InfinityMade'in Google Play hesabından yayımlanacak ve birçok telefonda
-kullanılacak. Bu yüzden kararı ve ortak veriyi **sunucu** tutar.
+Uygulama InfinityMade'in Google Play hesabından yayımlanacak ve **ağırlıklı olarak
+Avrupa'da (önce Almanya)** kullanılacak (bkz. ADR-0006). Bu yüzden kararı ve ortak veriyi **sunucu** tutar.
 
 > Uygulama bir **fetva değil, ön eleme aracıdır**. Her sonuç, hangi maddenin neden
 > işaretlendiğini gösterir. Son karar kullanıcıya aittir.
 
-Kararlar: [docs/adr](adr/) (barındırma: ADR-0005) · İş planı: [docs/IS-TASLAGI.md](IS-TASLAGI.md)
+Kararlar: [docs/adr](adr/) (barındırma: ADR-0005, Avrupa: ADR-0006) · İş planı: [docs/IS-TASLAGI.md](IS-TASLAGI.md)
 
 ---
 
@@ -144,7 +144,10 @@ GET  /v1/rules/meta     → { rulesVersion, updatedAt }
 - **Lisans (ODbL):** Atıf vermek ve paylaşımı aynı lisansla sürdürmek zorunlu.
   OFF verisi ile kendi verimiz ayrı tablolarda tutulur. Onaylı topluluk katkıları
   OFF'a geri gönderilir (bkz. ADR-0003).
-- Zayıf yanı: Türk ürünlerinin kapsamı kısmi. Bu boşluğu OCR ve topluluk katkısı dolduracak.
+- Kapsam: Almanya ve Fransa ürünlerinde OFF kapsamı Türkiye'den çok daha iyi. Türk marketlerindeki
+  ithal ürünler (869 önekli) ve küçük markalarda eksikler olacak. Bu boşluğu OCR ve topluluk katkısı dolduracak.
+- Dil sırası: `ingredients_text_de` → `_tr` → `_fr`/`_nl` → `_en` → `ingredients_text`.
+  Motor kullanılan metnin dilini bilir ve o dilin kurallarını öne alır.
 
 ### 4.2 Kural listesi (asıl değer)
 `rules/` klasöründe, git'te sürümlenen JSON dosyaları. Değişiklikler PR ile gelir,
@@ -158,10 +161,10 @@ CI'da şema ve golden testlerden geçer, sunucuyla birlikte yayına çıkar.
   "sources": ["GİMDES E-kod listesi", "OFF additives taxonomy"] }
 
 // rules/ingredients.json
-{ "id": "jelatin", "patterns": ["jelatin", "gelatin", "gelatine"],
+{ "id": "jelatin", "patterns": ["jelatin", "gelatin", "gelatine", "gélatine", "gelatina"],
   "status": "supheli", "reason": "Kaynağı belirtilmemişse domuz kaynaklı olabilir",
-  "overrides": [ { "if_near": ["sığır", "dana", "balık", "helal"], "status": "temiz_gorunuyor" },
-                 { "if_near": ["domuz", "pork", "porc", "schwein"], "status": "haram" } ] }
+  "overrides": [ { "if_near": ["sığır", "rind", "beef", "bœuf", "balık", "fisch", "fish", "helal", "halal"], "status": "temiz_gorunuyor" },
+                 { "if_near": ["domuz", "schwein", "pork", "porc", "varken"], "status": "haram" } ] }
 ```
 
 İlk sürümün kapsamı:
@@ -170,13 +173,27 @@ CI'da şema ve golden testlerden geçer, sunucuyla birlikte yayına çıkar.
   E904, peynir mayası/şirden, "aroma", vanilya ekstraktı, whey, hayvansal yağ.
 - **Yanlış pozitif tuzakları (temiz sayılmalı):** "alkolsüz", "şeker alkolü",
   "bitkisel gliserin", "sığır jelatini", "mikrobiyal maya".
+- **Almanca öncelikli eş anlamlılar (ilk sürümün asıl dili):** Schwein/Schweinefleisch,
+  Schweinefett/Schmalz, Speck, Schinken, Schweinegelatine, Gelatine; Wein, Bier, Likör,
+  Rum, Alkohol, Ethanol, Weingeist; (echtes) Karmin, Cochenille; Lab/tierisches Lab
+  (peynir mayası), Molke (whey); Aroma/natürliches Aroma; „Mono- und Diglyceride von
+  Speisefettsäuren"; L-Cystein; Schellack. Tuzaklar: „alkoholfrei", „Zuckeralkohol",
+  „mikrobielles Lab", „Rindergelatine", „pflanzlich". „Weinessig/Branntweinessig"
+  (sirke) çoğu görüşe göre sorun değil; bilgi notuyla gösterilir, mezhep tablosuyla ayarlanabilir.
+- **Kesim (et) kararı ayrı:** Avrupa'da sertifikasız et ve tavuk ürünlerinde kesim
+  şekli bilinmez. Motor "içerik" ve "kesim" kararını ayrı verir: et içeren
+  (Rind, Hähnchen, Pute, Lamm…) ve helal sertifika sinyali olmayan ürün
+  **ŞÜPHELİ (kesim belirsiz)** olur. Ehl-i kitap kesimi gibi görüş farkları ayardan seçilir.
 
 Başlangıç kaynakları: OFF katkı taksonomisi, GİMDES ve benzeri kuruluşların E-kod
 listeleri (her kayıtta kaynağı yazılır), marketten toplanan gerçek ürün metinleri.
 
 ### 4.3 Helal sertifikası
-- Türkiye'de sertifikaları **HAK** tarafından akredite edilen kuruluşlar (ör. GİMDES)
-  veriyor. HAK kendisi ürün sertifikası vermiyor.
+- Avrupa'da tek bir resmî helal otoritesi yok; Almanya'da ve AB'de çok sayıda özel
+  sertifika kuruluşu çalışıyor. `rules/certifiers.json` dosyasında ülke, kuruluş adı,
+  logo metni ve güvenilirlik notu tutulur. Liste elle derlenir ve yönetim panelinden güncellenir.
+- Türkiye'den gelen ürünlerde sertifikaları **HAK** tarafından akredite edilen
+  kuruluşlar (ör. GİMDES) veriyor. HAK kendisi ürün sertifikası vermiyor.
 - Barkodla sorgulanabilen açık bir sertifikalı ürün veritabanı **bulunamadı**.
   Sertifika şu sinyallerden gelir: OFF `labels_tags`, OCR ile okunan "helal" ibaresi
   ve kuruluş adı, yönetim panelinde elle doğrulanan kayıt.
@@ -191,11 +208,13 @@ listeleri (her kayıtta kaynağı yazılır), marketten toplanan gerçek ürün 
 analyze(input: { ingredientsText?, additivesTags?, labelsTags? },
         settings: { madhab }) → Verdict
 ```
-1. **Normalize:** Türkçe küçük harf (`İ→i`, `I→ı`), noktalama sadeleştirilir,
+1. **Normalize:** Dile duyarlı küçük harf (Türkçe `İ→i`, `I→ı`; Almanca `ß→ss`, umlaut'lar
+   hem korunur hem `ae/oe/ue` biçimiyle eşleşir), noktalama sadeleştirilir,
    parantez yapısı korunur ("jelatin (sığır)").
 2. **E-kodlar:** `E\s?-?\d{3,4}[a-f]?` regex'i ve OFF `additives_tags`.
-3. **Maddeler:** Kelime sınırına duyarlı arama, TR/EN/DE/FR eş anlamlılar. Önce
-   olumsuzlama ve yanlış pozitif listesi kontrol edilir.
+3. **Maddeler:** Kelime sınırına duyarlı arama, DE/TR/EN/FR/NL eş anlamlılar. Almanca
+   bileşik kelimeler için alt dize eşleşmesi de yapılır ("Schweinegelatine" →
+   Schwein + Gelatine). Önce olumsuzlama ve yanlış pozitif listesi kontrol edilir.
 4. **Yakınlık kuralları:** Aynı parantez ya da öbek içindeki "sığır", "domuz" veya
    "helal" ifadesine göre durum değişir.
 5. **Karar:** En kötü durum kazanır. Mezhep tablosu uygulanır.
@@ -246,9 +265,16 @@ pnpm workspaces ile tek repo.
 - Yayın yolu: Dahili test → Kapalı test → Üretim. (Kişisel geliştirici hesaplarında
   üretimden önce 12 test kullanıcısıyla 14 gün kapalı test zorunlu. Kurum hesapları
   bundan muaf. Play Console'da hesabın türünü kontrol edin.)
-- **Veri güvenliği formu:** Kişisel veri toplanmaz. Cihaz anahtarı, barkod ve
-  isteğe bağlı içindekiler metni gönderilir. KVKK için kısa bir gizlilik politikası
-  sayfası gerekir.
+- **Veri güvenliği formu:** Hesap yok, konum ve reklam kimliği toplanmaz. Cihaz
+  anahtarı, barkod ve isteğe bağlı içindekiler metni gönderilir.
+- **GDPR (DSGVO):** Rastgele cihaz anahtarı ve IP adresi GDPR'da kişisel veri
+  sayılabilir. Bu yüzden: IP saklanmaz, anahtarın yalnız özeti tutulur, veriler AB'de
+  durur (D1 bölgesi Batı Avrupa), Cloudflare ile veri işleme sözleşmesi (DPA) kabul
+  edilir. Almanca ve Türkçe gizlilik politikası (Datenschutzerklärung) ve şirket
+  Almanya'da ise **Impressum** sayfası Cloudflare Pages'te yayımlanır. Hukukçu kontrolü önerilir.
+- **AB Dijital Hizmetler Yasası (DSA):** Play Console'da "tacir" (trader) beyanı
+  gerekiyor. Kurum hesabı için şirket iletişim bilgileri mağazada AB kullanıcılarına görünür.
+- **Dil:** Uygulama arayüzü Türkçe ve Almanca (gerekirse İngilizce). Mağaza metni de iki dilde.
 - Uygulamada "Veri: Open Food Facts (ODbL)" atfı ve "Bu bir fetva değildir" uyarısı yer alır.
 
 ---
@@ -270,7 +296,9 @@ pnpm workspaces ile tek repo.
 - **Yanlış negatif (en tehlikelisi):** "VERİ YOK" ile "TEMİZ GÖRÜNÜYOR" kesin olarak
   ayrılır. Topluluk katkısı onaylanmadan "doğrulanmış" sayılmaz.
 - **Kötüye kullanım:** Hız sınırı, cihaz engelleme ve katkı onayı.
-- **Fıkhi farklılıklar:** Mezhep ayarı ve her kaydın kaynağı.
+- **Fıkhi farklılıklar:** Mezhep ayarı, kesim görüşü ayarı ve her kaydın kaynağı.
+- **Almanca metin eşleştirme:** Bileşik kelimeler yanlış pozitif ve negatif üretebilir.
+  Golden testlerin yarısı Alman market ürünlerinden seçilir.
 - **Ücretsiz plan sınırları:** Günde 100.000 istek, istek başına 10 ms CPU, D1'de günlük satır okuma/yazma sınırı (Eylül 2026'dan beri aşılınca sorgular hata veriyor). Aşılırsa Workers Paid (ayda 5 $) planına geçilir, kod değişmez. Kurallar sunucuda değişmeden önbellekteki kararlar kullanılır, motor CPU ölçümü CI'da yapılır.
 - **Yedekleme:** D1 Time Travel (ücretsiz planda 7 gün) + haftalık dışa aktarma (GitHub Actions).
 - **Lisans:** OFF verisi ODbL. Kural listemiz ayrı lisanslanabilir.
@@ -280,6 +308,7 @@ pnpm workspaces ile tek repo.
 - OFF lisans/limitler: https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/tutorials/license-be-on-the-legal-side/
 - OFF katkı taksonomisi: https://static.openfoodfacts.org/data/taxonomies/additives.json
 - HAK akredite kuruluşlar: https://english.hak.gov.tr/accredited-hcabs
+- D1 veri konumu: https://developers.cloudflare.com/d1/configuration/data-location/
 - Tayib: https://huntscreens.com/products/tayib
 - Naqio: https://apps.apple.com/sa/app/id6782854289
 - HalalScanApp: https://apps.apple.com/tr/app/halalscanapp/id6768802385
