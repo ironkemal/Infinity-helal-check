@@ -14,8 +14,10 @@ bırakıldı. Sahibi lider seçecek.
 | P2 Kural motoru | Yakınlık kuralları (jelatin (sığır) vb.) + olumsuzlama/yanlış pozitif listesi | ? | Faz 0 |
 | P2 Kural motoru | Mezhep tablosu ve karar birleştirme (en kötü durum kazanır) | ? | Faz 0 |
 | **P3 Kural verisi** | `rules/` JSON şeması + ilk E-kod listesi (~150 kayıt, kaynaklı) | ? | Fıkhi kontrol gerekir |
-| P3 Kural verisi | İçerik maddeleri listesi (~60 kayıt, TR/EN/DE/FR eş anlamlılar) | ? | |
-| P3 Kural verisi | Marketten 30 gerçek ürün metni + beklenen sonuç (golden test) | ? | Fotoğraf + metin |
+| P3 Kural verisi | İçerik maddeleri listesi (~60 kayıt; önce Almanca, sonra TR/EN/FR/NL) | ? | Bileşik kelimeler |
+| P3 Kural verisi | Et/kesim kuralları ("kesim belirsiz") + görüş ayarı | ? | Fıkhi kontrol gerekir |
+| P3 Kural verisi | `certifiers.json`: Almanya/AB helal sertifika kuruluşları listesi | ? | Elle derleme |
+| P3 Kural verisi | 30 gerçek ürün metni + beklenen sonuç (golden test): yarısı Alman marketi (Rewe, Edeka, Aldi, Lidl), yarısı Türk marketi | ? | Fotoğraf + metin |
 | **P4 API** | Hono + Cloudflare Worker iskeleti, `packages/contracts` (Zod), sağlık kontrolü | ? | Faz 1 |
 | P4 API | D1 şeması + migration'lar (Drizzle) | ? | ADR-0003 tablo ayrımı |
 | P4 API | OFF istemcisi + 7 gün önbellek + `GET /v1/products/:barcode` | ? | User-Agent, limit |
@@ -23,17 +25,23 @@ bırakıldı. Sahibi lider seçecek.
 | P4 API | `POST /v1/analyze`, `/v1/contributions`, `/v1/reports` | ? | Faz 3 |
 | **P5 Yayın/Ops** | Cloudflare hesabı, `wrangler` ile staging/üretim yayını (GitHub Actions) | ? | ADR-0005 |
 | P5 Yayın/Ops | D1 haftalık dışa aktarma + Workers günlük/limit izleme | ? | Ücretsiz plan sınırları |
-| **P6 Mobil** | Expo projesi (development build), API istemcisi | ? | Faz 2 |
+| P5 Yayın/Ops | D1'i Batı Avrupa bölgesinde açma + Cloudflare DPA kabulü | ? | ADR-0006 |
+| **P6 Mobil** | Expo projesi (development build), API istemcisi, TR/DE çeviri altyapısı | ? | Faz 2 |
 | P6 Mobil | Barkod okuma ekranı + sonuç ekranı (4 durum, gerekçeler, atıf) | ? | |
 | P6 Mobil | Geçmiş (SQLite) + mezhep ayarı + çevrimdışı son sonuç | ? | |
 | P6 Mobil | ML Kit OCR ile etiket okuma + katkı gönderme akışı | ? | Faz 3 |
 | **P7 Yönetim paneli** | Giriş + katkı onay/ret + yanlış sonuç bildirimleri listesi | ? | Faz 3 |
-| **P8 Play Store** | Paket adı, ikon, mağaza metni, gizlilik politikası sayfası | ? | Faz 4 |
+| **P8 Play Store** | Paket adı, ikon, TR/DE mağaza metni | ? | Faz 4 |
+| P8 Play Store | Datenschutzerklärung (TR/DE) + Impressum sayfası (Pages) | ? | Hukukçu kontrolü |
+| P8 Play Store | DSA tacir beyanı + AB ülkelerinde yayın ayarı | ? | |
 | P8 Play Store | Veri güvenliği formu + dahili test → kapalı test → üretim | ? | Hesap türü kontrolü |
 
 ## Sorular
 - Soru: Cloudflare hesabı InfinityMade adına mı açılacak? `*.workers.dev` adresi yeterli mi, yoksa kendi alan adı mı kullanılacak?
 - Soru: Kural listesinin fıkhi kontrolünü kim yapacak? Hangi kurumun E-kod listesi esas alınacak?
 - Soru: İlk sürümde iOS da gerekiyor mu, yoksa yalnız Android mi?
+- Soru: Arayüz dilleri Türkçe + Almanca yeterli mi, İngilizce de olsun mu?
+- Soru: InfinityMade hangi ülkede kayıtlı (Impressum ve DSA bilgileri buna göre)?
+- Soru: Sertifikasız et ürünlerinde varsayılan görüş ne olsun ("şüpheli" önerisi)? Kesim konusunda hangi kurumun görüşü esas alınacak?
 - Soru: Yönetim paneline kimler girecek? Katkıları kim onaylayacak?
 - Soru: Uygulamanın Play'deki adı ve paket adı (`com.infinitymade.helalcheck` önerisi) uygun mu?
