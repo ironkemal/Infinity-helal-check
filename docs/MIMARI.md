@@ -1,10 +1,14 @@
-# Infinity Helal Check — Mimari Taslağı
+# Infinity Helal Check — Mimari
 
 Amaç: Marketteki bir ürünün barkodunu okutunca, içindekiler listesinde **haram** veya
 **şüpheli** bir madde olup olmadığını reklamsız, hızlı ve gerekçesiyle göstermek.
+Uygulama InfinityMade'in Google Play hesabından yayımlanacak ve birçok telefonda
+kullanılacak. Bu yüzden kararı ve ortak veriyi **sunucu** tutar.
 
 > Uygulama bir **fetva değil, ön eleme aracıdır**. Her sonuç, hangi maddenin neden
 > işaretlendiğini gösterir. Son karar kullanıcıya aittir.
+
+Kararlar: [docs/adr](adr/) · İş planı: [docs/IS-TASLAGI.md](IS-TASLAGI.md)
 
 ---
 
@@ -20,215 +24,254 @@ Amaç: Marketteki bir ürünün barkodunu okutunca, içindekiler listesinde **ha
 | Helal Arıyorum | Türkçe | |
 
 Ortak noktaları:
-- Hepsi aynı üç parçaya dayanıyor: **ürün veritabanı** (barkoddan içindekiler
-  listesine), **madde/E-kod kural listesi** ve **etiketten OCR/AI okuma** (ürün bulunamazsa).
+- Hepsi üç parçaya dayanıyor: **ürün veritabanı**, **madde/E-kod kural listesi** ve
+  ürün bulunamazsa **etiketten OCR/AI okuma**.
 - Çoğunun reklamı ya da ücretli paketi var. Birçoğu "AI kararıdır, bağlayıcı değildir"
   uyarısı veriyor.
-- Hiçbiri Türkiye'deki helal sertifikalarını resmî bir kaynaktan otomatik doğrulamıyor,
-  çünkü öyle açık bir kaynak yok (bkz. 3.3).
+- Hiçbiri helal sertifikasını resmî bir kaynaktan otomatik doğrulamıyor (bkz. 4.3).
 
-Bizim farkımız: reklam yok, hesap yok, her şey cihazda çalışıyor. Kural listesi açık
-ve düzenlenebilir. Sonuç her zaman gerekçesiyle geliyor.
+Bizim farkımız: reklam yok, hesap açmak gerekmiyor, kural listesi açık. Sonuç her
+zaman gerekçesiyle geliyor ve kullanıcılar eksik ürünleri tamamlayabiliyor.
 
 ---
 
 ## 2. Genel mimari
 
-İlk sürümde **sunucu yok**. Her şey telefonda çalışıyor ve internet yalnızca Open Food
-Facts'ten ürün çekmek için kullanılıyor.
-
 ```
-┌──────────────────────────── Mobil uygulama (Expo / React Native, TypeScript) ───┐
-│                                                                                  │
-│  [Kamera: barkod okuyucu] ──barkod──▶ ProductRepository                          │
-│                                        1) Yerel önbellek (SQLite)                │
-│                                        2) Open Food Facts API ──▶ önbelleğe yaz  │
-│                                        3) Bulunamadı ──▶ [OCR: etiket fotoğrafı] │
-│                                                │                                 │
-│                                                ▼ içindekiler metni + E-kodlar     │
-│                                   ┌─────────────────────────┐                    │
-│                                   │  Kural motoru (engine)  │◀── rules/*.json    │
-│                                   │  normalize → eşleştir → │    (uygulamaya     │
-│                                   │  karar + gerekçeler     │     gömülü, OTA    │
-│                                   └─────────────────────────┘     güncellenir)   │
-│                                                │                                 │
-│                                                ▼                                 │
-│              Sonuç ekranı: HARAM / ŞÜPHELİ / TEMİZ GÖRÜNÜYOR / VERİ YOK           │
-│              + işaretlenen maddeler, sebebi, kaynağı                             │
-│              + Geçmiş, Kendi notlarım (yerel)                                    │
-└──────────────────────────────────────────────────────────────────────────────────┘
-                     │ (isteğe bağlı, Faz 4)
-                     ▼
-        Küçük sunucusuz proxy (Cloudflare Worker): LLM ile belirsiz metin analizi,
-        kural listesi güncellemesi. API anahtarı telefonda durmaz.
+┌──────── Mobil uygulama (Expo / React Native, TS) ────────┐
+│ Barkod okuyucu · OCR (ML Kit, cihazda) · Sonuç ekranı     │
+│ Geçmiş ve ayarlar (cihazda, SQLite) · Mezhep seçimi       │
+└──────────────┬───────────────────────────────────────────┘
+               │ HTTPS, JSON  (anonim cihaz anahtarı)
+               ▼
+┌──────── API sunucusu (Node.js + Fastify, TS) ────────────┐
+│  /v1/products/:barkod   ürün + karar                      │
+│  /v1/analyze            OCR metninden karar               │
+│  /v1/contributions      eksik ürün/içerik gönderme        │
+│  /v1/reports            "Sonuç yanlış" bildirimi           │
+│                                                           │
+│  ProductService ──▶ 1) kendi DB  2) OFF önbelleği          │
+│                     3) Open Food Facts API (TTL ile)       │
+│  Kural motoru (packages/engine) ◀── rules/*.json (git)     │
+│  Hız sınırı · loglama (kişisel veri yok)                   │
+└──────┬──────────────────────────┬────────────────────────┘
+       ▼                          ▼
+  PostgreSQL                 Open Food Facts API
+  (ürünler, OFF önbelleği,   (ODbL, dakikada 100 okuma)
+   katkılar, bildirimler)
+       ▲
+┌──────┴──────── Yönetim paneli (basit web, giriş zorunlu) ─┐
+│ Katkı onayı · yanlış sonuç bildirimleri · ürün düzeltme    │
+└───────────────────────────────────────────────────────────┘
 ```
 
-### Neden bu yapı?
-- **Gizlilik ve hız:** Taranan ürünler kimseye gönderilmiyor (yalnızca OFF'a barkod
-  sorgusu gidiyor). İkinci taramada sonuç hemen geliyor.
-- **Bakım maliyeti sıfır:** Sunucu, veritabanı ya da hesap yönetimi yok.
-- **Test edilebilirlik:** Uygulamanın asıl değeri kural motorunda. Bu yüzden motor ayrı
-  bir TypeScript paketi; UI'dan bağımsız birim testleriyle doğrulanabilir.
+### Sunucunun görevleri
+1. **Tek doğru karar:** Kural motoru sunucuda çalışır. Kural listesi güncellenince
+   uygulamayı yeniden yayımlamak gerekmez. Her karar `rulesVersion` taşır. Kurallar
+   değişince önbellekteki kararlar yeniden hesaplanır.
+2. **Ortak ürün verisi:** Bir kullanıcının okuttuğu ya da tamamladığı ürün herkese
+   hızlı gelir. Open Food Facts (OFF) sorguları önbelleğe alınır, böylece OFF
+   limitine takılmayız.
+3. **Topluluk katkısı ve denetim:** Kullanıcılar eksik içindekiler metnini OCR ile
+   gönderebilir. Gönderilen metin yönetim panelinde onaylanmadan "doğrulanmış" sayılmaz.
+4. **Geri bildirim:** "Sonuç yanlış" bildirimleri panelde toplanır ve kural listesine
+   dönüşür.
+5. **Gizli anahtarlar:** İleride LLM gibi ücretli servisler eklenirse anahtarlar yalnız
+   sunucuda durur.
 
-### Teknoloji seçimi
+### Cihazda kalanlar
+- Kamera, barkod ve **OCR** cihazda yapılır. Sunucuya fotoğraf değil yalnız metin gider:
+  daha hızlı, daha ucuz ve gizlilik açısından daha iyi.
+- Tarama geçmişi ve ayarlar cihazda tutulur. Sunucuda kullanıcı hesabı yok.
+- Son karar önbellekte tutulur, böylece internet yokken de en son sonuç görünür.
+
+### Teknoloji
 
 | Katman | Seçim | Gerekçe |
 |---|---|---|
-| Mobil | **Expo (React Native) + TypeScript** | Tek kod tabanıyla iOS ve Android. Kural motoru aynı dilde, ileride sunucuyla paylaşılabilir. |
-| Barkod | `expo-camera` (EAN-13/EAN-8/UPC) | Yerleşik, ek ücret yok |
-| OCR | Google ML Kit Text Recognition (cihaz üzerinde) | Ücretsiz, çevrimdışı, Türkçe Latin alfabesini okuyor |
-| Yerel veri | `expo-sqlite` | Önbellek, geçmiş, kullanıcı notları |
-| Kural verisi | Repoda JSON + şema doğrulama | Git ile sürümlenir, PR ile gözden geçirilir |
-| Test | Vitest (motor), gerçek ürün örnekleriyle "golden" testler | |
-
-(Alternatif olarak Flutter da olur. Expo'yu seçmemin sebebi kural motorunun TS olarak
-paylaşılabilmesi.)
+| Mobil | Expo (React Native) + TypeScript | Tek kodla Android (ve ileride iOS). EAS Build ile Play'e AAB. |
+| Barkod / OCR | `expo-camera` / Google ML Kit Text Recognition | Ücretsiz, cihazda çalışıyor |
+| API | Node.js 22 + Fastify + TypeScript | Kural motoru uygulamayla aynı dilde; hızlı ve sade |
+| Veritabanı | PostgreSQL 16 (Drizzle ORM) | JSONB ile OFF verisi, ilişkisel katkı ve bildirim verisi |
+| Doğrulama | Zod şemaları (`packages/contracts`) | API sözleşmesini uygulama ve sunucu paylaşıyor |
+| Barındırma | Docker imajı; tek VPS ya da yönetilen servis (bkz. ADR-0002) | |
+| Test | Vitest; gerçek ürünlerle "golden" testler | |
+| CI | GitHub Actions: test, tip kontrolü, imaj | |
 
 ---
 
-## 3. Veri kaynakları
+## 3. API sözleşmesi (v1)
 
-### 3.1 Ürün verisi: Open Food Facts (ana kaynak)
+Kimlik doğrulama: Hesap yok. Uygulama ilk açılışta `POST /v1/devices` ile **anonim
+cihaz anahtarı** alır. Bu anahtar yalnız hız sınırı ve kötüye kullanımı engellemek
+için var. İleride Play Integrity ile güçlendirilebilir.
+
+```
+GET  /v1/products/:barcode?madhab=hanefi
+200 {
+  barcode, name, brand, imageUrl,
+  source: "off" | "community" | "admin",
+  dataQuality: "tam" | "eksik" | "yok",
+  verdict: {
+    status: "haram" | "supheli" | "temiz_gorunuyor" | "veri_yok",
+    findings: [{ term, matchedText, status, reason, sources[] }],
+    certificate: { signal: "etiket" | "yok", detail },
+    rulesVersion, computedAt
+  },
+  attribution: "Open Food Facts (ODbL)"
+}
+404 { barcode, verdict: { status: "veri_yok" }, canContribute: true }
+
+POST /v1/analyze        { text, barcode?, madhab? }           → verdict
+POST /v1/contributions  { barcode, ingredientsText, name?, brand? } → 202
+POST /v1/reports        { barcode, expected, message? }        → 202
+GET  /v1/rules/meta     → { rulesVersion, updatedAt }
+```
+
+---
+
+## 4. Veri kaynakları
+
+### 4.1 Open Food Facts
 - `GET https://world.openfoodfacts.org/api/v2/product/{barkod}?fields=...`
 - Kullanılacak alanlar: `product_name`, `brands`, `ingredients_text_tr`,
-  `ingredients_text` (yedek), `ingredients_tags`, `additives_tags`, `labels_tags`
-  (ör. `en:halal`), `ingredients_analysis_tags` (vegan/vejetaryen bilgisi; domuz ya da
-  hayvansal kaynağı yakalamaya yardımcı), `image_ingredients_url`.
-- Limitler: ürün okuma için dakikada 100 istek, arama için dakikada 10 istek (IP başına).
-  Kişisel kullanım için fazlasıyla yeterli. İsteklerde açıklayıcı bir `User-Agent`
-  gönderilmeli (kişisel bilgi olmadan, ör. `InfinityHelalCheck/0.1`).
-- Lisans: veri **ODbL** lisanslı, yani atıf vermek ve paylaşımı aynı lisansla sürdürmek
-  gerekiyor. Uygulamada "Veri: Open Food Facts" atfı olacak. OFF verisini başka
-  ürün veritabanlarıyla birleştirip kapalı tutmayacağız.
-- **Zayıf yanı:** Türk ürünlerinin (869 ile başlayan barkodlar) kapsamı kısmi ve bazı
-  ürünlerde Türkçe içindekiler metni yok. Bu boşluğu OCR dolduracak. Okunan metni
-  OFF'a geri göndermek de mümkün (yazma istekleri sınırsız), böylece veritabanı zamanla
-  gelişir.
+  `ingredients_text`, `ingredients_tags`, `additives_tags`, `labels_tags` (ör.
+  `en:halal`), `ingredients_analysis_tags`, `image_front_url`, `last_modified_t`.
+- Limitler: ürün okuma için dakikada 100, arama için dakikada 10 istek. Sunucudaki
+  önbellek bu sınırın altında kalmayı sağlar (TTL 7 gün). İsteklerde açıklayıcı bir
+  `User-Agent` gönderilir (`InfinityHelalCheck/1.0`).
+- **Lisans (ODbL):** Atıf vermek ve paylaşımı aynı lisansla sürdürmek zorunlu.
+  OFF verisi ile kendi verimiz ayrı tablolarda tutulur. Onaylı topluluk katkıları
+  OFF'a geri gönderilir (bkz. ADR-0003).
+- Zayıf yanı: Türk ürünlerinin kapsamı kısmi. Bu boşluğu OCR ve topluluk katkısı dolduracak.
 
-### 3.2 Madde ve E-kod kural listesi (kendi verimiz, asıl değer burada)
-`rules/` klasöründe sürümlü JSON dosyaları olacak:
+### 4.2 Kural listesi (asıl değer)
+`rules/` klasöründe, git'te sürümlenen JSON dosyaları. Değişiklikler PR ile gelir,
+CI'da şema ve golden testlerden geçer, sunucuyla birlikte yayına çıkar.
 
 ```jsonc
 // rules/additives.json
 { "code": "E120", "names": ["karmin", "koşinil", "carmine", "cochineal"],
-  "status": "haram",            // haram | supheli | temiz
-  "reason": "Böcekten elde edilen kırmızı boya",
+  "status": "haram", "reason": "Böcekten elde edilen kırmızı boya",
   "madhab": { "hanefi": "haram", "safii": "haram", "maliki": "supheli", "hanbeli": "haram" },
   "sources": ["GİMDES E-kod listesi", "OFF additives taxonomy"] }
 
 // rules/ingredients.json
 { "id": "jelatin", "patterns": ["jelatin", "gelatin", "gelatine"],
-  "status": "supheli",
-  "reason": "Kaynağı belirtilmemişse domuz kaynaklı olabilir",
+  "status": "supheli", "reason": "Kaynağı belirtilmemişse domuz kaynaklı olabilir",
   "overrides": [ { "if_near": ["sığır", "dana", "balık", "helal"], "status": "temiz_gorunuyor" },
                  { "if_near": ["domuz", "pork", "porc", "schwein"], "status": "haram" } ] }
 ```
 
-İlk sürümün kapsamı (örnekler):
-- **Kesin haram:** domuz ve türevleri (domuz yağı, lard, bacon, pork, Schwein),
-  E120 karmin, alkollü içecekler (şarap, likör, bira, rom) ve bunların maddeleri.
-- **Şüpheli (kaynağa bağlı):** E441 jelatin, E471/E472a–f/E473–E477 mono- ve
-  digliseritler, E422 gliserol, E542 kemik fosfatı, E631/E627/E635, E920 L-sistein,
-  E904 şellak, peynir mayası/şirden, "aroma" (alkol taşıyıcı olabilir), vanilya ekstraktı,
-  whey (peynir mayasına bağlı), hayvansal yağ.
-- **Yanlış pozitif tuzakları (motor bunları temiz saymalı):** "alkolsüz",
-  "şeker alkolü" (sorbitol vb.), "bitkisel gliserin", "sığır jelatini",
-  "mikrobiyal maya".
+İlk sürümün kapsamı:
+- **Kesin haram:** domuz ve türevleri, E120 karmin, alkollü içecekler ve bunların maddeleri.
+- **Şüpheli:** E441, E471, E472a–f, E473–E477, E422, E542, E631/E627/E635, E920,
+  E904, peynir mayası/şirden, "aroma", vanilya ekstraktı, whey, hayvansal yağ.
+- **Yanlış pozitif tuzakları (temiz sayılmalı):** "alkolsüz", "şeker alkolü",
+  "bitkisel gliserin", "sığır jelatini", "mikrobiyal maya".
 
-Başlangıç kaynakları:
-- OFF katkı taksonomisi (`static.openfoodfacts.org/data/taxonomies/additives.json`),
-  her E-kodun vegan/vejetaryen bilgisini içeriyor.
-- GİMDES ve benzeri kuruluşların yayımladığı E-kod listeleri. Bunlar elle
-  aktarılacak ve her kayıtta kaynağı yazılacak.
-- Kendi testlerimiz: market ürünlerinden toplanan gerçek içindekiler metinleri.
+Başlangıç kaynakları: OFF katkı taksonomisi, GİMDES ve benzeri kuruluşların E-kod
+listeleri (her kayıtta kaynağı yazılır), marketten toplanan gerçek ürün metinleri.
 
-### 3.3 Helal sertifikası
-- Türkiye'de sertifikaları **HAK (Helal Akreditasyon Kurumu)** tarafından akredite
-  edilen kuruluşlar veriyor (ör. GİMDES). HAK kendisi ürün sertifikası vermiyor.
-- Araştırmamda sertifikalı ürünlerin **barkodla sorgulanabildiği açık bir veritabanı
-  bulamadım.** Bu yüzden sertifika bilgisi şu sinyallerden geliyor:
-  1. OFF `labels_tags` alanında `en:halal` ya da belirli bir sertifikacı etiketi
-     (kullanıcıların girdiği veri, doğrulanmamış),
-  2. OCR ile etiket üzerinde "helal" logosu ya da metni,
-  3. Kullanıcının kendi işareti ("bu ürünün sertifikasını kontrol ettim").
-- Sahte helal logoları dolaşımda (GİMDES bu konuda uyarı yaptı). Bu yüzden sertifika
-  sinyali **kararı yalnızca güçlendirir, haram bir maddeyi asla temize çevirmez.**
-- HAK'ın akredite kuruluş listesini uygulamaya gömüp logoda okunan kuruluşun listede
-  olup olmadığını göstermek mümkün.
-
-### 3.4 Ek sinyal: barkod öneki
-869 ile başlayan barkod, firmanın GS1 Türkiye'ye kayıtlı olduğunu gösterir. Bu,
-üretim yeri ya da helal olduğu anlamına gelmez. Bilgi olarak gösterilebilir ama
-kararı etkilememeli.
+### 4.3 Helal sertifikası
+- Türkiye'de sertifikaları **HAK** tarafından akredite edilen kuruluşlar (ör. GİMDES)
+  veriyor. HAK kendisi ürün sertifikası vermiyor.
+- Barkodla sorgulanabilen açık bir sertifikalı ürün veritabanı **bulunamadı**.
+  Sertifika şu sinyallerden gelir: OFF `labels_tags`, OCR ile okunan "helal" ibaresi
+  ve kuruluş adı, yönetim panelinde elle doğrulanan kayıt.
+- Sahte logolar dolaştığı için sertifika sinyali **haram bir maddeyi asla temize
+  çevirmez**, yalnız ek bilgi olarak gösterilir.
 
 ---
 
-## 4. Kural motoru
+## 5. Kural motoru (`packages/engine`)
 
 ```
-analyze(input: { ingredientsText?, additivesTags?, labelsTags?, ocrText? },
-        settings: { madhab, strictness }) → Verdict
+analyze(input: { ingredientsText?, additivesTags?, labelsTags? },
+        settings: { madhab }) → Verdict
 ```
+1. **Normalize:** Türkçe küçük harf (`İ→i`, `I→ı`), noktalama sadeleştirilir,
+   parantez yapısı korunur ("jelatin (sığır)").
+2. **E-kodlar:** `E\s?-?\d{3,4}[a-f]?` regex'i ve OFF `additives_tags`.
+3. **Maddeler:** Kelime sınırına duyarlı arama, TR/EN/DE/FR eş anlamlılar. Önce
+   olumsuzlama ve yanlış pozitif listesi kontrol edilir.
+4. **Yakınlık kuralları:** Aynı parantez ya da öbek içindeki "sığır", "domuz" veya
+   "helal" ifadesine göre durum değişir.
+5. **Karar:** En kötü durum kazanır. Mezhep tablosu uygulanır.
 
-1. **Normalize:** Türkçe küçük harfe çevir (`İ→i`, `I→ı` doğru şekilde), aksanları
-   ve noktalamayı sadeleştir, parantez içlerini koru (kaynak bilgisi genelde orada:
-   "jelatin (sığır)").
-2. **E-kodları çıkar:** `E\s?-?\d{3,4}[a-f]?` regex'i, ayrıca OFF `additives_tags`.
-3. **Madde eşleştir:** Kelime sınırına duyarlı arama. TR, EN, DE ve FR eş anlamlıları
-   (ithal ürünler için). Olumsuzlama ve yanlış pozitif listesi önce kontrol edilir.
-4. **Yakınlık kuralları:** Aynı parantez ya da öbek içinde "sığır", "domuz" veya
-   "helal" geçiyorsa durumu değiştir.
-5. **Karar:** En kötü durum kazanır (haram > şüpheli > temiz). Mezhep ayarı
-   `madhab` tablosundan okunur.
-6. **Çıktı:** `{ status, findings: [{ term, matchedText, status, reason, source }],
-   certificate: { signal, source }, dataQuality: "tam" | "eksik" | "yok" }`
+Motor saf TypeScript'tir, G/Ç yapmaz. Sunucu kullanır. Uygulama da çevrimdışı
+yedek olarak kullanabilir.
 
-Sonuç durumları:
-- 🔴 **HARAM:** En az bir kesin haram madde var.
-- 🟠 **ŞÜPHELİ:** Kaynağı belirsiz madde var. Hangisi ve neden, ekranda yazar.
-- 🟢 **TEMİZ GÖRÜNÜYOR:** Bilinen sorunlu madde yok. Sertifika sinyali varsa ayrıca
-  gösterilir. "Helal" demiyoruz, "sorunlu madde bulunamadı" diyoruz.
-- ⚪ **VERİ YOK:** İçindekiler bilinmiyor; kullanıcı etiketin fotoğrafını çekmeye
-  yönlendirilir.
+Sonuç durumları: 🔴 HARAM · 🟠 ŞÜPHELİ · 🟢 TEMİZ GÖRÜNÜYOR · ⚪ VERİ YOK.
+"Helal" demiyoruz, "sorunlu madde bulunamadı" diyoruz.
 
 ---
 
-## 5. Repo yapısı (öneri)
+## 6. Veritabanı (taslak)
 
-```
-/app                 Expo uygulaması (ekranlar, kamera, OCR, SQLite)
-/packages/engine     Kural motoru (saf TS, bağımlılıksız) + testler
-/rules               additives.json, ingredients.json, certifiers.json + JSON şeması
-/rules/fixtures      Gerçek ürünlerden içindekiler metinleri + beklenen sonuçlar
-/docs                Bu belge, kaynaklar, katkı rehberi
-```
+| Tablo | İçerik |
+|---|---|
+| `off_cache` | barcode (PK), raw JSONB, fetched_at, off_last_modified |
+| `products` | barcode (PK), name, brand, ingredients_text, source (community/admin), verified_by, updated_at |
+| `verdicts` | barcode, madhab, rules_version, result JSONB, computed_at |
+| `contributions` | id, barcode, ingredients_text, name, brand, device_id, status (bekliyor/onaylandi/reddedildi), created_at |
+| `reports` | id, barcode, expected, message, device_id, status, created_at |
+| `devices` | id, key_hash, created_at, last_seen_at, blocked |
+| `admins` | id, email, password_hash / OAuth |
+
+OFF verisi (`off_cache`) ile bizim verimiz (`products`) ayrı tutulur (ODbL).
 
 ---
 
-## 6. Yol haritası
+## 7. Repo yapısı
+
+```
+/apps/mobile          Expo uygulaması
+/apps/api             Fastify sunucu (+ Dockerfile)
+/apps/admin           Yönetim paneli (ilk sürümde API içinde basit sayfalar olabilir)
+/packages/engine      Kural motoru + testler
+/packages/contracts   Zod şemaları ve API tipleri
+/rules                additives.json, ingredients.json, certifiers.json + şema
+/rules/fixtures       Gerçek ürün metinleri + beklenen sonuçlar
+/docs, /docs/adr      Mimari, kararlar
+```
+pnpm workspaces ile tek repo.
+
+---
+
+## 8. Yayın (Google Play, InfinityMade hesabı)
+
+- EAS Build ile AAB. Paket adı önerisi: `com.infinitymade.helalcheck`.
+- Yayın yolu: Dahili test → Kapalı test → Üretim. (Kişisel geliştirici hesaplarında
+  üretimden önce 12 test kullanıcısıyla 14 gün kapalı test zorunlu. Kurum hesapları
+  bundan muaf. Play Console'da hesabın türünü kontrol edin.)
+- **Veri güvenliği formu:** Kişisel veri toplanmaz. Cihaz anahtarı, barkod ve
+  isteğe bağlı içindekiler metni gönderilir. KVKK için kısa bir gizlilik politikası
+  sayfası gerekir.
+- Uygulamada "Veri: Open Food Facts (ODbL)" atfı ve "Bu bir fetva değildir" uyarısı yer alır.
+
+---
+
+## 9. Yol haritası
 
 | Faz | Kapsam | Bitti sayılması için |
 |---|---|---|
-| **0** | Kural motoru + ilk kural listesi (~150 E-kod, ~60 madde) + golden testler | 30 gerçek üründe beklenen sonuç |
-| **1 (MVP)** | Barkod → OFF → motor → sonuç ekranı, geçmiş, önbellek | Telefonda okutulan bir ürün 2 saniyede sonuç veriyor |
-| **2** | Ürün bulunamazsa ya da içerik yoksa OCR ile etiket okuma | Barkodsuz/OFF'ta olmayan ürünlerde de sonuç |
-| **3** | Mezhep ayarı, kullanıcı notları, OCR metnini OFF'a gönderme | |
-| **4 (isteğe bağlı)** | Cloudflare Worker + LLM ile belirsiz metinlerin yorumu, kural listesinin OTA güncellenmesi | |
-
-Dağıtım: Kişisel kullanım için Android'de APK (EAS Build) yeterli. iOS için TestFlight
-ya da Apple Developer hesabı (yıllık ücretli) gerekiyor.
+| **0** | Monorepo iskeleti, kural motoru, ilk kural listesi, golden testler, CI | 30 gerçek üründe beklenen sonuç |
+| **1** | API: ürün sorgulama + OFF önbelleği + karar, Postgres, Docker, yayına alma | `GET /v1/products/:barkod` canlıda 500 ms altında |
+| **2** | Mobil MVP: barkod → API → sonuç ekranı, geçmiş, mezhep ayarı | Dahili testte 5 telefonda çalışıyor |
+| **3** | OCR + `/v1/analyze` + katkı gönderme + yönetim paneli | Eksik ürün tamamlanıp onaylanabiliyor |
+| **4** | Play kapalı test → üretim, gizlilik politikası, yanlış sonuç bildirimi | Play Store'da yayında |
+| **5 (isteğe bağlı)** | LLM ile belirsiz metin yorumu (sunucuda), onaylı katkıları OFF'a gönderme | |
 
 ---
 
-## 7. Riskler
-
-- **Yanlış negatif (en tehlikelisi):** Eksik ya da yanlış içindekiler verisi. Bunun için
-  "VERİ YOK" ile "TEMİZ GÖRÜNÜYOR" kesin olarak ayrılıyor ve OFF verisinin son
-  güncellenme tarihi gösteriliyor.
-- **Fıkhi farklılıklar:** Mezhep ayarı ve her kaydın kaynağının yazılması.
-- **OFF kapsamı:** OCR ile doldurulacak, toplanan veri OFF'a geri gönderilecek.
-- **Lisans:** OFF verisine ODbL atfı verilecek. Kural listemiz ayrı tutulup kendi
-  lisansımızla yayımlanabilir.
+## 10. Riskler
+- **Yanlış negatif (en tehlikelisi):** "VERİ YOK" ile "TEMİZ GÖRÜNÜYOR" kesin olarak
+  ayrılır. Topluluk katkısı onaylanmadan "doğrulanmış" sayılmaz.
+- **Kötüye kullanım:** Hız sınırı, cihaz engelleme ve katkı onayı.
+- **Fıkhi farklılıklar:** Mezhep ayarı ve her kaydın kaynağı.
+- **Sunucu maliyeti ve bakımı:** Tek küçük sunucu yeterli. Yedekleme ve izleme Faz 1'e dahil.
+- **Lisans:** OFF verisi ODbL. Kural listemiz ayrı lisanslanabilir.
 
 ## Kaynaklar
 - Open Food Facts API: https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/
