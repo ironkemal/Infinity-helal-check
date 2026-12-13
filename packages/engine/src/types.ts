@@ -101,6 +101,8 @@ export interface Finding {
   reason: Text;
   /** Durumu değiştiren ayar/sinyal notu (sertifika, vegan, mezhep...). */
   note?: Text;
+  /** Yalnız durum mezhebe göre değişiyorsa: 4 mezhep için etkin durum. */
+  byMadhab?: Partial<Record<Madhab, RuleStatus>>;
   sources: string[];
   reviewed: boolean;
 }

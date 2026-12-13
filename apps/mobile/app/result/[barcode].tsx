@@ -3,9 +3,10 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityIndicator, Animated, Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "../../src/api";
+import { WhyBlock } from "../../src/components/WhyBlock";
+import { MADHABS } from "../../src/lib/settings";
 import { HighlightedText } from "../../src/components/HighlightedText";
 import { Card, GroupedScroll, IconSquare, ListRow, ListSection, PrimaryButton, SecondaryButton, SegmentedControl, Sheet, StatusBadge, StatusHero } from "../../src/components/ui";
-import type { VerdictT } from "@helal/contracts";
 import { getCachedResult, putCachedResult, recordScan } from "../../src/db";
 import { pickText, type TranslationKey } from "../../src/i18n";
 import { needsIngredientsPhoto, shouldGoToOcr } from "../../src/lib/nodata";
@@ -89,8 +90,7 @@ export default function ResultScreen() {
 
   const fs = useFindingStyle();
   const findings = verdict?.findings ?? [];
-  const problems = findings.filter((f) => f.status === "haram" || f.status === "supheli");
-  const infos = findings.filter((f) => f.status !== "haram" && f.status !== "supheli");
+  const infos = findings;
   const texts = product?.ingredientsTexts ?? [];
   const langEntry = texts.find((x) => x.lang === lang);
   const langOk = !!langEntry || (texts.length === 0 && (!product?.ingredientsLang || product.ingredientsLang === lang));
@@ -164,13 +164,8 @@ export default function ResultScreen() {
             </View>
           </View>
 
-          {problems.length > 0 ? (
-            <ListSection>
-              {problems.map((f, i) => (
-                <ProblemRow key={`${f.ruleId}-${i}`} finding={f} />
-              ))}
-            </ListSection>
-          ) : null}
+          <WhyBlock verdict={verdict} />
+          <MadhabChooser />
 
           <Collapsible title={t("result.details")}>
             {product ? (
@@ -248,41 +243,40 @@ export default function ResultScreen() {
   );
 }
 
-type Finding = VerdictT["findings"][number];
-
-function ProblemRow({ finding: f }: { finding: Finding }) {
-  const { t, lang } = useSettings();
+function MadhabChooser() {
+  const { t, settings, update } = useSettings();
   const p = useTheme();
-  const v = useFindingStyle()[f.status];
   const [open, setOpen] = useState(false);
-  const name = `${pickText(f.name, lang)}${f.code ? ` (${f.code})` : ""}${!f.reviewed ? " *" : ""}`;
+  const label = t(`settings.madhab.${settings.madhab}`);
   return (
-    <Pressable
-      onPress={() => setOpen((o) => !o)}
-      accessibilityRole="button"
-      accessibilityState={{ expanded: open }}
-      accessibilityHint={t("result.moreInfo")}
-      style={s.problem}
-    >
-      <IconSquare icon={v.icon} color={v.color} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[type.headline, { color: p.label }]}>{name}</Text>
-        <Text numberOfLines={open ? undefined : 1} style={[type.subhead, { color: p.secondaryLabel }]}>
-          {pickText(f.reason, lang)}
-        </Text>
-        {open ? (
-          <>
-            {f.note ? (
-              <Text style={[type.footnote, { color: p.secondaryLabel, fontStyle: "italic" }]}>{pickText(f.note, lang)}</Text>
-            ) : null}
-            <Text style={[type.footnote, { color: p.secondaryLabel }]}>
-              {t("result.matched")}: <Text style={{ fontWeight: "700", color: p.label }}>{f.matchedText}</Text>
-            </Text>
-          </>
-        ) : null}
-      </View>
-      <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color={p.tertiaryLabel} />
-    </Pressable>
+    <>
+      <Pressable
+        onPress={() => setOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel={`${t("madhab.mine")}: ${label}`}
+        style={s.chooser}
+      >
+        <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("madhab.mine")}: </Text>
+        <Text style={[type.subhead, { color: p.tint, fontWeight: "600" }]}>{label}</Text>
+        <Ionicons name="chevron-down" size={14} color={p.tint} style={{ marginLeft: 3 }} />
+      </Pressable>
+      <Sheet visible={open} onClose={() => setOpen(false)} title={t("madhab.pick")} closeLabel={t("common.close")}>
+        <ListSection footer={t("settings.madhabHint")}>
+          {MADHABS.map((m) => (
+            <ListRow
+              key={m}
+              title={t(`settings.madhab.${m}`)}
+              checked={settings.madhab === m}
+              role="radio"
+              onPress={() => {
+                update("madhab", m);
+                setOpen(false);
+              }}
+            />
+          ))}
+        </ListSection>
+      </Sheet>
+    </>
   );
 }
 
@@ -395,7 +389,7 @@ const s = StyleSheet.create({
   center: { alignItems: "center", gap: 8, padding: 40 },
   productRow: { flexDirection: "row", gap: spacing.md, alignItems: "center", marginHorizontal: spacing.xl },
   image: { width: 44, height: 44, borderRadius: radius.sm },
-  problem: { flexDirection: "row", gap: spacing.md, padding: spacing.lg, alignItems: "flex-start" },
+  chooser: { flexDirection: "row", alignItems: "center", justifyContent: "center", minHeight: 44 },
   collHead: { flexDirection: "row", alignItems: "center", padding: spacing.lg, minHeight: 48 },
   reportBtn: { alignSelf: "center", paddingVertical: spacing.md, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: "center" },
   input: { minHeight: 96, padding: spacing.lg, textAlignVertical: "top" },

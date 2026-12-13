@@ -7,14 +7,16 @@ import type {
   AnalyzeSettings,
   Category,
   Finding,
+  Madhab,
   RuleSet,
   RuleStatus,
   Text,
   Verdict,
 } from "./types";
 
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.2.0";
 
+const MADHABS: Madhab[] = ["hanefi", "safii", "maliki", "hanbeli"];
 const RANK: Record<RuleStatus, number> = { haram: 0, supheli: 1, bilgi: 2, temiz: 3 };
 
 interface RawMatch {
@@ -103,52 +105,69 @@ export function analyze(
     if (rule.category === "istisna") continue;
     const ctx =
       m.start >= 0 ? folded.slice(...itemContext(folded, m.start, m.end)) : "";
-    let status: RuleStatus = rule.status;
-    let category: Category = rule.category;
-    let reason: Text = rule.reason;
-    let note: Text | undefined;
-    let explained = false;
-
     const ov = m.cr.overrides.find((o) => o.terms.some((t) => ctx.includes(t)));
-    if (ov) {
-      status = ov.override.status;
-      if (ov.override.category) category = ov.override.category;
-      if (ov.override.reason) reason = ov.override.reason;
-      explained = true;
-    } else if (strict && rule.strict_status) {
-      status = rule.strict_status;
-    } else {
-      const md = rule.madhab?.[madhab];
-      if (md && md !== status) {
-        status = md;
-        note = { tr: "Mezhep ayarına göre", de: "Gemäß Rechtsschule-Einstellung" };
+
+    const evaluate = (mh: Madhab) => {
+      let status: RuleStatus = rule.status;
+      let category: Category = rule.category;
+      let reason: Text = rule.reason;
+      let note: Text | undefined;
+      let explained = false;
+      if (ov) {
+        status = ov.override.status;
+        if (ov.override.category) category = ov.override.category;
+        if (ov.override.reason) reason = ov.override.reason;
+        explained = true;
+      } else if (strict && rule.strict_status) {
+        status = rule.strict_status;
+      } else {
+        const md = rule.madhab?.[mh];
+        if (md && md !== status) {
+          status = md;
+          note = { tr: "Mezhep ayarına göre", de: "Gemäß Rechtsschule-Einstellung" };
+        }
       }
+
+      if (category === "kesim" && meatPolicy === "kabul" && status === "supheli") {
+        status = "bilgi";
+        note = {
+          tr: "Ehl-i kitap kesimi kabul ayarına göre",
+          de: "Gemäß Einstellung: Schlachtung der Leute des Buches akzeptiert",
+        };
+      }
+      if (
+        certificate.signal !== "yok" &&
+        (category === "kesim" || category === "hayvansal_kaynak") &&
+        status === "supheli"
+      ) {
+        status = "bilgi";
+        note = {
+          tr: "Helal sertifika/ibare sinyali var",
+          de: "Halal-Zertifikat/Hinweis vorhanden",
+        };
+      }
+      if (vegan && category === "hayvansal_kaynak" && status === "supheli") {
+        status = "temiz";
+        note = { tr: "OFF: ürün vegan", de: "OFF: Produkt vegan" };
+      }
+      return { status, category, reason, note, explained };
+    };
+
+    const { status, category, reason, note, explained } = evaluate(madhab);
+
+    // Yalnız mezhebe göre değişen kural varsa (override/strict mezhepten bağımsız).
+    let byMadhab: Partial<Record<Madhab, RuleStatus>> | undefined;
+    if (!ov && rule.madhab && !(strict && rule.strict_status)) {
+      const all = {} as Record<Madhab, RuleStatus>;
+      let differs = false;
+      for (const mh of MADHABS) {
+        all[mh] = mh === madhab ? status : evaluate(mh).status;
+        if (all[mh] !== status) differs = true;
+      }
+      if (differs) byMadhab = all;
     }
 
-    if (category === "kesim" && meatPolicy === "kabul" && status === "supheli") {
-      status = "bilgi";
-      note = {
-        tr: "Ehl-i kitap kesimi kabul ayarına göre",
-        de: "Gemäß Einstellung: Schlachtung der Leute des Buches akzeptiert",
-      };
-    }
-    if (
-      certificate.signal !== "yok" &&
-      (category === "kesim" || category === "hayvansal_kaynak") &&
-      status === "supheli"
-    ) {
-      status = "bilgi";
-      note = {
-        tr: "Helal sertifika/ibare sinyali var",
-        de: "Halal-Zertifikat/Hinweis vorhanden",
-      };
-    }
-    if (vegan && category === "hayvansal_kaynak" && status === "supheli") {
-      status = "temiz";
-      note = { tr: "OFF: ürün vegan", de: "OFF: Produkt vegan" };
-    }
-
-    if (status === "temiz" && !explained && !note) continue;
+    if (status === "temiz" && !explained && !note && !byMadhab) continue;
 
     findings.push({
       ruleId: rule.id,
@@ -160,6 +179,7 @@ export function analyze(
       category,
       reason,
       ...(note ? { note } : {}),
+      ...(byMadhab ? { byMadhab } : {}),
       sources: rule.sources,
       reviewed: rule.reviewed,
     });

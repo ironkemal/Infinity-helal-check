@@ -210,3 +210,19 @@ describe("performance", () => {
     expect(avg).toBeLessThan(3);
   });
 });
+
+describe("byMadhab", () => {
+  it("is set when the status differs across madhabs", () => {
+    const f = run("E120").findings[0]!;
+    expect(f.status).toBe("haram");
+    expect(f.byMadhab).toEqual({ hanefi: "haram", safii: "haram", maliki: "supheli", hanbeli: "haram" });
+    const g = run("E120", { madhab: "maliki" }).findings[0]!;
+    expect(g.status).toBe("supheli");
+    expect(g.byMadhab?.hanefi).toBe("haram");
+  });
+  it("is absent when no madhab difference exists", () => {
+    expect(run("Schweinefett").findings[0]!.byMadhab).toBeUndefined();
+    expect(run("Jelatin, schwein").findings.every((f) => f.byMadhab === undefined)).toBe(true);
+  });
+  it("engine version", () => expect(ENGINE_VERSION).toBe("0.2.0"));
+});

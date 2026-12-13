@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { pickText } from "../i18n";
 import { useSettings } from "../state/SettingsContext";
 import { spacing, type, useFindingStyle, useTheme } from "../theme";
+import { WhyBlock } from "./WhyBlock";
 import { IconSquare, ListRow, ListSection, StatusBadge, StatusHero } from "./ui";
 
 export function VerdictView({ verdict, between }: { verdict: VerdictT; between?: ReactNode }) {
@@ -17,6 +18,7 @@ export function VerdictView({ verdict, between }: { verdict: VerdictT; between?:
     <View style={{ gap: spacing.xl }}>
       <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} sub={t(`status.sub.${verdict.status}`)} />
       {between}
+      <WhyBlock verdict={verdict} />
 
       <ListSection header={t("result.findings")} footer={anyUnreviewed ? `* ${t("result.notReviewed")}` : undefined}>
         {verdict.findings.length === 0 ? (

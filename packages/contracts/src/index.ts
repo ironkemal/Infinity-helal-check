@@ -34,6 +34,7 @@ export const Finding = z.object({
   category: Category,
   reason: TextZ,
   note: TextZ.optional(),
+  byMadhab: z.object({ hanefi: RuleStatus, safii: RuleStatus, maliki: RuleStatus, hanbeli: RuleStatus }).partial().optional(),
   sources: z.array(z.string()),
   reviewed: z.boolean(),
 });
