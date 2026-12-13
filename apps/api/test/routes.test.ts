@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
 import { clearDeviceCache } from "../src/devices";
 import type { Env } from "../src/env";
+import { SettingsQuery } from "@helal/contracts";
 import { fakeAnalyze, fakeRepos } from "./helpers";
 
 const { repos, state } = fakeRepos();
@@ -40,6 +41,24 @@ describe("dogrulama", () => {
     const res = await post("/v1/analyze", { text: "Schweinefett, Zucker" });
     expect(res.status).toBe(200);
     expect(((await res.json()) as any).status).toBe("haram");
+  });
+  it("strict varsayilan acik, strict=0 ile kapanir", async () => {
+    const seen: boolean[] = [];
+    const spy = createApp({
+      makeRepos: () => repos,
+      analyze: (i, st) => { seen.push(st.strict); return fakeAnalyze(i, st); },
+      rulesVersion: "r", engineVersion: "e", fetchOff: async () => ({ status: 0 }),
+    });
+    const postSpy = (body: unknown) => spy.request("/v1/analyze", { method: "POST", headers: H, body: JSON.stringify(body) }, env);
+    await postSpy({ text: "Zucker, Aroma" });
+    await postSpy({ text: "Zucker, Aroma", strict: false });
+    await postSpy({ text: "Zucker, Aroma", strict: true });
+    expect(seen).toEqual([true, false, true]);
+  });
+  it("SettingsQuery strict varsayilan true", () => {
+    expect(SettingsQuery.parse({}).strict).toBe(true);
+    expect(SettingsQuery.parse({ strict: "0" }).strict).toBe(false);
+    expect(SettingsQuery.parse({ strict: "1" }).strict).toBe(true);
   });
   it("contributions ve reports 202", async () => {
     expect((await post("/v1/contributions", { barcode: "bad", ingredientsText: "xyz abc" })).status).toBe(400);

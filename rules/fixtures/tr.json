@@ -745,5 +745,254 @@
         }
       ]
     }
+  },
+  {
+    "id": "tr-rom-aromasi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, yağ, rom aroması."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-rumaroma",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-likor",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Çikolata, kahve likörü, şeker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-likoer",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-peynir-mikrobiyal",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Süt, tuz, peynir (mikrobiyal maya)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-peynir-strict",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, peynir, domates."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-enzim",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, su, enzim."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "enzym-unbestimmt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kolajen",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, kolajen."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kollagen",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-ic-yagi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, iç yağı, tuz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "tierfett",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-et-suyu",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Pirinç, et suyu, tuz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "bruehe-tierisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kan-plazmasi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Et, kan plazması, tuz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "blut",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-emulgator-belirsiz",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, şeker, emülgatör, tuz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "emulgator-unbestimmt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-emulgator-soya",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, şeker, emülgatör: soya lesitini."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "emulgator-unbestimmt"
+      ]
+    }
+  },
+  {
+    "id": "tr-aroma-strict",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, doğal aroma verici."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
   }
 ]

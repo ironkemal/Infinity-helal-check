@@ -1025,5 +1025,482 @@
         }
       ]
     }
+  },
+  {
+    "id": "de-vanilleeis-vegan-aroma",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kokosmilch, Zucker, Aroma, Verdickungsmittel: Guarkernmehl."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-zitronenaroma-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, Zitronenaroma."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-zitronenaroma-nicht-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; strict=0 ile gevşetme hâlâ mümkün",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, Zitronenaroma."
+    },
+    "settings": {
+      "strict": false
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rumaroma",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Butter, Rum-Aroma, Eier."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-rumaroma",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rumrosinen",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Rumrosinen, Zucker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-rumaroma",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rumpsteak-kein-alkohol",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik; Rumpsteak alkol değil, yalnız et",
+    "input": {
+      "ingredientsText": "Zutaten: Rumpsteak (Rind), Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-rum"
+      ]
+    }
+  },
+  {
+    "id": "de-amaretto-sake",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mascarpone, Amaretto, Sake."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-weitere",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-kaese-mikrobiell",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Milch, Salz, Käse (mikrobielles Lab)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-kaese-unspezifisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Käse, Tomaten."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-enzym-unbestimmt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Salz, Enzyme."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "enzym-unbestimmt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-enzym-mikrobiell",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Enzyme (mikrobiell)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "enzym-unbestimmt",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-enzymatisch-kein-treffer",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Reis, enzymatisch behandelt."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "enzym-unbestimmt"
+      ]
+    }
+  },
+  {
+    "id": "de-kollagen-schwein",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Kollagen (Schwein)."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "kollagen",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rindertalg",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Salz, Rindertalg."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "tierfett",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-gaensefett",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Gänsefett, Zwiebeln."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "tierfett",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-huehnerbruehe",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Nudeln, Hühnerbrühe, Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "bruehe-tierisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-gemuesebruehe-ok",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Nudeln, Gemüsebrühe, Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "bruehe-tierisch"
+      ]
+    }
+  },
+  {
+    "id": "de-blutplasma",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Fleisch, Blutplasma, Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "blut",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-blutorange-ok",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Blutorangensaft, Zucker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "blut"
+      ]
+    }
+  },
+  {
+    "id": "de-emulgator-unbestimmt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Zucker, Emulgator, Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "emulgator-unbestimmt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-emulgator-sojalecithin",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Zucker, Emulgator: Sojalecithin."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "emulgator-unbestimmt"
+      ]
+    }
+  },
+  {
+    "id": "de-emulgator-klammer-lecithin",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Mehl, Emulgator (Sonnenblumenlecithine), Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "emulgator-unbestimmt",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-weinessig-bleibt-info",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Gurken, Weinessig, Salz."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
   }
 ]
