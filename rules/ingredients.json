@@ -691,8 +691,8 @@
     {
       "id": "vanille-extrakt",
       "name": {
-        "tr": "Vanilya ekstraktı",
-        "de": "Vanilleextrakt"
+        "tr": "Vanilya özütü / doğal vanilya aroması",
+        "de": "Vanilleextrakt / natürliches Vanillearoma"
       },
       "category": "alkol",
       "status": "supheli",
@@ -714,12 +714,18 @@
       ],
       "patterns": [
         "*vanilleextrakt",
+        "*vanillearoma",
+        "vanille aroma",
+        "*vanilleschotenextrakt",
         "vanilla extract",
-        "vanilya ekstrakt"
+        "vanilla flavour",
+        "vanilla flavor",
+        "vanilya ekstrakt",
+        "vanilya aroma"
       ],
       "reason": {
-        "tr": "Genellikle alkol bazlıdır",
-        "de": "Meist auf Alkoholbasis"
+        "tr": "Doğal vanilya özütü ve aroması genellikle alkolle (etanol) çıkarılır; ürün helal sertifikalı değilse alkol kalıntısı olabilir.",
+        "de": "Natürlicher Vanilleextrakt und natürliches Vanillearoma werden meist mit Alkohol (Ethanol) gewonnen; ohne Halal-Zertifikat können Alkoholreste enthalten sein."
       },
       "sources": [
         "Genel bilgi"

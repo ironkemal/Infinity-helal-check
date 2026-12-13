@@ -975,5 +975,55 @@
     "expected": {
       "status": "temiz_gorunuyor"
     }
+  },
+  {
+    "synthetic": false,
+    "note": "Gerçek ürün metni: Open Food Facts 8711327618671 (Bourbon Vanille Eis vegan), kısaltılmış",
+    "id": "de-vanillearoma-vegan-eis",
+    "lang": "de",
+    "input": {
+      "ingredientsText": "Wasser, Zucker, Glukosesirup, Kokosfett, Stabilisatoren (Johannisbrotkernmehl, Guarkernmehl), natürliches Vanillearoma, Emulgator (Mono- und Diglyceride von Speisefettsäuren), Salz, vermahlene Vanilleschoten.",
+      "analysisTags": [
+        "en:vegan"
+      ]
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "vanille-extrakt",
+          "status": "supheli"
+        },
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "temiz"
+        }
+      ],
+      "mustNotInclude": [
+        "aroma"
+      ]
+    }
+  },
+  {
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "id": "de-vanille-aroma-getrennt",
+    "lang": "de",
+    "input": {
+      "ingredientsText": "Milch, Zucker, Vanille-Aroma, Aroma."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "vanille-extrakt",
+          "status": "supheli"
+        },
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
   }
 ]
