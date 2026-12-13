@@ -378,8 +378,11 @@
     },
     "expected": {
       "status": "temiz_gorunuyor",
-      "mustNotInclude": [
-        "e422-glycerin"
+      "mustInclude": [
+        {
+          "ruleId": "e422-glycerin",
+          "status": "temiz"
+        }
       ]
     }
   },
