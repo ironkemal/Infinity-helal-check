@@ -1,0 +1,74 @@
+name: Android APK
+
+# Telefona kurulabilir test APK'sı üretir ve "Releases" sayfasına koyar.
+# Expo hesabı gerektirmez: native proje GitHub sunucusunda üretilip Gradle ile derlenir.
+# Not: Bu APK test içindir (debug anahtarıyla imzalı). Play Store için ayrı imza gerekir.
+
+on:
+  push:
+    branches: [main, claude/inspiring-archimedes-y87ye5]
+    paths:
+      - "apps/mobile/**"
+      - "packages/**"
+      - "rules/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_API_URL: https://helal-check-api.ironkemal30.workers.dev
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Native Android projesini üret
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: APK derle
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: APK'yı adlandır
+        run: |
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk \
+             "helal-check-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helal-check-apk
+          path: helal-check-*.apk
+
+      - name: Release olarak yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" "helal-check-${{ github.run_number }}.apk" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Test APK #${{ github.run_number }}" \
+            --notes "Telefona kurulabilir test sürümü. Dal: ${{ github.ref_name }}, commit: ${{ github.sha }}. API: $EXPO_PUBLIC_API_URL"
