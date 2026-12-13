@@ -22,6 +22,7 @@ const config: ExpoConfig = {
     supportsTablet: false,
   },
   plugins: [
+    "./plugins/withApkSigning",
     [
       "expo-build-properties",
       {
