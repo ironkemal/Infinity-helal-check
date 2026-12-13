@@ -40,7 +40,7 @@ bırakıldı. Sahibi lider seçecek.
 - Soru: Cloudflare hesabı InfinityMade adına mı açılacak? `*.workers.dev` adresi yeterli mi, yoksa kendi alan adı mı kullanılacak?
 - Soru: Kural listesinin fıkhi kontrolünü kim yapacak? Hangi kurumun E-kod listesi esas alınacak?
 - Soru: İlk sürümde iOS da gerekiyor mu, yoksa yalnız Android mi?
-- Soru: Arayüz dilleri Türkçe + Almanca yeterli mi, İngilizce de olsun mu?
+- ~~Arayüz dilleri~~ → Cevap (2026-12-13): Türkçe + Almanca yeterli.
 - Soru: InfinityMade hangi ülkede kayıtlı (Impressum ve DSA bilgileri buna göre)?
 - Soru: Sertifikasız et ürünlerinde varsayılan görüş ne olsun ("şüpheli" önerisi)? Kesim konusunda hangi kurumun görüşü esas alınacak?
 - Soru: Yönetim paneline kimler girecek? Katkıları kim onaylayacak?
