@@ -1,0 +1,25 @@
+name = "helal-check-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "helal-db"
+# Yer tutucu: `wrangler d1 create helal-db --location=weur` çıktısındaki id ile değiştirin.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Workers Rate Limiting: cihaz başına dakikada 60 istek. Bağlama yoksa kod hız sınırı uygulamaz.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[vars]
+OFF_BASE_URL = "https://world.openfoodfacts.org"
+OFF_USER_AGENT = "InfinityHelalCheck/0.1 (+https://github.com/ironkemal/Infinity-helal-check)"
+# Cloudflare Access (yönetim API'si). Boşsa /admin/v1 503 döner.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""

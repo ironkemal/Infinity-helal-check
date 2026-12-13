@@ -1,0 +1,135 @@
+import type { NotFoundResponse, ProductResponse, VerdictT } from "@helal/contracts";
+import type { AnalyzeInput, AnalyzeSettings } from "@helal/engine";
+import { mapOffProduct, type MappedOff } from "./off";
+
+export const OFF_TTL_SECONDS = 7 * 86400;
+export const OFF_NOT_FOUND_TTL_SECONDS = 86400;
+
+export interface ProductRow {
+  barcode: string;
+  name: string | null;
+  brand: string | null;
+  ingredientsText: string | null;
+  lang: string | null;
+  source: "community" | "admin";
+  verifiedBy: string | null;
+  updatedAt: number;
+}
+
+export interface OffCacheRow {
+  barcode: string;
+  raw: string | null;
+  status: "found" | "not_found";
+  fetchedAt: number;
+  offLastModified: number | null;
+}
+
+export interface ProductRepo {
+  getProduct(barcode: string): Promise<ProductRow | null>;
+  getOffCache(barcode: string): Promise<OffCacheRow | null>;
+  putOffCache(row: OffCacheRow): Promise<void>;
+}
+
+export interface ProductDeps {
+  repo: ProductRepo;
+  /** Ham OFF JSON; ürün yoksa `{status: 0}`. Ağ hatasında fırlatır. */
+  fetchOff: (barcode: string) => Promise<unknown>;
+  analyze: (input: AnalyzeInput, settings: AnalyzeSettings) => VerdictT;
+  /** unix saniye */
+  now: () => number;
+}
+
+export type ProductResult =
+  | { found: true; body: ProductResponse }
+  | { found: false; body: NotFoundResponse };
+
+const OFF_ATTRIBUTION = "Open Food Facts (ODbL)";
+const COMMUNITY_ATTRIBUTION = "Infinity Helal Check topluluğu";
+
+/** OFF verisini önbellekten ya da ağdan getirir. Önbellek ömrü dolmuşsa yeniler. */
+async function loadOff(
+  deps: ProductDeps,
+  barcode: string,
+  allowFetch: boolean,
+): Promise<MappedOff | null> {
+  const now = deps.now();
+  const cached = await deps.repo.getOffCache(barcode);
+  if (cached) {
+    const ttl = cached.status === "found" ? OFF_TTL_SECONDS : OFF_NOT_FOUND_TTL_SECONDS;
+    if (now - cached.fetchedAt < ttl) {
+      if (cached.status === "not_found" || !cached.raw) return null;
+      try {
+        return mapOffProduct(JSON.parse(cached.raw));
+      } catch {
+        // bozuk önbellek satırı: yenile
+      }
+    }
+  }
+  if (!allowFetch) return null;
+
+  const raw = await deps.fetchOff(barcode); // OffError dışarı çıkar, önbelleğe yazılmaz
+  const mapped = mapOffProduct(raw);
+  await deps.repo.putOffCache({
+    barcode,
+    raw: mapped ? JSON.stringify(raw) : null,
+    status: mapped ? "found" : "not_found",
+    fetchedAt: now,
+    offLastModified: mapped?.lastModified ?? null,
+  });
+  return mapped;
+}
+
+export async function getProduct(
+  deps: ProductDeps,
+  barcode: string,
+  settings: AnalyzeSettings,
+): Promise<ProductResult> {
+  const row = await deps.repo.getProduct(barcode);
+  const rowHasText = !!row?.ingredientsText?.trim();
+  // Kendi metnimiz varsa OFF'a ağ isteği atmayız; yalnız önbellekteki etiketleri kullanırız.
+  const off = await loadOff(deps, barcode, !rowHasText);
+
+  const ingredientsText = rowHasText ? row!.ingredientsText! : (off?.ingredientsText ?? null);
+  const ingredientsLang = rowHasText ? row!.lang : (off?.ingredientsLang ?? null);
+  const additivesTags = off?.additivesTags ?? [];
+  const labelsTags = off?.labelsTags ?? [];
+  const analysisTags = off?.analysisTags ?? [];
+
+  if (!row && !off) {
+    const verdict = deps.analyze({}, settings);
+    return {
+      found: false,
+      body: { barcode, verdict: { ...verdict, status: "veri_yok" }, canContribute: true },
+    };
+  }
+
+  const verdict = deps.analyze(
+    { ingredientsText, additivesTags, labelsTags, analysisTags },
+    settings,
+  );
+
+  const dataQuality: ProductResponse["dataQuality"] = ingredientsText
+    ? "tam"
+    : additivesTags.length + labelsTags.length > 0
+      ? "eksik"
+      : "yok";
+
+  const updatedSec = row ? row.updatedAt : (off?.lastModified ?? null);
+
+  return {
+    found: true,
+    body: {
+      barcode,
+      name: row?.name ?? off?.name ?? null,
+      brand: row?.brand ?? off?.brand ?? null,
+      imageUrl: off?.imageUrl ?? null,
+      ingredientsText,
+      ingredientsLang,
+      source: row ? row.source : "off",
+      dataQuality,
+      verdict,
+      attribution: off ? OFF_ATTRIBUTION : COMMUNITY_ATTRIBUTION,
+      updatedAt: updatedSec != null ? new Date(updatedSec * 1000).toISOString() : null,
+    },
+  };
+}

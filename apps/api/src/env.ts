@@ -1,0 +1,13 @@
+export interface Env {
+  DB: D1Database;
+  RATE_LIMITER?: RateLimit;
+  OFF_BASE_URL: string;
+  OFF_USER_AGENT: string;
+  ACCESS_TEAM_DOMAIN: string;
+  ACCESS_AUD: string;
+}
+
+export interface Variables {
+  deviceId: string;
+  adminEmail: string;
+}
