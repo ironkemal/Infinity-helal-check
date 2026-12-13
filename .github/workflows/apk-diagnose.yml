@@ -1,0 +1,48 @@
+name: APK teşhis
+
+# Yayımlanan bir test APK'sını Android araçlarıyla inceler ve emülatöre kurmayı dener.
+on:
+  push:
+    branches: [claude/inspiring-archimedes-y87ye5]
+    paths: [".github/workflows/apk-diagnose.yml"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release etiketi (ör. apk-3)"
+        default: "apk-3"
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TAG: ${{ github.event.inputs.tag || 'apk-3' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: APK'yı indir
+        run: |
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.apk" --output app.apk
+          ls -l app.apk
+      - name: Araçlar
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); echo "BT=$BT" >> $GITHUB_ENV; echo $BT
+      - name: apksigner verify
+        run: $BT/apksigner verify -v --print-certs app.apk || true
+      - name: aapt2 badging
+        run: $BT/aapt2 dump badging app.apk | head -40 || true
+      - name: zipalign kontrol
+        run: $BT/zipalign -c -P 16 -v 4 app.apk | tail -5 || true
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emülatöre kur (Android 14)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: |
+            adb install -r app.apk || true
+            adb shell pm list packages | grep helal || true
+            adb logcat -d | grep -iE "PackageManager|PackageInstaller|INSTALL_|helalcheck" | tail -40 || true
