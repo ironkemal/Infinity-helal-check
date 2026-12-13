@@ -43,6 +43,48 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
 
+      # İmza: kendi anahtarımız (ortak "Android Debug" anahtarı Xiaomi/HyperOS'ta "paket geçersiz" hatası verdi).
+      # HELAL_KEYSTORE_B64 + HELAL_KEYSTORE_PASSWORD secret'ları varsa onlar kullanılır; yoksa ilk derlemede
+      # bir anahtar üretilip Actions önbelleğinde saklanır, sonraki APK'lar eskisinin üzerine kurulabilir.
+      # Önbellek 7 gün kullanılmazsa silinir -> imza değişir, uygulama kaldırılıp yeniden kurulmalı.
+      - name: İmza anahtarını önbellekten al
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.helal-signing
+          key: helal-signing-v1
+
+      - name: İmza anahtarını hazırla
+        id: signing
+        env:
+          KS_B64: ${{ secrets.HELAL_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.HELAL_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.HELAL_KEY_ALIAS }}
+        run: |
+          DIR="$HOME/.helal-signing"; mkdir -p "$DIR"
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$DIR/secret.p12"
+            echo "::add-mask::$KS_PASS"
+            { echo "HELAL_KS=$DIR/secret.p12"; echo "HELAL_KS_PASS=$KS_PASS"; echo "HELAL_KS_ALIAS=${KS_ALIAS:-upload}"; } >> "$GITHUB_ENV"
+            echo "generated=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          GENERATED=false
+          if [ ! -f "$DIR/helal.jks" ]; then
+            openssl rand -hex 24 > "$DIR/pass"
+            keytool -genkeypair -keystore "$DIR/helal.jks" -alias helal -keyalg RSA -keysize 2048 -validity 20000 \
+              -storepass "$(cat "$DIR/pass")" -keypass "$(cat "$DIR/pass")" -dname "CN=InfinityMade Helal Check"
+            GENERATED=true
+          fi
+          PASS="$(cat "$DIR/pass")"; echo "::add-mask::$PASS"
+          { echo "HELAL_KS=$DIR/helal.jks"; echo "HELAL_KS_PASS=$PASS"; echo "HELAL_KS_ALIAS=helal"; } >> "$GITHUB_ENV"
+          echo "generated=$GENERATED" >> "$GITHUB_OUTPUT"
+
+      - name: Yeni anahtarı önbelleğe kaydet
+        if: steps.signing.outputs.generated == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.helal-signing
+          key: helal-signing-v1
+
       - run: pnpm install --frozen-lockfile
 
       - name: Native Android projesini üret
@@ -53,18 +95,16 @@ jobs:
         working-directory: apps/mobile/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
 
-      - name: v1+v2+v3 ile yeniden imzala ve doğrula
-        # Android 7+ hedefli APK'da Gradle v1 (JAR) imzasını atlıyor; bazı Xiaomi kurulum
-        # ekranları için --min-sdk-version 21 ile v1'i zorla ekliyoruz (aynı debug anahtarı).
+      - name: Kendi anahtarımızla imzala (v1+v2+v3) ve doğrula
         working-directory: apps/mobile/android/app
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           OUT=build/outputs/apk/release/app-release.apk
-          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android \
+          $BT/apksigner sign --ks "$HELAL_KS" --ks-pass env:HELAL_KS_PASS --ks-key-alias "$HELAL_KS_ALIAS" --key-pass env:HELAL_KS_PASS \
             --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out signed.apk "$OUT"
           mv signed.apk "$OUT"
-          $BT/apksigner verify -v "$OUT" | grep -E "Verifies|Verified using v[123] "
+          $BT/apksigner verify --print-certs "$OUT" | grep -E "certificate DN|SHA-256"
 
       - name: APK'yı adlandır
         run: |
