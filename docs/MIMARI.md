@@ -103,27 +103,29 @@ zaman gerekçesiyle geliyor ve kullanıcılar eksik ürünleri tamamlayabiliyor.
 
 ## 3. API sözleşmesi (v1)
 
-Kimlik doğrulama: Hesap yok. Uygulama ilk açılışta `POST /v1/devices` ile **anonim
+Kesin şema: `packages/contracts` (Zod). Kimlik doğrulama: Hesap yok. Uygulama ilk açılışta `POST /v1/devices` ile **anonim
 cihaz anahtarı** alır. Bu anahtar yalnız hız sınırı ve kötüye kullanımı engellemek
 için var. İleride Play Integrity ile güçlendirilebilir.
 
 ```
-GET  /v1/products/:barcode?madhab=hanefi
+GET  /v1/products/:barcode?madhab=hanefi&meat=supheli&strict=0
 200 {
   barcode, name, brand, imageUrl,
   source: "off" | "community" | "admin",
   dataQuality: "tam" | "eksik" | "yok",
   verdict: {
     status: "haram" | "supheli" | "temiz_gorunuyor" | "veri_yok",
-    findings: [{ term, matchedText, status, reason, sources[] }],
-    certificate: { signal: "etiket" | "yok", detail },
-    rulesVersion, computedAt
+    findings: [{ ruleId, name, code?, matchedText, span?, status, category,
+                 reason, note?, sources[], reviewed }],
+    certificate: { signal: "etiket" | "metin" | "yok", detail? },
+    rulesVersion, engineVersion
   },
+  ingredientsText, ingredientsLang, updatedAt,
   attribution: "Open Food Facts (ODbL)"
 }
 404 { barcode, verdict: { status: "veri_yok" }, canContribute: true }
 
-POST /v1/analyze        { text, barcode?, madhab? }           → verdict
+POST /v1/analyze        { text, barcode?, madhab?, meat?, strict? } → verdict
 POST /v1/contributions  { barcode, ingredientsText, name?, brand? } → 202
 POST /v1/reports        { barcode, expected, message? }        → 202
 GET  /v1/rules/meta     → { rulesVersion, updatedAt }

@@ -21,11 +21,11 @@ async function sign(claims: Record<string, unknown>, key = privateKey) {
 }
 
 beforeAll(async () => {
-  const kp = await crypto.subtle.generateKey(
+  const kp = (await crypto.subtle.generateKey(
     { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
     true,
     ["sign", "verify"],
-  );
+  )) as CryptoKeyPair;
   privateKey = kp.privateKey;
   jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1" };
 });
@@ -46,10 +46,10 @@ describe("verifyAccessJwt", () => {
     await expect(verifyAccessJwt(await sign({ ...good(), exp: NOW - 1 }), opts())).rejects.toThrow("suresi_dolmus");
   });
   it("yanlis anahtar imzasi", async () => {
-    const other = await crypto.subtle.generateKey(
+    const other = (await crypto.subtle.generateKey(
       { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
       true, ["sign", "verify"],
-    );
+    )) as CryptoKeyPair;
     await expect(verifyAccessJwt(await sign(good(), other.privateKey), opts())).rejects.toThrow("imza");
   });
   it("degistirilmis yuk", async () => {
