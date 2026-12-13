@@ -53,10 +53,18 @@ jobs:
         working-directory: apps/mobile/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
 
-      - name: İmzaları doğrula (v1/v2/v3)
+      - name: v1+v2+v3 ile yeniden imzala ve doğrula
+        # Android 7+ hedefli APK'da Gradle v1 (JAR) imzasını atlıyor; bazı Xiaomi kurulum
+        # ekranları için --min-sdk-version 21 ile v1'i zorla ekliyoruz (aynı debug anahtarı).
+        working-directory: apps/mobile/android/app
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/apksigner verify -v apps/mobile/android/app/build/outputs/apk/release/app-release.apk | grep -E "Verifies|Verified using v[123] "
+          OUT=build/outputs/apk/release/app-release.apk
+          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android \
+            --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out signed.apk "$OUT"
+          mv signed.apk "$OUT"
+          $BT/apksigner verify -v "$OUT" | grep -E "Verifies|Verified using v[123] "
 
       - name: APK'yı adlandır
         run: |
