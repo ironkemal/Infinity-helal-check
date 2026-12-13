@@ -1,6 +1,6 @@
 import type { ExpoConfig } from "expo/config";
 
-const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL ?? "https://helal-check-api.example.workers.dev";
+const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL ?? "https://helal-check-api.ironkemal30.workers.dev";
 
 const config: ExpoConfig = {
   name: "Helal Check",

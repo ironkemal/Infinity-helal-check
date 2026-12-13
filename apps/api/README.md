@@ -57,3 +57,10 @@ Rotalar: `GET /admin/v1/contributions?status=bekliyor`,
 - Günlüklerde IP ve cihaz anahtarı tutulmaz.
 - Sınırlar: günde 100.000 istek, istek başına 10 ms CPU, D1 günlük satır
   okuma/yazma. Aşılırsa Workers Paid planına geçilir, kod değişmez.
+
+## Canlı ortam (2026-12-13)
+- Adres: https://helal-check-api.ironkemal30.workers.dev
+- D1: `helal-db` (bölge WEUR), kimlik `wrangler.toml` içinde.
+- Yeniden yükleme: Workers Scripts:Edit, D1:Edit, Account Settings:Read, Memberships:Read, User Details:Read
+  izinli bir token ile `CLOUDFLARE_API_TOKEN=... npx wrangler deploy`.
+- Yönetim uçları (`/admin/v1`) Cloudflare Access ayarlanana kadar 503 döner.

@@ -13,7 +13,7 @@ const deviceKeyStore: DeviceKeyStore = {
 export const API_BASE_URL: string =
   (Constants.expoConfig?.extra as { apiBaseUrl?: string } | undefined)?.apiBaseUrl ??
   process.env.EXPO_PUBLIC_API_URL ??
-  "https://helal-check-api.example.workers.dev";
+  "https://helal-check-api.ironkemal30.workers.dev";
 
 export const api = createApiClient({ baseUrl: API_BASE_URL, deviceKeyStore });
 export { ApiError } from "./client";

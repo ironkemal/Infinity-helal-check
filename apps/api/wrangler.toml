@@ -1,3 +1,4 @@
+account_id = "a3f89ecdca7d0b45a1f8b31dd88b6630"
 name = "helal-check-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
@@ -6,7 +7,7 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "helal-db"
 # Yer tutucu: `wrangler d1 create helal-db --location=weur` çıktısındaki id ile değiştirin.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "993071c6-9fc7-4eb6-b80c-cb7e19cb983b"
 migrations_dir = "migrations"
 
 # Workers Rate Limiting: cihaz başına dakikada 60 istek. Bağlama yoksa kod hız sınırı uygulamaz.

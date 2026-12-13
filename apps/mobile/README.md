@@ -21,7 +21,7 @@ pnpm --filter @helal/mobile test  # vitest, düz Node
 ```
 
 API adresi `EXPO_PUBLIC_API_URL` ortam değişkeniyle verilir (varsayılan yer tutucu:
-`https://helal-check-api.example.workers.dev`):
+`https://helal-check-api.ironkemal30.workers.dev`):
 
 ```bash
 cd apps/mobile
