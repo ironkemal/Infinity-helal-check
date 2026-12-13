@@ -9,7 +9,6 @@ const config: ExpoConfig = {
   scheme: "helalcheck",
   orientation: "portrait",
   userInterfaceStyle: "light",
-  newArchEnabled: true,
   android: {
     package: "com.infinitymade.helalcheck",
     versionCode: 1,
