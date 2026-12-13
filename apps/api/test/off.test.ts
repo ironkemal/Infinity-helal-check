@@ -30,6 +30,12 @@ describe("mapOffProduct", () => {
     const generic = { status: 1, product: { ingredients_text: "x", ingredients_text_de: "  " } };
     expect(mapOffProduct(generic)).toMatchObject({ ingredientsText: "x", ingredientsLang: null });
   });
+  it("tum dillerdeki icindekileri toplar ve tekrarlari eler", () => {
+    const j = { status: 1, product: { product_name_de: "N", product_name_tr: "T", ingredients_text_de: "a", ingredients_text_tr: "b", ingredients_text_en: "a", ingredients_text_fr: " " } };
+    const m = mapOffProduct(j)!;
+    expect(m.ingredientsTexts).toEqual([{ lang: "de", text: "a" }, { lang: "tr", text: "b" }]);
+    expect(m.names).toEqual([{ lang: "de", text: "N" }, { lang: "tr", text: "T" }]);
+  });
   it("etiketleri ve tarihi tasir", () => {
     expect(mapOffProduct(full)).toMatchObject({
       additivesTags: ["en:e471"], labelsTags: ["en:halal"], analysisTags: ["en:vegan"],

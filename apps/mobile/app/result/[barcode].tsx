@@ -1,22 +1,22 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, StyleSheet, Text, TextInput, View } from "react-native";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ActivityIndicator, Animated, Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "../../src/api";
 import { HighlightedText } from "../../src/components/HighlightedText";
-import { Disclaimer, VerdictView } from "../../src/components/VerdictView";
-import { Card, GroupedScroll, ListRow, ListSection, PrimaryButton, SecondaryButton, Sheet, StatusBadge } from "../../src/components/ui";
+import { Card, GroupedScroll, IconSquare, ListRow, ListSection, PrimaryButton, SecondaryButton, SegmentedControl, Sheet, StatusBadge, StatusHero } from "../../src/components/ui";
+import type { VerdictT } from "@helal/contracts";
 import { getCachedResult, putCachedResult, recordScan } from "../../src/db";
-import type { TranslationKey } from "../../src/i18n";
+import { pickText, type TranslationKey } from "../../src/i18n";
 import type { ResultData } from "../../src/lib/cache";
 import { useSettings } from "../../src/state/SettingsContext";
-import { radius, spacing, type, useStatusStyle, useTheme, type VerdictStatusKey } from "../../src/theme";
+import { radius, spacing, type, useFindingStyle, useStatusStyle, useTheme, type VerdictStatusKey } from "../../src/theme";
 
 const STATUSES: VerdictStatusKey[] = ["haram", "supheli", "temiz_gorunuyor", "veri_yok"];
 
 export default function ResultScreen() {
   const { barcode = "" } = useLocalSearchParams<{ barcode: string }>();
-  const { t, apiSettings } = useSettings();
+  const { t, lang, update, apiSettings } = useSettings();
   const router = useRouter();
   const p = useTheme();
   const [data, setData] = useState<ResultData | null>(null);
@@ -78,12 +78,37 @@ export default function ResultScreen() {
   const needsPhoto =
     !!data && (verdict?.status === "veri_yok" || !product?.ingredientsText?.trim());
 
+  const fs = useFindingStyle();
+  const findings = verdict?.findings ?? [];
+  const problems = findings.filter((f) => f.status === "haram" || f.status === "supheli");
+  const infos = findings.filter((f) => f.status !== "haram" && f.status !== "supheli");
+  const texts = product?.ingredientsTexts ?? [];
+  const langEntry = texts.find((x) => x.lang === lang);
+  const langOk = !!langEntry || (texts.length === 0 && (!product?.ingredientsLang || product.ingredientsLang === lang));
+  const shownText = langEntry?.text ?? product?.ingredientsText ?? null;
+  // Vurgu aralıkları yalnızca kararın verildiği metne aittir.
+  const isVerdictText = !!shownText && shownText === product?.ingredientsText;
+
   function openOcr() {
     router.push({ pathname: "/ocr", params: { barcode } });
   }
 
   return (
     <GroupedScroll contentStyle={{ paddingTop: spacing.sm }}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <View style={{ width: 96 }}>
+              <SegmentedControl
+                label={t("settings.language")}
+                options={[{ value: "tr", label: "TR" }, { value: "de", label: "DE" }]}
+                value={lang}
+                onChange={(v) => update("language", v)}
+              />
+            </View>
+          ),
+        }}
+      />
       {loading && !data ? (
         <View style={s.center} accessibilityLiveRegion="polite">
           <ActivityIndicator size="large" color={p.tint} />
@@ -108,52 +133,184 @@ export default function ResultScreen() {
             </Card>
           ) : null}
 
-          <VerdictView
-            verdict={verdict}
-            between={
-          <Card style={s.productRow}>
-              {product?.imageUrl ? (
-                <Image source={{ uri: product.imageUrl }} style={[s.image, { backgroundColor: p.fill }]} accessibilityIgnoresInvertColors />
-              ) : null}
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[type.headline, { color: p.label }]}>{product ? (product.name ?? t("result.unknownName")) : t("result.notFound")}</Text>
-                {product?.brand ? <Text style={[type.subhead, { color: p.secondaryLabel }]}>{product.brand}</Text> : null}
-                <Text style={[type.footnote, { color: p.tertiaryLabel }]} accessibilityLabel={`${t("result.barcode")} ${barcode}`}>
-                  {t("result.barcode")}: {barcode}
-                </Text>
-              </View>
-            </Card>
-              }
-          />
+          <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} sub={t(`status.sub.${verdict.status}`)} />
 
-          {product ? (
-            <ListSection header={t("result.ingredients")}>
-              <View style={{ padding: spacing.lg }}>
-                {product.ingredientsText ? (
-                  <HighlightedText text={product.ingredientsText} findings={verdict.findings} />
-                ) : (
-                  <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("result.noIngredients")}</Text>
-                )}
-              </View>
+          <View style={s.productRow}>
+            {product?.imageUrl ? (
+              <Image source={{ uri: product.imageUrl }} style={[s.image, { backgroundColor: p.fill }]} accessibilityIgnoresInvertColors />
+            ) : null}
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={2} style={[type.headline, { color: p.label }]}>
+                {product ? (product.name ?? t("result.unknownName")) : t("result.notFound")}
+              </Text>
+              {product?.brand ? (
+                <Text numberOfLines={1} style={[type.footnote, { color: p.secondaryLabel }]}>{product.brand}</Text>
+              ) : null}
+            </View>
+          </View>
+
+          {problems.length > 0 ? (
+            <ListSection>
+              {problems.map((f, i) => (
+                <ProblemRow key={`${f.ruleId}-${i}`} finding={f} />
+              ))}
             </ListSection>
           ) : null}
 
           {needsPhoto ? (
-            <Card>
-              <Text style={[type.subhead, { color: p.label }]}>{t("result.photoHint")}</Text>
+            <View style={{ marginHorizontal: spacing.lg }}>
               <PrimaryButton label={t("result.photo")} icon="camera" onPress={openOcr} />
-            </Card>
+            </View>
           ) : null}
 
-          <View style={{ marginHorizontal: spacing.lg }}>
-            <SecondaryButton label={t("result.report")} icon="flag-outline" onPress={() => setReportOpen(true)} />
-          </View>
-          <Disclaimer />
+          <Collapsible title={t("result.details")}>
+            {product ? (
+              <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+                <Text style={[type.footnote, { color: p.secondaryLabel, fontWeight: "600" }]}>{t("result.ingredients")}</Text>
+                {shownText ? (
+                  <>
+                    {!langOk ? (
+                      <Text style={[type.footnote, { color: p.orange, fontStyle: "italic" }]}>{t("result.langMissing")}</Text>
+                    ) : null}
+                    {isVerdictText ? (
+                      <HighlightedText text={shownText} findings={verdict.findings} />
+                    ) : (
+                      <Text style={[type.callout, { color: p.label, lineHeight: 26 }]}>{shownText}</Text>
+                    )}
+                  </>
+                ) : (
+                  <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("result.noIngredients")}</Text>
+                )}
+                <Text style={[type.footnote, { color: p.tertiaryLabel }]} accessibilityLabel={`${t("result.barcode")} ${barcode}`}>
+                  {t("result.barcode")}: {barcode}
+                </Text>
+              </View>
+            ) : null}
+
+            {infos.length > 0 ? (
+              <>
+                <Divider />
+                {infos.map((f, i) => {
+                  const v = fs[f.status];
+                  return (
+                    <ListRow
+                      key={`${f.ruleId}-${i}`}
+                      icon={v.icon}
+                      iconColor={v.color}
+                      title={`${pickText(f.name, lang)}${f.code ? ` (${f.code})` : ""}${!f.reviewed ? " *" : ""}`}
+                      subtitle={pickText(f.reason, lang)}
+                    />
+                  );
+                })}
+              </>
+            ) : null}
+
+            <Divider />
+            <ListRow
+              title={t(`result.certificate.${verdict.certificate.signal}`)}
+              subtitle={verdict.certificate.detail ?? undefined}
+              icon={verdict.certificate.signal === "yok" ? "ribbon-outline" : "ribbon"}
+              iconColor={verdict.certificate.signal === "yok" ? p.gray : p.green}
+            />
+            <View style={{ padding: spacing.lg, gap: 6 }}>
+              {verdict.findings.some((f) => !f.reviewed) ? (
+                <Text style={[type.footnote, { color: p.secondaryLabel }]}>* {t("result.notReviewed")}</Text>
+              ) : null}
+              <Text style={[type.footnote, { color: p.secondaryLabel }]}>
+                {product?.attribution ?? t("result.attribution")} · {t("result.rulesVersion")}: {verdict.rulesVersion}
+              </Text>
+              <Text style={[type.footnote, { color: p.secondaryLabel, fontWeight: "600" }]}>{t("result.disclaimer")}</Text>
+            </View>
+          </Collapsible>
+
+          <Pressable
+            onPress={() => setReportOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={t("result.report")}
+            style={s.reportBtn}
+          >
+            <Text style={[type.subhead, { color: p.tint }]}>{t("result.report")}</Text>
+          </Pressable>
         </>
       ) : null}
 
       <ReportModal visible={reportOpen} barcode={barcode} onClose={() => setReportOpen(false)} />
     </GroupedScroll>
+  );
+}
+
+type Finding = VerdictT["findings"][number];
+
+function ProblemRow({ finding: f }: { finding: Finding }) {
+  const { t, lang } = useSettings();
+  const p = useTheme();
+  const v = useFindingStyle()[f.status];
+  const [open, setOpen] = useState(false);
+  const name = `${pickText(f.name, lang)}${f.code ? ` (${f.code})` : ""}${!f.reviewed ? " *" : ""}`;
+  return (
+    <Pressable
+      onPress={() => setOpen((o) => !o)}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      accessibilityHint={t("result.moreInfo")}
+      style={s.problem}
+    >
+      <IconSquare icon={v.icon} color={v.color} />
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[type.headline, { color: p.label }]}>{name}</Text>
+        <Text numberOfLines={open ? undefined : 1} style={[type.subhead, { color: p.secondaryLabel }]}>
+          {pickText(f.reason, lang)}
+        </Text>
+        {open ? (
+          <>
+            {f.note ? (
+              <Text style={[type.footnote, { color: p.secondaryLabel, fontStyle: "italic" }]}>{pickText(f.note, lang)}</Text>
+            ) : null}
+            <Text style={[type.footnote, { color: p.secondaryLabel }]}>
+              {t("result.matched")}: <Text style={{ fontWeight: "700", color: p.label }}>{f.matchedText}</Text>
+            </Text>
+          </>
+        ) : null}
+      </View>
+      <Ionicons name={open ? "chevron-up" : "chevron-down"} size={18} color={p.tertiaryLabel} />
+    </Pressable>
+  );
+}
+
+function Divider() {
+  const p = useTheme();
+  return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: p.separator, marginLeft: spacing.lg }} />;
+}
+
+/** Varsayılan kapalı, chevron ve yumuşak geçişli açılır bölüm. */
+function Collapsible({ title, children }: { title: string; children: ReactNode }) {
+  const p = useTheme();
+  const [open, setOpen] = useState(false);
+  const rot = useRef(new Animated.Value(0)).current;
+  const fade = useRef(new Animated.Value(0)).current;
+  function toggle() {
+    const next = !open;
+    setOpen(next);
+    Animated.timing(rot, { toValue: next ? 1 : 0, duration: 180, useNativeDriver: true }).start();
+    fade.setValue(0);
+    if (next) Animated.timing(fade, { toValue: 1, duration: 220, useNativeDriver: true }).start();
+  }
+  return (
+    <ListSection>
+      <Pressable
+        onPress={toggle}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={title}
+        style={s.collHead}
+      >
+        <Text style={[type.headline, { color: p.label, flex: 1 }]}>{title}</Text>
+        <Animated.View style={{ transform: [{ rotate: rot.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "180deg"] }) }] }}>
+          <Ionicons name="chevron-down" size={20} color={p.tertiaryLabel} />
+        </Animated.View>
+      </Pressable>
+      {open ? <Animated.View style={{ opacity: fade }}>{children}</Animated.View> : null}
+    </ListSection>
   );
 }
 
@@ -227,7 +384,10 @@ function ReportModal({ visible, barcode, onClose }: { visible: boolean; barcode:
 
 const s = StyleSheet.create({
   center: { alignItems: "center", gap: 8, padding: 40 },
-  productRow: { flexDirection: "row", gap: spacing.md, alignItems: "center" },
-  image: { width: 72, height: 72, borderRadius: radius.md },
+  productRow: { flexDirection: "row", gap: spacing.md, alignItems: "center", marginHorizontal: spacing.xl },
+  image: { width: 44, height: 44, borderRadius: radius.sm },
+  problem: { flexDirection: "row", gap: spacing.md, padding: spacing.lg, alignItems: "flex-start" },
+  collHead: { flexDirection: "row", alignItems: "center", padding: spacing.lg, minHeight: 48 },
+  reportBtn: { alignSelf: "center", paddingVertical: spacing.md, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: "center" },
   input: { minHeight: 96, padding: spacing.lg, textAlignVertical: "top" },
 });

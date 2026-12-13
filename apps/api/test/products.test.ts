@@ -23,6 +23,7 @@ describe("getProduct", () => {
     expect(fetchOff).not.toHaveBeenCalled();
     expect(state.offWrites).toBe(0);
     expect(r.found && r.body.ingredientsLang).toBe("de");
+    expect(r.found && r.body.ingredientsTexts).toEqual([{ lang: "de", text: "Zucker, Gelatine" }]);
   });
 
   it("onbellek ucretsiz kacirsa bir kez yazar", async () => {

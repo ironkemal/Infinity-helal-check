@@ -26,6 +26,8 @@ export interface MappedOff {
   ingredientsText: string | null;
   /** de | tr | fr | nl | en, genel alan için null */
   ingredientsLang: string | null;
+  ingredientsTexts: { lang: string; text: string }[];
+  names: { lang: string; text: string }[];
   additivesTags: string[];
   labelsTags: string[];
   analysisTags: string[];
@@ -72,8 +74,25 @@ export function mapOffProduct(json: unknown): MappedOff | null {
   }
   if (!ingredientsText) ingredientsText = str(o.ingredients_text);
 
+  const ingredientsTexts: { lang: string; text: string }[] = [];
+  const seen = new Set<string>();
+  for (const lang of ["de", "tr", "en", "fr", "nl"]) {
+    const t = str(o[`ingredients_text_${lang}`]);
+    if (t && !seen.has(t)) {
+      seen.add(t);
+      ingredientsTexts.push({ lang, text: t });
+    }
+  }
+  const names: { lang: string; text: string }[] = [];
+  for (const lang of ["de", "tr"]) {
+    const t = str(o[`product_name_${lang}`]);
+    if (t) names.push({ lang, text: t });
+  }
+
   return {
     name,
+    ingredientsTexts,
+    names,
     brand,
     imageUrl: str(o.image_front_url),
     ingredientsText,

@@ -91,6 +91,13 @@ export async function getProduct(
 
   const ingredientsText = rowHasText ? row!.ingredientsText! : (off?.ingredientsText ?? null);
   const ingredientsLang = rowHasText ? row!.lang : (off?.ingredientsLang ?? null);
+  const ingredientsTexts =
+    rowHasText && row!.lang && ["de", "tr", "en", "fr", "nl"].includes(row!.lang)
+      ? [{ lang: row!.lang, text: row!.ingredientsText!.trim() }]
+      : rowHasText
+        ? []
+        : (off?.ingredientsTexts ?? []);
+  const names = off?.names ?? [];
   const additivesTags = off?.additivesTags ?? [];
   const labelsTags = off?.labelsTags ?? [];
   const analysisTags = off?.analysisTags ?? [];
@@ -125,6 +132,8 @@ export async function getProduct(
       imageUrl: off?.imageUrl ?? null,
       ingredientsText,
       ingredientsLang,
+      ...(ingredientsTexts.length ? { ingredientsTexts } : {}),
+      ...(names.length ? { names } : {}),
       source: row ? row.source : "off",
       dataQuality,
       verdict,

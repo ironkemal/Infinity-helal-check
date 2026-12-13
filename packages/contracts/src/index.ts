@@ -59,6 +59,10 @@ export const ProductResponse = z.object({
   imageUrl: z.string().url().nullable(),
   ingredientsText: z.string().nullable(),
   ingredientsLang: z.string().nullable(),
+  /** Tüm mevcut dillerdeki içindekiler metinleri (karar `ingredientsText` ile verilir). */
+  ingredientsTexts: z.array(z.object({ lang: z.string(), text: z.string() })).optional(),
+  /** Ürün adının mevcut dillerdeki karşılıkları. */
+  names: z.array(z.object({ lang: z.string(), text: z.string() })).optional(),
   source: ProductSource,
   dataQuality: DataQuality,
   verdict: Verdict,

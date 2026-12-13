@@ -34,8 +34,13 @@ export const tr = {
 
   "status.haram": "HARAM",
   "status.supheli": "ŞÜPHELİ",
-  "status.temiz_gorunuyor": "SORUNLU MADDE BULUNAMADI",
+  "status.temiz_gorunuyor": "HELAL GÖRÜNÜYOR",
   "status.veri_yok": "VERİ YOK",
+
+  "status.sub.haram": "Haram madde bulundu",
+  "status.sub.supheli": "Şüpheli madde bulundu",
+  "status.sub.temiz_gorunuyor": "Sorunlu madde bulunamadı",
+  "status.sub.veri_yok": "Yeterli veri yok",
 
   "finding.status.haram": "Haram",
   "finding.status.supheli": "Şüpheli",
@@ -64,7 +69,10 @@ export const tr = {
   "result.noIngredients": "Bu ürün için içindekiler metni yok.",
   "result.attribution": "Veri: Open Food Facts (ODbL)",
   "result.disclaimer": "Bu bir fetva değildir. Sonuç kural tabanlı bir ön değerlendirmedir; şüphe halinde güvenilir bir otoriteye danışın.",
-  "result.report": "Sonuç yanlış",
+  "result.report": "Sonuç yanlış mı?",
+  "result.details": "Ayrıntılar",
+  "result.langMissing": "Bu dilde içerik yok",
+  "result.moreInfo": "Ayrıntı için dokun",
   "result.photo": "Etiketi fotoğrafla",
   "result.photoHint": "İçindekiler metni eksik. Etiketi fotoğraflayarak metni cihazda okutabilirsiniz.",
   "result.rulesVersion": "Kural sürümü",

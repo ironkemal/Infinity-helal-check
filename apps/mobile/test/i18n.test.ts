@@ -11,8 +11,8 @@ describe("i18n", () => {
     for (const d of [tr, de]) for (const v of Object.values(d)) expect(v.trim()).not.toBe("");
   });
   it("durum etiketleri belirtilen metinlerle aynı", () => {
-    expect(tr["status.temiz_gorunuyor"]).toBe("SORUNLU MADDE BULUNAMADI");
-    expect(de["status.temiz_gorunuyor"]).toBe("KEINE PROBLEMATISCHEN ZUTATEN GEFUNDEN");
+    expect(tr["status.temiz_gorunuyor"]).toBe("HELAL GÖRÜNÜYOR");
+    expect(de["status.temiz_gorunuyor"]).toBe("HALAL-UNBEDENKLICH");
     expect(de["status.supheli"]).toBe("ZWEIFELHAFT");
     expect(tr["status.veri_yok"]).toBe("VERİ YOK");
     expect(de["status.veri_yok"]).toBe("KEINE DATEN");

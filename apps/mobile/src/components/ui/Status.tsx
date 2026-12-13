@@ -5,7 +5,7 @@ import { useReducedMotion } from "../../lib/feedback";
 import { radius, rgba, spacing, type, useStatusStyle, type VerdictStatusKey } from "../../theme";
 
 /** Büyük sonuç kartı: ikon + metin (yalnızca renge dayanmaz). */
-export function StatusHero({ status, label }: { status: VerdictStatusKey; label: string }) {
+export function StatusHero({ status, label, sub }: { status: VerdictStatusKey; label: string; sub?: string }) {
   const st = useStatusStyle()[status];
   const reduced = useReducedMotion();
   const anim = useRef(new Animated.Value(reduced ? 1 : 0)).current;
@@ -21,7 +21,7 @@ export function StatusHero({ status, label }: { status: VerdictStatusKey; label:
     <Animated.View
       accessible
       accessibilityRole="header"
-      accessibilityLabel={label}
+      accessibilityLabel={sub ? `${label}. ${sub}` : label}
       style={[
         s.hero,
         {
@@ -33,7 +33,8 @@ export function StatusHero({ status, label }: { status: VerdictStatusKey; label:
       ]}
     >
       <Ionicons name={st.icon} size={64} color={st.color} />
-      <Text style={[type.title2, { color: st.color, textAlign: "center" }]}>{label}</Text>
+      <Text style={[type.title2, { color: st.color, textAlign: "center", fontSize: 28 }]}>{label}</Text>
+      {sub ? <Text style={[type.subhead, { color: st.color, textAlign: "center" }]}>{sub}</Text> : null}
     </Animated.View>
   );
 }

@@ -15,7 +15,7 @@ export function VerdictView({ verdict, between }: { verdict: VerdictT; between?:
   const anyUnreviewed = verdict.findings.some((f) => !f.reviewed);
   return (
     <View style={{ gap: spacing.xl }}>
-      <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} />
+      <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} sub={t(`status.sub.${verdict.status}`)} />
       {between}
 
       <ListSection header={t("result.findings")} footer={anyUnreviewed ? `* ${t("result.notReviewed")}` : undefined}>

@@ -36,8 +36,13 @@ export const de: Record<TranslationKey, string> = {
 
   "status.haram": "HARAM",
   "status.supheli": "ZWEIFELHAFT",
-  "status.temiz_gorunuyor": "KEINE PROBLEMATISCHEN ZUTATEN GEFUNDEN",
+  "status.temiz_gorunuyor": "HALAL-UNBEDENKLICH",
   "status.veri_yok": "KEINE DATEN",
+
+  "status.sub.haram": "Haram-Zutat gefunden",
+  "status.sub.supheli": "Zweifelhafte Zutat gefunden",
+  "status.sub.temiz_gorunuyor": "Keine problematischen Zutaten gefunden",
+  "status.sub.veri_yok": "Nicht genug Daten",
 
   "finding.status.haram": "Haram",
   "finding.status.supheli": "Zweifelhaft",
@@ -66,7 +71,10 @@ export const de: Record<TranslationKey, string> = {
   "result.noIngredients": "Für dieses Produkt gibt es keinen Zutatentext.",
   "result.attribution": "Daten: Open Food Facts (ODbL)",
   "result.disclaimer": "Dies ist kein Fatwa. Das Ergebnis ist eine regelbasierte Ersteinschätzung; im Zweifel fragen Sie eine vertrauenswürdige Autorität.",
-  "result.report": "Ergebnis falsch",
+  "result.report": "Ergebnis falsch?",
+  "result.details": "Details",
+  "result.langMissing": "Keine Zutatenliste in dieser Sprache",
+  "result.moreInfo": "Für Details tippen",
   "result.photo": "Etikett fotografieren",
   "result.photoHint": "Der Zutatentext fehlt. Fotografieren Sie das Etikett, der Text wird auf dem Gerät gelesen.",
   "result.rulesVersion": "Regelversion",
