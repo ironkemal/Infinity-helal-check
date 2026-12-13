@@ -50,7 +50,7 @@ export const Verdict = z.object({
   engineVersion: z.string(),
 });
 
-export const ProductSource = z.enum(["off", "community", "admin"]);
+export const ProductSource = z.enum(["off", "community", "admin", "provisional"]);
 export const DataQuality = z.enum(["tam", "eksik", "yok"]);
 
 export const ProductResponse = z.object({
@@ -66,6 +66,8 @@ export const ProductResponse = z.object({
   names: z.array(z.object({ lang: z.string(), text: z.string() })).optional(),
   source: ProductSource,
   dataQuality: DataQuality,
+  /** Yalnız source=provisional: aynı metni gönderen farklı cihaz sayısı. */
+  confirmations: z.number().int().optional(),
   verdict: Verdict,
   attribution: z.string(),
   /** Kaynak verinin son güncellenme zamanı (ISO). */
@@ -94,6 +96,14 @@ export const ContributionRequest = z.object({
   lang: Lang.optional(),
 });
 
+export const ContributionResponse = z.object({
+  id: z.number().int(),
+  /** Eski sürümlerde yoktu; yoksa "bekliyor" varsayılır. */
+  status: z.enum(["bekliyor", "onaylandi"]).optional(),
+  confirmations: z.number().int().optional(),
+  needed: z.number().int().optional(),
+});
+
 export const ReportRequest = z.object({
   barcode: Barcode,
   expected: VerdictStatus,
@@ -113,5 +123,6 @@ export type ProductResponse = z.infer<typeof ProductResponse>;
 export type NotFoundResponse = z.infer<typeof NotFoundResponse>;
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequest>;
 export type ContributionRequest = z.infer<typeof ContributionRequest>;
+export type ContributionResponse = z.infer<typeof ContributionResponse>;
 export type ReportRequest = z.infer<typeof ReportRequest>;
 export type VerdictT = z.infer<typeof Verdict>;

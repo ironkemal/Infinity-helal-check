@@ -150,6 +150,26 @@ export default function ResultScreen() {
             </View>
           ) : null}
 
+          {product?.source === "provisional" ? (
+            <View
+              accessibilityRole="alert"
+              style={[s.provisional, { backgroundColor: "rgba(255,204,0,0.18)", borderColor: "#FFCC00" }]}
+            >
+              <Text style={[type.footnote, { color: p.label }]}>
+                {t("result.provisionalNote").replace("{n}", String(product.confirmations ?? 1))}
+              </Text>
+              <SecondaryButton
+                label={t("result.verifyByPhoto")}
+                icon="camera"
+                onPress={() => router.push({ pathname: "/ocr", params: { barcode, name: product.name ?? "", reason: "verify" } })}
+              />
+            </View>
+          ) : product?.source === "community" ? (
+            <Text style={[type.footnote, { color: p.tertiaryLabel, textAlign: "center" }]}>
+              {t("result.communityVerified")}
+            </Text>
+          ) : null}
+
           <View style={s.productRow}>
             {product?.imageUrl ? (
               <Image source={{ uri: product.imageUrl }} style={[s.image, { backgroundColor: p.fill }]} accessibilityIgnoresInvertColors />
@@ -386,6 +406,7 @@ function ReportModal({ visible, barcode, onClose }: { visible: boolean; barcode:
 }
 
 const s = StyleSheet.create({
+  provisional: { marginHorizontal: spacing.lg, padding: spacing.md, gap: spacing.sm, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
   center: { alignItems: "center", gap: 8, padding: 40 },
   productRow: { flexDirection: "row", gap: spacing.md, alignItems: "center", marginHorizontal: spacing.xl },
   image: { width: 44, height: 44, borderRadius: radius.sm },

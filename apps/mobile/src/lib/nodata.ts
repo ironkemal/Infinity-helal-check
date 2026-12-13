@@ -4,6 +4,8 @@ import type { ResultData } from "./cache";
 export function shouldGoToOcr(data: ResultData): boolean {
   if (data.kind === "not_found") return true;
   const p = data.product;
+  // Bekleyen (provizyonel) metin varsa sonucu göster; doğrulama isteğe bağlıdır.
+  if (p.source === "provisional" && p.ingredientsText?.trim()) return false;
   return p.verdict.status === "veri_yok" || !p.ingredientsText?.trim();
 }
 

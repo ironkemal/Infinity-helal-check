@@ -107,7 +107,7 @@ describe("api client", () => {
 
   it("contribute ve report 202 kabul eder; yerel doğrulama başarısızsa istek atmaz", async () => {
     const { client, calls } = mk(() => json(202, { ok: true }), memStore("k"));
-    await client.contribute({ barcode: "4000417025005", ingredientsText: "Zucker", lang: "de" });
+    expect(await client.contribute({ barcode: "4000417025005", ingredientsText: "Zucker", lang: "de" })).toEqual({ id: 0, status: "bekliyor" });
     await client.report({ barcode: "4000417025005", expected: "haram", message: "m" });
     expect(calls.map((c) => c.url)).toEqual(["https://api.test/v1/contributions", "https://api.test/v1/reports"]);
     await expect(client.report({ barcode: "abc", expected: "haram" })).rejects.toThrow();

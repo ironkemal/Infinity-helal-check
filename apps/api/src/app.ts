@@ -14,6 +14,7 @@ import type { Env, Variables } from "./env";
 import { accessAuth } from "./access";
 import { deviceAuth, registerDevice } from "./devices";
 import { fetchOffRaw, OffError } from "./off";
+import { submitContribution } from "./consensus";
 import { getProduct } from "./products";
 import type { Repos } from "./repos";
 
@@ -89,7 +90,7 @@ export function createApp(deps: AppDeps) {
       settings,
     );
     if (!result.found) return c.json(result.body, 404);
-    c.header("Cache-Control", "private, max-age=300");
+    c.header("Cache-Control", `private, max-age=${result.body.source === "provisional" ? 30 : 300}`);
     return c.json(result.body);
   });
 
@@ -106,12 +107,10 @@ export function createApp(deps: AppDeps) {
   app.post("/v1/contributions", async (c) => {
     const body = await parseBody(c, ContributionRequest);
     if (body instanceof Response) return body;
-    const id = await repos(c.env).addContribution({
-      ...body,
-      deviceId: c.get("deviceId"),
-      createdAt: now(),
-    });
-    return c.json({ id }, 202);
+    const r = await submitContribution(repos(c.env), { ...body, deviceId: c.get("deviceId") }, now());
+    if (!r.ok) return c.json(err(r.error, r.message), r.error === "cok_fazla_katki" ? 429 : 400);
+    const { ok: _ok, ...out } = r;
+    return c.json(out, 202);
   });
 
   app.post("/v1/reports", async (c) => {

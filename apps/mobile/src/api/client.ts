@@ -1,6 +1,7 @@
 import {
   AnalyzeRequest,
   ContributionRequest,
+  ContributionResponse,
   DEVICE_HEADER,
   DeviceResponse,
   NotFoundResponse,
@@ -149,10 +150,13 @@ export function createApiClient(opts: ClientOptions) {
       return parseOrThrow(res, Verdict);
     },
 
-    async contribute(input: ContributionRequest): Promise<void> {
+    async contribute(input: ContributionRequest): Promise<ContributionResponse> {
       const body = ContributionRequest.parse(input);
       const res = await request("/v1/contributions", { method: "POST", body: JSON.stringify(body) });
       if (!res.ok) throw failFor(res);
+      // Eski sunucular yalnız { id } döner; gövde okunamazsa "bekliyor" varsay.
+      const parsed = ContributionResponse.safeParse(await res.json().catch(() => null));
+      return parsed.success ? parsed.data : { id: 0, status: "bekliyor" };
     },
 
     async report(input: ReportRequest): Promise<void> {

@@ -62,9 +62,9 @@ describe("dogrulama", () => {
   });
   it("contributions ve reports 202", async () => {
     expect((await post("/v1/contributions", { barcode: "bad", ingredientsText: "xyz abc" })).status).toBe(400);
-    const c = await post("/v1/contributions", { barcode: "12345678", ingredientsText: "Zucker", lang: "de" });
+    const c = await post("/v1/contributions", { barcode: "12345678", ingredientsText: "Zucker, Wasser, Salz", lang: "de" });
     expect(c.status).toBe(202);
-    expect(await c.json()).toEqual({ id: 1 });
+    expect(await c.json()).toEqual({ id: 1, status: "bekliyor", confirmations: 1, needed: 2 });
     expect(state.contributions[0].deviceId).toBeTruthy();
     const r = await post("/v1/reports", { barcode: "12345678", expected: "haram" });
     expect(r.status).toBe(202);

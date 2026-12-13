@@ -37,7 +37,24 @@ export function fakeRepos(init: { product?: ProductRow; off?: OffCacheRow } = {}
     },
     createDevice: async (d) => void state.devices.push({ ...d, blocked: false }),
     findDeviceByHash: async (h) => state.devices.find((d) => d.keyHash === h) ?? null,
-    addContribution: async (c) => state.contributions.push(c),
+    addContribution: async (c) => {
+      const id = state.contributions.length + 1;
+      state.contributions.push({ ...c, id, status: "bekliyor" });
+      return id;
+    },
+    listPendingContributions: async (b) =>
+      state.contributions.filter((c) => c.barcode === b && c.status === "bekliyor"),
+    countDeviceContributionsSince: async (b, d, since) =>
+      state.contributions.filter((c) => c.barcode === b && c.deviceId === d && c.createdAt >= since).length,
+    acceptConsensus: async (a) => {
+      const cur = state.products.get(a.barcode);
+      if (cur?.source === "admin") return;
+      state.products.set(a.barcode, {
+        barcode: a.barcode, name: a.name, brand: a.brand, ingredientsText: a.ingredientsText,
+        lang: a.lang, source: "community", verifiedBy: a.verifiedBy, updatedAt: a.now,
+      });
+      for (const c of state.contributions) if (a.contributionIds.includes(c.id)) c.status = "onaylandi";
+    },
     addReport: async (r) => state.reports.push(r),
     listContributions: async () => [],
     approveContribution: async () => null,

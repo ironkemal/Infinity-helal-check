@@ -1,5 +1,6 @@
 import type { NotFoundResponse, ProductResponse, VerdictT } from "@helal/contracts";
 import type { AnalyzeInput, AnalyzeSettings } from "@helal/engine";
+import { bestPending, toEntries, type PendingRow } from "./consensus";
 import { mapOffProduct, type MappedOff } from "./off";
 
 export const OFF_TTL_SECONDS = 7 * 86400;
@@ -28,6 +29,7 @@ export interface ProductRepo {
   getProduct(barcode: string): Promise<ProductRow | null>;
   getOffCache(barcode: string): Promise<OffCacheRow | null>;
   putOffCache(row: OffCacheRow): Promise<void>;
+  listPendingContributions(barcode: string): Promise<PendingRow[]>;
 }
 
 export interface ProductDeps {
@@ -86,23 +88,37 @@ export async function getProduct(
 ): Promise<ProductResult> {
   const row = await deps.repo.getProduct(barcode);
   const rowHasText = !!row?.ingredientsText?.trim();
-  // Kendi metnimiz varsa OFF'a ağ isteği atmayız; yalnız önbellekteki etiketleri kullanırız.
-  const off = await loadOff(deps, barcode, !rowHasText);
+  // Kendi metnimiz ve adımız varsa OFF'a ağ isteği atmayız; yalnız önbellekteki etiketleri kullanırız.
+  const off = await loadOff(deps, barcode, !rowHasText || !row?.name);
 
-  const ingredientsText = rowHasText ? row!.ingredientsText! : (off?.ingredientsText ?? null);
-  const ingredientsLang = rowHasText ? row!.lang : (off?.ingredientsLang ?? null);
+  // Öncelik: admin > topluluk(kabul) > OFF(içerikli) > bekleyen (provizyonel) > OFF(içeriksiz)/404
+  let prov: { text: string; lang: string | null; name: string | null; brand: string | null; n: number; at: number } | null = null;
+  if (!rowHasText && !off?.ingredientsText) {
+    const best = bestPending(await toEntries(await deps.repo.listPendingContributions(barcode)));
+    if (best) {
+      const e = best.entry;
+      prov = { text: e.ingredientsText, lang: e.lang, name: e.name, brand: e.brand, n: best.confirmations, at: e.createdAt };
+    }
+  }
+
+  const ingredientsText = rowHasText ? row!.ingredientsText! : (off?.ingredientsText ?? prov?.text ?? null);
+  const ingredientsLang = rowHasText ? row!.lang : prov ? prov.lang : (off?.ingredientsLang ?? null);
   const ingredientsTexts =
     rowHasText && row!.lang && ["de", "tr", "en", "fr", "nl"].includes(row!.lang)
       ? [{ lang: row!.lang, text: row!.ingredientsText!.trim() }]
       : rowHasText
         ? []
-        : (off?.ingredientsTexts ?? []);
+        : prov
+          ? prov.lang && ["de", "tr", "en", "fr", "nl"].includes(prov.lang)
+            ? [{ lang: prov.lang, text: prov.text.trim() }]
+            : []
+          : (off?.ingredientsTexts ?? []);
   const names = off?.names ?? [];
   const additivesTags = off?.additivesTags ?? [];
   const labelsTags = off?.labelsTags ?? [];
   const analysisTags = off?.analysisTags ?? [];
 
-  if (!row && !off) {
+  if (!row && !off && !prov) {
     const verdict = deps.analyze({}, settings);
     return {
       found: false,
@@ -121,23 +137,24 @@ export async function getProduct(
       ? "eksik"
       : "yok";
 
-  const updatedSec = row ? row.updatedAt : (off?.lastModified ?? null);
+  const updatedSec = row ? row.updatedAt : prov ? prov.at : (off?.lastModified ?? null);
 
   return {
     found: true,
     body: {
       barcode,
-      name: row?.name ?? off?.name ?? null,
-      brand: row?.brand ?? off?.brand ?? null,
+      name: row?.name ?? off?.name ?? prov?.name ?? null,
+      brand: row?.brand ?? off?.brand ?? prov?.brand ?? null,
       imageUrl: off?.imageUrl ?? null,
       ingredientsText,
       ingredientsLang,
       ...(ingredientsTexts.length ? { ingredientsTexts } : {}),
       ...(names.length ? { names } : {}),
-      source: row ? row.source : "off",
+      source: row ? row.source : prov ? "provisional" : "off",
+      ...(prov ? { confirmations: prov.n } : {}),
       dataQuality,
       verdict,
-      attribution: off ? OFF_ATTRIBUTION : COMMUNITY_ATTRIBUTION,
+      attribution: off && !prov ? OFF_ATTRIBUTION : COMMUNITY_ATTRIBUTION,
       updatedAt: updatedSec != null ? new Date(updatedSec * 1000).toISOString() : null,
     },
   };

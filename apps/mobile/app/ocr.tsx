@@ -30,6 +30,7 @@ export default function OcrScreen() {
   const { barcode, name, reason } = useLocalSearchParams<{ barcode?: string; name?: string; reason?: string }>();
   const router = useRouter();
   const nodata = reason === "nodata";
+  const verify = reason === "verify";
   const [torch, setTorch] = useState(false);
   const reduced = useReducedMotion();
   const bounce = useRef(new Animated.Value(0)).current;
@@ -111,8 +112,11 @@ export default function OcrScreen() {
     }
     setBusy(true);
     try {
-      await api.contribute({ barcode, ingredientsText: text.trim(), lang });
-      setContribMsg({ text: t("ocr.contributed"), ok: true });
+      const r = await api.contribute({ barcode, ingredientsText: text.trim(), lang });
+      setContribMsg({
+        text: r.status === "onaylandi" ? t("ocr.contributedConfirmed") : t("ocr.contributedPending"),
+        ok: true,
+      });
     } catch {
       setContribMsg({ text: t("ocr.contributeFailed"), ok: false });
     } finally {
@@ -123,13 +127,13 @@ export default function OcrScreen() {
   if (step !== "edit") {
     return (
       <View style={{ flex: 1, backgroundColor: p.secondarySystemBackground, padding: spacing.lg, gap: spacing.md }}>
-        {nodata ? (
+        {nodata || verify ? (
           <Card style={{ marginHorizontal: 0 }}>
             <View style={{ flexDirection: "row", gap: spacing.md, alignItems: "center" }}>
-              <Ionicons name="camera" size={28} color={p.orange} />
+              <Ionicons name={verify ? "shield-checkmark" : "camera"} size={28} color={p.orange} />
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[type.headline, { color: p.label }]}>{t("ocr.nodataTitle")}</Text>
-                <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("ocr.nodataBody")}</Text>
+                <Text style={[type.headline, { color: p.label }]}>{verify ? t("ocr.verifyTitle") : t("ocr.nodataTitle")}</Text>
+                <Text style={[type.subhead, { color: p.secondaryLabel }]}>{verify ? t("ocr.verifyBody") : t("ocr.nodataBody")}</Text>
                 {name || barcode ? (
                   <Text numberOfLines={1} style={[type.footnote, { color: p.tertiaryLabel }]}>
                     {[name, barcode].filter(Boolean).join(" · ")}

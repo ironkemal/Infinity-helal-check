@@ -27,6 +27,7 @@ export const contributions = sqliteTable("contributions", {
   brand: text("brand"),
   lang: text("lang"),
   deviceId: text("device_id"),
+  normHash: text("norm_hash"),
   status: text("status", { enum: ["bekliyor", "onaylandi", "reddedildi"] }).notNull().default("bekliyor"),
   createdAt: integer("created_at").notNull(),
   reviewedAt: integer("reviewed_at"),

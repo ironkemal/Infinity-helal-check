@@ -8,6 +8,12 @@ const found = (status: string, text: string | null, q = "tam"): ResultData =>
   ({ kind: "found", product: { verdict: verdict(status), ingredientsText: text, dataQuality: q } }) as never;
 
 describe("shouldGoToOcr", () => {
+  it("provizyonel metin -> sonuç gösterilir", () => {
+    const d = { kind: "found", product: { verdict: verdict("veri_yok"), ingredientsText: "Zucker", dataQuality: "tam", source: "provisional" } } as never;
+    expect(shouldGoToOcr(d)).toBe(false);
+    const empty = { kind: "found", product: { verdict: verdict("veri_yok"), ingredientsText: "", dataQuality: "yok", source: "provisional" } } as never;
+    expect(shouldGoToOcr(empty)).toBe(true);
+  });
   it("404 -> OCR", () => {
     expect(shouldGoToOcr({ kind: "not_found", data: { verdict: verdict("veri_yok") } } as never)).toBe(true);
   });

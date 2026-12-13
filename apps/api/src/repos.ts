@@ -1,7 +1,8 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./db/schema";
 import type { DeviceRepo } from "./devices";
+import type { ConsensusRepo } from "./consensus";
 import type { OffCacheRow, ProductRepo, ProductRow } from "./products";
 
 export interface ContributionInput {
@@ -12,6 +13,7 @@ export interface ContributionInput {
   lang?: string;
   deviceId: string;
   createdAt: number;
+  normHash?: string;
 }
 
 export interface ReportInput {
@@ -34,7 +36,7 @@ export interface AdminRepo {
   closeReport(id: number): Promise<boolean>;
 }
 
-export interface Repos extends ProductRepo, DeviceRepo, AdminRepo {
+export interface Repos extends ProductRepo, DeviceRepo, AdminRepo, ConsensusRepo {
   addContribution(c: ContributionInput): Promise<number>;
   addReport(r: ReportInput): Promise<number>;
 }
@@ -80,10 +82,51 @@ export function createRepos(d1: D1Database): Repos {
           brand: c.brand ?? null,
           lang: c.lang ?? null,
           deviceId: c.deviceId,
+          normHash: c.normHash ?? null,
           createdAt: c.createdAt,
         })
         .returning({ id: contributions.id });
       return r!.id;
+    },
+    async listPendingContributions(barcode) {
+      return db
+        .select()
+        .from(contributions)
+        .where(and(eq(contributions.barcode, barcode), eq(contributions.status, "bekliyor")))
+        .limit(200)
+        .all();
+    },
+    async countDeviceContributionsSince(barcode, deviceId, since) {
+      const r = await db
+        .select({ n: sql<number>`count(*)` })
+        .from(contributions)
+        .where(
+          and(eq(contributions.barcode, barcode), eq(contributions.deviceId, deviceId), gte(contributions.createdAt, since)),
+        )
+        .get();
+      return r?.n ?? 0;
+    },
+    async acceptConsensus(a) {
+      const set = {
+        name: a.name,
+        brand: a.brand,
+        ingredientsText: a.ingredientsText,
+        lang: a.lang,
+        source: "community" as const,
+        verifiedBy: a.verifiedBy,
+        updatedAt: a.now,
+      };
+      await db.batch([
+        db
+          .insert(products)
+          .values({ barcode: a.barcode, ...set })
+          // admin ürünü asla ezilmez
+          .onConflictDoUpdate({ target: products.barcode, set, setWhere: sql`${products.source} != 'admin'` }),
+        db
+          .update(contributions)
+          .set({ status: "onaylandi", reviewedAt: a.now, reviewedBy: a.verifiedBy })
+          .where(inArray(contributions.id, a.contributionIds)),
+      ]);
     },
     async addReport(r) {
       const [row] = await db
