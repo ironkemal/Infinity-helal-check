@@ -86,6 +86,10 @@ export interface AnalyzeInput {
   labelsTags?: string[];
   /** OFF ingredients_analysis_tags, ör. ["en:vegan"]. */
   analysisTags?: string[];
+  /** Ürün adı; "vegetarisch"/"vegan" gibi beyanlar için. */
+  productName?: string | null;
+  /** Ambalaj beyanı (OCR için kullanıcı seçimi). */
+  declaredLabels?: ("vegetarian" | "vegan")[];
 }
 
 export interface Finding {

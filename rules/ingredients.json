@@ -1126,7 +1126,15 @@
         "mikrobiyal maya",
         "pflanzliches lab",
         "vegetarisches lab",
-        "bitkisel maya"
+        "bitkisel maya",
+        "labaustauschstoff",
+        "mikrobieller labaustauschstoff",
+        "mikrobielles labferment",
+        "mikrobielle labferment",
+        "fermentationschymosin",
+        "mikrobiyal peynir mayasi",
+        "vegetarian rennet",
+        "vegetarisches labferment"
       ],
       "reason": {
         "tr": "Mikrobiyal/bitkisel maya, hayvansal değildir",

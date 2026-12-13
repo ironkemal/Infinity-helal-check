@@ -127,7 +127,7 @@ export async function getProduct(
   }
 
   const verdict = deps.analyze(
-    { ingredientsText, additivesTags, labelsTags, analysisTags },
+    { ingredientsText, additivesTags, labelsTags, analysisTags, productName: row?.name ?? off?.name ?? prov?.name ?? null },
     settings,
   );
 

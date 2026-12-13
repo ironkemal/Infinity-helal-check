@@ -98,7 +98,7 @@ export function createApp(deps: AppDeps) {
     const body = await parseBody(c, AnalyzeRequest);
     if (body instanceof Response) return body;
     const verdict = deps.analyze(
-      { ingredientsText: body.text },
+      { ingredientsText: body.text, declaredLabels: body.declaredLabels },
       { madhab: body.madhab, meatPolicy: body.meat, strict: body.strict },
     );
     return c.json(verdict);

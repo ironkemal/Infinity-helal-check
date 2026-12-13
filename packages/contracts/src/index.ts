@@ -86,6 +86,7 @@ export const AnalyzeRequest = z.object({
   madhab: Madhab.default("hanefi"),
   meat: MeatPolicy.default("supheli"),
   strict: z.boolean().default(true),
+  declaredLabels: z.array(z.enum(["vegetarian", "vegan"])).max(2).optional(),
 });
 
 export const ContributionRequest = z.object({

@@ -12,7 +12,7 @@ const config: ExpoConfig = {
   icon: "./assets/icon.png",
   android: {
     package: "com.infinitymade.helalcheck",
-    adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#16A06E" },
+    adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#1E9E4F" },
     versionCode: 1,
     permissions: ["CAMERA"],
     blockedPermissions: ["RECORD_AUDIO"],

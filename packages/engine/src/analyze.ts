@@ -14,7 +14,7 @@ import type {
   Verdict,
 } from "./types";
 
-export const ENGINE_VERSION = "0.2.0";
+export const ENGINE_VERSION = "0.3.0";
 
 const MADHABS: Madhab[] = ["hanefi", "safii", "maliki", "hanbeli"];
 const RANK: Record<RuleStatus, number> = { haram: 0, supheli: 1, bilgi: 2, temiz: 3 };
@@ -26,6 +26,19 @@ interface RawMatch {
   code?: string;
   tag?: string;
 }
+
+const VEG_LABEL_TAGS = new Set([
+  "en:vegetarian", "en:v-label-vegetarian", "en:eu-vegetarian",
+  "en:vegan", "en:v-label-vegan", "en:eu-vegan",
+]);
+const VEGAN_LABEL_TAGS = new Set(["en:vegan", "en:v-label-vegan", "en:eu-vegan"]);
+const VEG_NAME_RE = /(?<![\p{L}\p{N}])(vegetarisch\p{L}*|vegetarian|vejetaryen\p{L}*|vegan\p{L}*)(?![\p{L}\p{N}])/u;
+const VEGAN_NAME_RE = /(?<![\p{L}\p{N}])vegan\p{L}*(?![\p{L}\p{N}])/u;
+
+const RENNET_RULES = new Set(["kaese", "molke", "lab-tierisch"]);
+const MICROBIAL_RENNET_RE =
+  /labaustauschstoff|mikrobiell\p{L}*\s+(?:lab|labferment|enzym\p{L}*)|(?:vegetarisch|pflanzlich)\p{L}*\s+lab|fermentationschymosin|chymosin\s*\(?\s*mikrobiell|mikrobiyal\s+(?:peynir\s+mayasi|maya)|bitkisel\s+maya|microbial\s+rennet|vegetarian\s+rennet/u;
+const ANIMAL_RENNET_RE = /tierische[sn]?\s+lab|kalberlab|animal\s+rennet|hayvansal\s+(?:peynir\s+)?maya/u;
 
 const HALAL_RE = /(?<![\p{L}\p{N}])(?:halal|helal)(?![\p{L}\p{N}])/u;
 
@@ -96,6 +109,16 @@ export function analyze(
     );
   });
 
+  // Üretici beyanı: vejetaryen/vegan etiketi (OFF hesaplanan analysisTags "vegetarian" kullanılmaz)
+  const lbl = (input.labelsTags ?? []).map((t) => t.toLowerCase());
+  const nameFolded = input.productName ? fold(input.productName) : "";
+  const declared = input.declaredLabels ?? [];
+  const veganLabel =
+    declared.includes("vegan") || lbl.some((t) => VEGAN_LABEL_TAGS.has(t)) || VEGAN_NAME_RE.test(nameFolded);
+  const vegLabel =
+    veganLabel || declared.includes("vegetarian") || lbl.some((t) => VEG_LABEL_TAGS.has(t)) || VEG_NAME_RE.test(nameFolded);
+  const microbialRennet =
+    hasText && MICROBIAL_RENNET_RE.test(folded) && !ANIMAL_RENNET_RE.test(folded);
   const vegan = (input.analysisTags ?? []).some((t) => t.toLowerCase() === "en:vegan");
 
   // 4. Durum hesabı
@@ -118,13 +141,14 @@ export function analyze(
         if (ov.override.category) category = ov.override.category;
         if (ov.override.reason) reason = ov.override.reason;
         explained = true;
-      } else if (strict && rule.strict_status) {
-        status = rule.strict_status;
       } else {
         const md = rule.madhab?.[mh];
-        if (md && md !== status) {
+        const base: RuleStatus = strict && rule.strict_status ? rule.strict_status : status;
+        if (md) {
           status = md;
-          note = { tr: "Mezhep ayarına göre", de: "Gemäß Rechtsschule-Einstellung" };
+          if (md !== base) note = { tr: "Mezhep ayarına göre", de: "Gemäß Rechtsschule-Einstellung" };
+        } else {
+          status = base;
         }
       }
 
@@ -150,6 +174,30 @@ export function analyze(
         status = "temiz";
         note = { tr: "OFF: ürün vegan", de: "OFF: Produkt vegan" };
       }
+      if (
+        !ov && microbialRennet && RENNET_RULES.has(rule.id) &&
+        (status === "supheli" || status === "bilgi")
+      ) {
+        status = "temiz";
+        explained = true;
+        reason = {
+          tr: "Mikrobiyal/bitkisel maya (peynir mayası) belirtilmiş",
+          de: "Mikrobielles/pflanzliches Lab angegeben",
+        };
+      }
+      if (vegLabel && status !== "haram") {
+        const relax =
+          (category === "hayvansal_kaynak" || category === "kesim" || category === "deniz") &&
+          (status === "supheli" || status === "bilgi");
+        const insect = veganLabel && category === "bocek" && status === "supheli";
+        if (relax || insect) {
+          status = "temiz";
+          note = {
+            tr: "Üründe vejetaryen/vegan etiketi var: kesim ürünü (hayvansal maya, jelatin, hayvansal yağ) kullanılamaz.",
+            de: "Produkt als vegetarisch/vegan gekennzeichnet: keine Schlachtprodukte (tierisches Lab, Gelatine, tierische Fette).",
+          };
+        }
+      }
       return { status, category, reason, note, explained };
     };
 
@@ -157,7 +205,7 @@ export function analyze(
 
     // Yalnız mezhebe göre değişen kural varsa (override/strict mezhepten bağımsız).
     let byMadhab: Partial<Record<Madhab, RuleStatus>> | undefined;
-    if (!ov && rule.madhab && !(strict && rule.strict_status)) {
+    if (!ov && rule.madhab) {
       const all = {} as Record<Madhab, RuleStatus>;
       let differs = false;
       for (const mh of MADHABS) {

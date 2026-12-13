@@ -137,13 +137,14 @@ export function createApiClient(opts: ClientOptions) {
       return { kind: "found", product: await parseOrThrow(res, ProductResponse) };
     },
 
-    async analyze(text: string, settings: ApiSettings, barcode?: string): Promise<VerdictT> {
+    async analyze(text: string, settings: ApiSettings, barcode?: string, declared?: DeclaredLabel): Promise<VerdictT> {
       const body = AnalyzeRequest.parse({
         text,
         barcode,
         madhab: settings.madhab,
         meat: settings.meatPolicy,
         strict: settings.strict,
+        ...(declared && declared !== "none" ? { declaredLabels: [declared] } : {}),
       });
       const res = await request("/v1/analyze", { method: "POST", body: JSON.stringify(body) });
       if (!res.ok) throw failFor(res);
