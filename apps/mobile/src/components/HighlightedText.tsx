@@ -1,15 +1,17 @@
 import { Text } from "react-native";
 import { highlightSegments, type HighlightFinding } from "../lib/highlight";
-import { colors, highlightBg } from "../theme";
+import { type, useFindingStyle, useTheme } from "../theme";
 
 export function HighlightedText({ text, findings }: { text: string; findings: HighlightFinding[] }) {
+  const p = useTheme();
+  const fs = useFindingStyle();
   const segs = highlightSegments(text, findings);
   return (
-    <Text style={{ fontSize: 15, lineHeight: 22, color: colors.text }}>
+    <Text style={[type.callout, { lineHeight: 26, color: p.label }]}>
       {segs.map((s, i) => (
         <Text
           key={i}
-          style={s.status ? { backgroundColor: highlightBg[s.status], fontWeight: "700" } : undefined}
+          style={s.status ? { backgroundColor: fs[s.status].tint, color: fs[s.status].color, fontWeight: "700", borderRadius: 6 } : undefined}
         >
           {s.text}
         </Text>

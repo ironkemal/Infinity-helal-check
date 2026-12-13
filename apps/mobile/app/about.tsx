@@ -1,9 +1,9 @@
 import Constants from "expo-constants";
-import { Linking, ScrollView, StyleSheet, Text } from "react-native";
-import { Button, SectionTitle } from "../src/components/ui";
+import { Linking, StyleSheet, Text, View } from "react-native";
+import { GroupedScroll, ListRow, ListSection } from "../src/components/ui";
 import { Disclaimer } from "../src/components/VerdictView";
 import { useSettings } from "../src/state/SettingsContext";
-import { colors } from "../src/theme";
+import { spacing, type, useTheme } from "../src/theme";
 
 // TODO: yayımlanan gerçek adreslerle değiştirin (Cloudflare Pages).
 const PRIVACY_URL = "https://example.com/privacy";
@@ -11,33 +11,37 @@ const IMPRINT_URL = "https://example.com/impressum";
 
 export default function AboutScreen() {
   const { t } = useSettings();
+  const p = useTheme();
   const points = ["about.privacy1", "about.privacy2", "about.privacy3", "about.privacy4", "about.privacy5", "about.privacy6"] as const;
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 8 }}>
-      <Text style={s.title}>{t("app.name")}</Text>
-      <Text style={s.p}>
-        {t("about.version")}: {Constants.expoConfig?.version ?? "0.1.0"}
-      </Text>
+    <GroupedScroll contentStyle={{ paddingTop: spacing.sm }}>
+      <ListSection>
+        <ListRow title={t("app.name")} icon="checkmark-circle" value={`${t("about.version")} ${Constants.expoConfig?.version ?? "0.1.0"}`} />
+      </ListSection>
 
-      <SectionTitle>{t("about.privacyTitle")}</SectionTitle>
-      {points.map((k) => (
-        <Text key={k} style={s.p}>
-          • {t(k)}
+      <ListSection header={t("about.privacyTitle")}>
+        {points.map((k) => (
+          <ListRow key={k} title={t(k)} icon="lock-closed" iconColor={p.green} />
+        ))}
+      </ListSection>
+
+      <ListSection>
+        <ListRow title={t("about.privacyPolicy")} icon="document-text" iconColor={p.blue} chevron onPress={() => void Linking.openURL(PRIVACY_URL)} />
+        <ListRow title={t("about.imprint")} icon="business" iconColor={p.gray} chevron onPress={() => void Linking.openURL(IMPRINT_URL)} />
+      </ListSection>
+
+      <ListSection header={t("about.sources")}>
+        <ListRow title={t("result.attribution")} icon="server" iconColor={p.orange} />
+      </ListSection>
+
+      <View style={s.dis}>
+        <Text accessibilityRole="header" style={[type.footnote, { color: p.secondaryLabel, fontWeight: "600", marginHorizontal: spacing.xl }]}>
+          {t("about.disclaimerTitle")}
         </Text>
-      ))}
-      <Button label={t("about.privacyPolicy")} variant="secondary" onPress={() => void Linking.openURL(PRIVACY_URL)} />
-      <Button label={t("about.imprint")} variant="secondary" onPress={() => void Linking.openURL(IMPRINT_URL)} />
-
-      <SectionTitle>{t("about.sources")}</SectionTitle>
-      <Text style={s.p}>{t("result.attribution")}</Text>
-
-      <SectionTitle>{t("about.disclaimerTitle")}</SectionTitle>
-      <Disclaimer />
-    </ScrollView>
+        <Disclaimer />
+      </View>
+    </GroupedScroll>
   );
 }
 
-const s = StyleSheet.create({
-  title: { fontSize: 24, fontWeight: "800", color: colors.text },
-  p: { fontSize: 15, color: colors.text, lineHeight: 21 },
-});
+const s = StyleSheet.create({ dis: { gap: 4 } });

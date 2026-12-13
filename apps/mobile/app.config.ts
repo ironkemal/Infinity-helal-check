@@ -8,9 +8,11 @@ const config: ExpoConfig = {
   version: "0.1.0",
   scheme: "helalcheck",
   orientation: "portrait",
-  userInterfaceStyle: "light",
+  userInterfaceStyle: "automatic",
+  icon: "./assets/icon.png",
   android: {
     package: "com.infinitymade.helalcheck",
+    adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#16A06E" },
     versionCode: 1,
     permissions: ["CAMERA"],
     blockedPermissions: ["RECORD_AUDIO"],
@@ -24,6 +26,15 @@ const config: ExpoConfig = {
     "expo-sqlite",
     "expo-secure-store",
     "expo-localization",
+    [
+      "expo-splash-screen",
+      {
+        image: "./assets/splash-icon.png",
+        imageWidth: 200,
+        backgroundColor: "#F2F2F7",
+        dark: { image: "./assets/adaptive-icon.png", backgroundColor: "#000000" },
+      },
+    ],
     [
       "expo-camera",
       {

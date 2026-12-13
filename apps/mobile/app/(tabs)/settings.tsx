@@ -1,80 +1,68 @@
 import { useRouter } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
-import { Card, SectionTitle } from "../../src/components/ui";
+import { Platform, View } from "react-native";
+import { GroupedScroll, ListRow, ListSection, SegmentedControl } from "../../src/components/ui";
 import type { TranslationKey } from "../../src/i18n";
 import { MADHABS, MEAT_POLICIES } from "../../src/lib/settings";
 import { useSettings } from "../../src/state/SettingsContext";
-import { colors } from "../../src/theme";
-
-function Choice({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ selected }}
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={[s.choice, selected && s.choiceOn]}
-    >
-      <Text style={[s.choiceText, selected && { color: "#fff" }]}>{(selected ? "✓ " : "") + label}</Text>
-    </Pressable>
-  );
-}
+import { spacing, useTheme } from "../../src/theme";
 
 export default function SettingsScreen() {
   const { t, settings, update } = useSettings();
+  const p = useTheme();
   const router = useRouter();
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
-      <SectionTitle>{t("settings.madhab")}</SectionTitle>
-      <View style={s.wrap}>
+    <GroupedScroll title={t("tabs.settings")} bottomInset={Platform.OS === "ios" ? 90 : 0}>
+      <ListSection header={t("settings.madhab")} footer={t("settings.madhabHint")}>
         {MADHABS.map((m) => (
-          <Choice key={m} label={t(`settings.madhab.${m}` as TranslationKey)} selected={settings.madhab === m} onPress={() => update("madhab", m)} />
+          <ListRow
+            key={m}
+            title={t(`settings.madhab.${m}` as TranslationKey)}
+            checked={settings.madhab === m}
+            role="radio"
+            onPress={() => update("madhab", m)}
+          />
         ))}
-      </View>
-      <Text style={s.hint}>{t("settings.madhabHint")}</Text>
+      </ListSection>
 
-      <SectionTitle>{t("settings.meat")}</SectionTitle>
-      <View style={s.wrap}>
+      <ListSection header={t("settings.meat")} footer={t(`settings.meatHint.${settings.meatPolicy}` as TranslationKey)}>
         {MEAT_POLICIES.map((m) => (
-          <Choice key={m} label={t(`settings.meat.${m}` as TranslationKey)} selected={settings.meatPolicy === m} onPress={() => update("meatPolicy", m)} />
+          <ListRow
+            key={m}
+            title={t(`settings.meat.${m}` as TranslationKey)}
+            checked={settings.meatPolicy === m}
+            role="radio"
+            onPress={() => update("meatPolicy", m)}
+          />
         ))}
-      </View>
-      <Text style={s.hint}>{t(`settings.meatHint.${settings.meatPolicy}` as TranslationKey)}</Text>
+      </ListSection>
 
-      <Card>
-        <View style={s.switchRow}>
-          <Text style={s.switchLabel} accessibilityRole="header">{t("settings.strict")}</Text>
-          <Switch
-            value={settings.strict}
-            onValueChange={(v) => update("strict", v)}
-            accessibilityLabel={t("settings.strict")}
-            trackColor={{ true: colors.primary }}
+      <ListSection footer={t("settings.strictHint")}>
+        <ListRow
+          title={t("settings.strict")}
+          icon="shield-checkmark"
+          iconColor={p.orange}
+          switchValue={settings.strict}
+          onSwitch={(v) => update("strict", v)}
+        />
+      </ListSection>
+
+      <ListSection header={t("settings.language")}>
+        <View style={{ padding: spacing.md }}>
+          <SegmentedControl
+            label={t("settings.language")}
+            value={settings.language}
+            onChange={(v) => update("language", v)}
+            options={[
+              { value: "tr", label: "Türkçe" },
+              { value: "de", label: "Deutsch" },
+            ]}
           />
         </View>
-        <Text style={s.hint}>{t("settings.strictHint")}</Text>
-      </Card>
+      </ListSection>
 
-      <SectionTitle>{t("settings.language")}</SectionTitle>
-      <View style={s.wrap}>
-        <Choice label="Türkçe" selected={settings.language === "tr"} onPress={() => update("language", "tr")} />
-        <Choice label="Deutsch" selected={settings.language === "de"} onPress={() => update("language", "de")} />
-      </View>
-
-      <Pressable accessibilityRole="button" style={s.about} onPress={() => router.push("/about")}>
-        <Text style={s.aboutText}>{t("settings.about")} ›</Text>
-      </Pressable>
-    </ScrollView>
+      <ListSection>
+        <ListRow title={t("settings.about")} icon="information" iconColor={p.blue} chevron onPress={() => router.push("/about")} />
+      </ListSection>
+    </GroupedScroll>
   );
 }
-
-const s = StyleSheet.create({
-  wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  choice: { minHeight: 44, paddingHorizontal: 14, justifyContent: "center", borderRadius: 10, borderWidth: 1.5, borderColor: colors.primary, backgroundColor: "#fff" },
-  choiceOn: { backgroundColor: colors.primary },
-  choiceText: { fontSize: 15, fontWeight: "600", color: colors.primary },
-  hint: { fontSize: 13, color: colors.muted },
-  switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  switchLabel: { fontSize: 17, fontWeight: "700", color: colors.text },
-  about: { marginTop: 16, minHeight: 48, justifyContent: "center" },
-  aboutText: { fontSize: 16, color: colors.primary, fontWeight: "600" },
-});

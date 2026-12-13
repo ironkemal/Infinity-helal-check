@@ -2,13 +2,14 @@ import type { VerdictT } from "@helal/contracts";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "../src/api";
-import { Button } from "../src/components/ui";
+import { ScanFrame } from "../src/components/ScanFrame";
+import { Card, GroupedScroll, ListRow, ListSection, PrimaryButton, SecondaryButton } from "../src/components/ui";
 import { Disclaimer, VerdictView } from "../src/components/VerdictView";
 import { analyzeLocally } from "../src/lib/localAnalyze";
 import { useSettings } from "../src/state/SettingsContext";
-import { colors } from "../src/theme";
+import { radius, spacing, type, useTheme } from "../src/theme";
 
 type Step = "camera" | "recognizing" | "edit";
 
@@ -23,6 +24,7 @@ async function recognize(uri: string): Promise<string> {
 }
 
 export default function OcrScreen() {
+  const p = useTheme();
   const { barcode } = useLocalSearchParams<{ barcode?: string }>();
   const { t, apiSettings, lang } = useSettings();
   const [permission, requestPermission] = useCameraPermissions();
@@ -97,73 +99,75 @@ export default function OcrScreen() {
 
   if (step !== "edit") {
     return (
-      <View style={{ flex: 1, padding: 16, gap: 12 }}>
-        <Text style={s.p}>{t("ocr.instructions")}</Text>
+      <View style={{ flex: 1, backgroundColor: p.secondarySystemBackground, padding: spacing.lg, gap: spacing.md }}>
+        <Text style={[type.subhead, { color: p.secondaryLabel, marginHorizontal: spacing.xs }]}>{t("ocr.instructions")}</Text>
         {!permission ? null : !permission.granted ? (
-          <>
-            <Text style={s.p}>{t("scan.permissionBody")}</Text>
-            <Button label={t("scan.grant")} onPress={() => void requestPermission()} />
-          </>
+          <Card style={{ marginHorizontal: 0 }}>
+            <Text style={[type.subhead, { color: p.label }]}>{t("scan.permissionBody")}</Text>
+            <PrimaryButton label={t("scan.grant")} onPress={() => void requestPermission()} />
+          </Card>
         ) : (
           <View style={s.cameraBox}>
             <CameraView ref={camera} style={StyleSheet.absoluteFill} facing="back" />
+            <ScanFrame width="88%" height={220} />
             {step === "recognizing" ? (
               <View style={s.overlay}>
                 <ActivityIndicator size="large" color="#fff" />
-                <Text style={{ color: "#fff" }}>{t("ocr.recognizing")}</Text>
+                <Text style={[type.subhead, { color: "#fff" }]}>{t("ocr.recognizing")}</Text>
               </View>
             ) : null}
           </View>
         )}
-        <Button label={t("ocr.capture")} disabled={step === "recognizing" || !permission?.granted} onPress={() => void capture()} />
-        <Button label={t("ocr.manual")} variant="secondary" onPress={() => setStep("edit")} />
+        <PrimaryButton label={t("ocr.capture")} icon="camera" disabled={!permission?.granted} loading={step === "recognizing"} onPress={() => void capture()} />
+        <SecondaryButton label={t("ocr.manual")} icon="create-outline" onPress={() => setStep("edit")} />
       </View>
     );
   }
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }} keyboardShouldPersistTaps="handled">
-        <Text style={s.label}>{t("ocr.editLabel")}</Text>
-        <TextInput
-          style={s.input}
-          value={text}
-          onChangeText={setText}
-          multiline
-          maxLength={5000}
-          accessibilityLabel={t("ocr.editLabel")}
-        />
-        {notice ? <Text style={s.error}>{notice}</Text> : null}
-        <Button label={t("ocr.analyze")} disabled={busy} onPress={() => void runAnalyze()} />
-        <Button label={t("ocr.retake")} variant="secondary" onPress={() => { setVerdict(null); setStep("camera"); }} />
-
-        {busy ? <ActivityIndicator color={colors.primary} /> : null}
+      <GroupedScroll contentStyle={{ paddingTop: spacing.sm }}>
+        <ListSection header={t("ocr.editLabel")} footer={notice ?? undefined}>
+          <TextInput
+            style={[type.body, s.input, { color: p.label }]}
+            value={text}
+            onChangeText={setText}
+            multiline
+            maxLength={5000}
+            placeholderTextColor={p.tertiaryLabel}
+            accessibilityLabel={t("ocr.editLabel")}
+          />
+        </ListSection>
+        <View style={{ marginHorizontal: spacing.lg, gap: spacing.sm }}>
+          <PrimaryButton label={t("ocr.analyze")} icon="search" loading={busy} onPress={() => void runAnalyze()} />
+          <SecondaryButton label={t("ocr.retake")} icon="camera-reverse-outline" onPress={() => { setVerdict(null); setStep("camera"); }} />
+        </View>
 
         {verdict ? (
-          <View style={{ gap: 10 }}>
-            {local ? <Text style={s.p}>{t("ocr.localNote")}</Text> : null}
+          <View style={{ gap: spacing.xl }}>
+            {local ? (
+              <Card>
+                <Text style={[type.subhead, { color: p.label }]}>{t("ocr.localNote")}</Text>
+              </Card>
+            ) : null}
             <VerdictView verdict={verdict} />
             {!local ? (
-              <>
-                <Text style={s.small}>{t("ocr.contributeHint")}</Text>
-                <Button label={t("ocr.contribute")} disabled={busy} onPress={() => void contribute()} />
-                {contribMsg ? <Text style={{ color: contribMsg.ok ? colors.primary : colors.danger }}>{contribMsg.text}</Text> : null}
-              </>
+              <ListSection
+                footer={contribMsg?.text ?? t("ocr.contributeHint")}
+              >
+                <ListRow title={t("ocr.contribute")} icon="cloud-upload" onPress={busy ? undefined : () => void contribute()} chevron />
+              </ListSection>
             ) : null}
             <Disclaimer />
           </View>
         ) : null}
-      </ScrollView>
+      </GroupedScroll>
     </KeyboardAvoidingView>
   );
 }
 
 const s = StyleSheet.create({
-  p: { fontSize: 15, color: colors.text },
-  small: { fontSize: 12, color: colors.muted },
-  label: { fontSize: 15, fontWeight: "700", color: colors.text },
-  error: { color: colors.danger },
-  cameraBox: { height: 360, borderRadius: 16, overflow: "hidden", backgroundColor: "#000" },
-  overlay: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "#0009", alignItems: "center", justifyContent: "center", gap: 8 },
-  input: { minHeight: 160, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, backgroundColor: "#fff", textAlignVertical: "top", fontSize: 15 },
+  cameraBox: { height: 380, borderRadius: radius.xl, overflow: "hidden", backgroundColor: "#000" },
+  overlay: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(0,0,0,0.6)", alignItems: "center", justifyContent: "center", gap: 8 },
+  input: { minHeight: 160, padding: spacing.lg, textAlignVertical: "top" },
 });

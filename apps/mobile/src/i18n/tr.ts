@@ -21,6 +21,9 @@ export const tr = {
   "scan.grant": "İzin ver",
   "scan.manualTitle": "Ya da barkodu elle girin",
   "scan.manualPlaceholder": "Barkod (8–14 hane)",
+  "scan.torchOn": "Feneri aç",
+  "scan.torchOff": "Feneri kapat",
+  "scan.manualOpen": "Barkodu elle gir",
   "scan.manualGo": "Ara",
   "scan.invalidBarcode": "Geçersiz barkod. 8 ya da 12–14 haneli bir sayı girin.",
 

@@ -1,29 +1,40 @@
+import { Ionicons } from "@expo/vector-icons";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { Button } from "../../src/components/ui";
+import { KeyboardAvoidingView, LayoutAnimation, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScanFrame } from "../../src/components/ScanFrame";
+import { EmptyState, PrimaryButton } from "../../src/components/ui";
+import { haptic } from "../../src/lib/feedback";
 import { isValidBarcode } from "../../src/lib/cache";
 import { useSettings } from "../../src/state/SettingsContext";
-import { colors } from "../../src/theme";
+import { radius, spacing, type, useTheme } from "../../src/theme";
 
 const DEBOUNCE_MS = 3000;
+const TAB_BAR = Platform.OS === "ios" ? 90 : 0;
 
 export default function ScanScreen() {
   const { t } = useSettings();
+  const p = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const [focused, setFocused] = useState(false);
   useFocusEffect(
     useCallback(() => {
       setFocused(true);
-      return () => setFocused(false);
+      return () => {
+        setFocused(false);
+        setTorch(false);
+      };
     }, []),
   );
   const [permission, requestPermission] = useCameraPermissions();
   const last = useRef<{ code: string; at: number } | null>(null);
   const [manual, setManual] = useState("");
   const [manualError, setManualError] = useState(false);
+  const [manualOpen, setManualOpen] = useState(false);
+  const [torch, setTorch] = useState(false);
 
   function open(code: string) {
     router.push({ pathname: "/result/[barcode]", params: { barcode: code } });
@@ -35,7 +46,7 @@ export default function ScanScreen() {
     if (!isValidBarcode(code)) return;
     if (last.current && last.current.code === code && now - last.current.at < DEBOUNCE_MS) return;
     last.current = { code, at: now };
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    haptic.success();
     open(code);
   }
 
@@ -49,59 +60,124 @@ export default function ScanScreen() {
     open(code);
   }
 
-  return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ScrollView contentContainerStyle={s.container} keyboardShouldPersistTaps="handled">
-        {!permission ? null : !permission.granted ? (
-          <View style={s.perm}>
-            <Text style={s.h}>{t("scan.permissionTitle")}</Text>
-            <Text style={s.p}>{t("scan.permissionBody")}</Text>
-            <Button label={t("scan.grant")} onPress={() => void requestPermission()} />
-          </View>
-        ) : (
-          <View style={s.cameraBox} accessibilityLabel={t("scan.hint")}>
-            {focused ? (
-              <CameraView
-                style={StyleSheet.absoluteFill}
-                facing="back"
-                barcodeScannerSettings={{ barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e"] }}
-                onBarcodeScanned={onScanned}
-              />
-            ) : null}
-            <View style={s.frame} pointerEvents="none" />
-          </View>
-        )}
-        <Text style={s.hint}>{t("scan.hint")}</Text>
+  function toggleManual() {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setManualOpen((v) => !v);
+  }
 
-        <Text style={s.h}>{t("scan.manualTitle")}</Text>
-        <View style={s.row}>
-          <TextInput
-            style={s.input}
-            value={manual}
-            onChangeText={(v) => setManual(v.replace(/\D/g, ""))}
-            placeholder={t("scan.manualPlaceholder")}
-            keyboardType="number-pad"
-            maxLength={14}
-            accessibilityLabel={t("scan.manualPlaceholder")}
-            onSubmitEditing={submitManual}
-          />
-          <Button label={t("scan.manualGo")} onPress={submitManual} />
-        </View>
-        {manualError ? <Text style={s.error}>{t("scan.invalidBarcode")}</Text> : null}
-      </ScrollView>
-    </KeyboardAvoidingView>
+  if (permission && !permission.granted) {
+    return (
+      <View style={[s.fill, { backgroundColor: p.secondarySystemBackground, justifyContent: "center", gap: spacing.lg, padding: spacing.xl }]}>
+        <EmptyState icon="camera-outline" title={t("scan.permissionTitle")} body={t("scan.permissionBody")} />
+        <PrimaryButton label={t("scan.grant")} onPress={() => void requestPermission()} />
+        <ManualCard {...{ manual, setManual, manualError, setManualError, submitManual, t }} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={[s.fill, { backgroundColor: "#000" }]}>
+      {permission?.granted && focused ? (
+        <CameraView
+          style={StyleSheet.absoluteFill}
+          facing="back"
+          enableTorch={torch}
+          barcodeScannerSettings={{ barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e"] }}
+          onBarcodeScanned={onScanned}
+        />
+      ) : null}
+      <ScanFrame />
+
+      <View style={[s.top, { paddingTop: insets.top + spacing.sm }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={torch ? t("scan.torchOff") : t("scan.torchOn")}
+          accessibilityState={{ selected: torch }}
+          onPress={() => {
+            haptic.select();
+            setTorch((v) => !v);
+          }}
+          style={[s.circle, { backgroundColor: torch ? "#FFFFFF" : "rgba(60,60,67,0.6)" }]}
+        >
+          <Ionicons name={torch ? "flash" : "flash-off"} size={22} color={torch ? "#000" : "#fff"} />
+        </Pressable>
+      </View>
+
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        style={[s.bottom, { paddingBottom: insets.bottom + TAB_BAR + spacing.lg }]}
+        pointerEvents="box-none"
+      >
+        {!manualOpen ? (
+          <View style={s.pill} accessibilityLabel={t("scan.hint")}>
+            <Text style={[type.subhead, { color: "#fff", textAlign: "center" }]}>{t("scan.hint")}</Text>
+          </View>
+        ) : null}
+        {manualOpen ? (
+          <ManualCard {...{ manual, setManual, manualError, setManualError, submitManual, t }} />
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={manualOpen ? t("common.close") : t("scan.manualOpen")}
+          onPress={toggleManual}
+          style={s.pillBtn}
+        >
+          <Ionicons name={manualOpen ? "chevron-down" : "keypad"} size={18} color="#fff" />
+          <Text style={[type.subhead, { color: "#fff", fontWeight: "600" }]}>{manualOpen ? t("common.close") : t("scan.manualOpen")}</Text>
+        </Pressable>
+      </KeyboardAvoidingView>
+    </View>
+  );
+}
+
+function ManualCard({
+  manual, setManual, manualError, setManualError, submitManual, t,
+}: {
+  manual: string;
+  setManual: (v: string) => void;
+  manualError: boolean;
+  setManualError: (v: boolean) => void;
+  submitManual: () => void;
+  t: ReturnType<typeof useSettings>["t"];
+}) {
+  const p = useTheme();
+  return (
+    <View style={[s.card, { backgroundColor: p.groupedCard }]}>
+      <Text style={[type.headline, { color: p.label }]}>{t("scan.manualTitle")}</Text>
+      <View style={s.row}>
+        <TextInput
+          style={[s.input, type.body, { backgroundColor: p.fill, color: p.label }]}
+          value={manual}
+          onChangeText={(v) => {
+            setManualError(false);
+            setManual(v.replace(/\D/g, ""));
+          }}
+          placeholder={t("scan.manualPlaceholder")}
+          placeholderTextColor={p.tertiaryLabel}
+          keyboardType="number-pad"
+          maxLength={14}
+          accessibilityLabel={t("scan.manualPlaceholder")}
+          onSubmitEditing={submitManual}
+        />
+        <PrimaryButton label={t("scan.manualGo")} onPress={submitManual} style={{ minHeight: 44 }} />
+      </View>
+      {manualError ? (
+        <Text accessibilityLiveRegion="polite" style={[type.footnote, { color: p.red }]}>
+          {t("scan.invalidBarcode")}
+        </Text>
+      ) : null}
+    </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { padding: 16, gap: 12 },
-  cameraBox: { height: 320, borderRadius: 16, overflow: "hidden", backgroundColor: "#000", justifyContent: "center", alignItems: "center" },
-  frame: { width: "80%", height: 120, borderWidth: 3, borderColor: "#ffffffcc", borderRadius: 12 },
-  perm: { gap: 10, padding: 8 },
-  h: { fontSize: 17, fontWeight: "700", color: colors.text },
-  p: { fontSize: 15, color: colors.muted },
-  hint: { textAlign: "center", color: colors.muted },
-  row: { flexDirection: "row", gap: 8, alignItems: "center" },
-  input: { flex: 1, minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, backgroundColor: "#fff", fontSize: 16 },
-  error: { color: colors.danger },
+  fill: { flex: 1 },
+  top: { position: "absolute", top: 0, left: 0, right: 0, paddingHorizontal: spacing.lg, alignItems: "flex-end" },
+  circle: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  bottom: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: spacing.lg, gap: spacing.md, alignItems: "stretch" },
+  pill: { alignSelf: "center", backgroundColor: "rgba(60,60,67,0.7)", borderRadius: 20, paddingHorizontal: 16, paddingVertical: 10 },
+  pillBtn: { alignSelf: "center", minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 16, backgroundColor: "rgba(60,60,67,0.7)", borderRadius: 22 },
+  card: { borderRadius: radius.xl, padding: spacing.lg, gap: spacing.md },
+  row: { flexDirection: "row", gap: spacing.sm, alignItems: "center" },
+  input: { flex: 1, minHeight: 44, borderRadius: radius.sm, paddingHorizontal: spacing.md },
 });

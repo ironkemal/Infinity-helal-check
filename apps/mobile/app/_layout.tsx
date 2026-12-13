@@ -1,16 +1,20 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SettingsProvider, useSettings } from "../src/state/SettingsContext";
-import { colors } from "../src/theme";
+import { useTheme } from "../src/theme";
 
 function Nav() {
   const { t } = useSettings();
+  const p = useTheme();
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: colors.primary },
-        headerTintColor: "#fff",
-        contentStyle: { backgroundColor: colors.bg },
+        headerStyle: { backgroundColor: p.secondarySystemBackground },
+        headerShadowVisible: false,
+        headerTintColor: p.tint,
+        headerTitleStyle: { color: p.label, fontWeight: "600" },
+        headerBackButtonDisplayMode: "minimal",
+        contentStyle: { backgroundColor: p.secondarySystemBackground },
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -24,7 +28,7 @@ function Nav() {
 export default function RootLayout() {
   return (
     <SettingsProvider>
-      <StatusBar style="light" />
+      <StatusBar style="auto" />
       <Nav />
     </SettingsProvider>
   );

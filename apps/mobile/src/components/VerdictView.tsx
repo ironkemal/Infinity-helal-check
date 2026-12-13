@@ -1,70 +1,78 @@
 import type { VerdictT } from "@helal/contracts";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { pickText } from "../i18n";
 import { useSettings } from "../state/SettingsContext";
-import { colors, findingColor } from "../theme";
-import { Badge, Card, SectionTitle, StatusBanner } from "./ui";
+import { spacing, type, useFindingStyle, useTheme } from "../theme";
+import { IconSquare, ListRow, ListSection, StatusBadge, StatusHero } from "./ui";
 
-export function VerdictView({ verdict }: { verdict: VerdictT }) {
+export function VerdictView({ verdict, between }: { verdict: VerdictT; between?: ReactNode }) {
   const { t, lang } = useSettings();
+  const p = useTheme();
+  const fs = useFindingStyle();
   const cert = verdict.certificate;
+  const certIcon = cert.signal === "yok" ? "ribbon-outline" : "ribbon";
+  const anyUnreviewed = verdict.findings.some((f) => !f.reviewed);
   return (
-    <View style={{ gap: 10 }}>
-      <StatusBanner status={verdict.status} label={t(`status.${verdict.status}`)} />
+    <View style={{ gap: spacing.xl }}>
+      <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} />
+      {between}
 
-      <SectionTitle>{t("result.findings")}</SectionTitle>
-      {verdict.findings.length === 0 ? (
-        <Text style={s.muted}>{t("result.noFindings")}</Text>
-      ) : (
-        verdict.findings.map((f, i) => (
-          <Card key={`${f.ruleId}-${i}`}>
-            <View style={s.row}>
-              <Text style={[s.fname, { flex: 1 }]}>
-                {pickText(f.name, lang)}
-                {f.code ? ` (${f.code})` : ""}
-              </Text>
-              <Badge label={t(`finding.status.${f.status}`)} color={findingColor[f.status]} />
-            </View>
-            <Text style={s.muted}>
-              {t("result.matched")}: <Text style={s.bold}>{f.matchedText}</Text>
-            </Text>
-            <Text style={s.body}>{pickText(f.reason, lang)}</Text>
-            {f.note ? <Text style={[s.body, s.italic]}>{pickText(f.note, lang)}</Text> : null}
-            {!f.reviewed ? <Text style={s.notReviewed}>{t("result.notReviewed")}</Text> : null}
-          </Card>
-        ))
-      )}
+      <ListSection header={t("result.findings")} footer={anyUnreviewed ? `* ${t("result.notReviewed")}` : undefined}>
+        {verdict.findings.length === 0 ? (
+          <ListRow title={t("result.noFindings")} icon="checkmark" iconColor={p.green} />
+        ) : (
+          verdict.findings.map((f, i) => {
+            const v = fs[f.status];
+            return (
+              <View key={`${f.ruleId}-${i}`} style={s.finding} accessible>
+                <IconSquare icon={v.icon} color={v.color} />
+                <View style={{ flex: 1, gap: 4 }}>
+                  <View style={s.head}>
+                    <Text style={[type.headline, { color: p.label, flex: 1 }]}>
+                      {pickText(f.name, lang)}
+                      {f.code ? ` (${f.code})` : ""}
+                      {!f.reviewed ? " *" : ""}
+                    </Text>
+                    <StatusBadge label={t(`finding.status.${f.status}`)} color={v.color} />
+                  </View>
+                  <Text style={[type.footnote, { color: p.secondaryLabel }]}>
+                    {t("result.matched")}: <Text style={{ fontWeight: "700", color: p.label }}>{f.matchedText}</Text>
+                  </Text>
+                  <Text style={[type.subhead, { color: p.label }]}>{pickText(f.reason, lang)}</Text>
+                  {f.note ? <Text style={[type.footnote, { color: p.secondaryLabel, fontStyle: "italic" }]}>{pickText(f.note, lang)}</Text> : null}
+                </View>
+              </View>
+            );
+          })
+        )}
+      </ListSection>
 
-      <SectionTitle>{t("result.certificate")}</SectionTitle>
-      <Text style={s.body}>
-        {t(`result.certificate.${cert.signal}`)}
-        {cert.detail ? ` (${cert.detail})` : ""}
-      </Text>
-
-      <Text style={s.small}>
-        {t("result.rulesVersion")}: {verdict.rulesVersion}
-      </Text>
+      <ListSection header={t("result.certificate")} footer={`${t("result.rulesVersion")}: ${verdict.rulesVersion}`}>
+        <ListRow
+          title={t(`result.certificate.${cert.signal}`)}
+          subtitle={cert.detail ?? undefined}
+          icon={certIcon}
+          iconColor={cert.signal === "yok" ? p.gray : p.green}
+        />
+      </ListSection>
     </View>
   );
 }
 
 export function Disclaimer() {
   const { t } = useSettings();
+  const p = useTheme();
   return (
-    <View style={{ gap: 4, marginTop: 8 }}>
-      <Text style={s.small}>{t("result.attribution")}</Text>
-      <Text style={[s.small, s.bold]}>{t("result.disclaimer")}</Text>
+    <View style={{ gap: 6, marginHorizontal: spacing.xl }}>
+      <Text style={[type.footnote, { color: p.secondaryLabel }]}>{t("result.attribution")}</Text>
+      <Text style={[type.footnote, { color: p.secondaryLabel, fontWeight: "600" }]}>{t("result.disclaimer")}</Text>
     </View>
   );
 }
 
+
 const s = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 8 },
-  fname: { fontSize: 16, fontWeight: "700", color: colors.text },
-  body: { fontSize: 15, color: colors.text, lineHeight: 21 },
-  muted: { fontSize: 14, color: colors.muted },
-  small: { fontSize: 12, color: colors.muted },
-  bold: { fontWeight: "700" },
-  italic: { fontStyle: "italic" },
-  notReviewed: { fontSize: 12, color: "#8a5a00", fontWeight: "600" },
+  finding: { flexDirection: "row", gap: spacing.md, padding: spacing.lg, alignItems: "flex-start" },
+  head: { flexDirection: "row", gap: 8, alignItems: "center" },
 });

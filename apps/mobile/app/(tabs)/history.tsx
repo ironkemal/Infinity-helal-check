@@ -1,18 +1,35 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Platform, ScrollView, View } from "react-native";
 import { clearScans, listScans, type ScanRow } from "../../src/db";
-import { Button } from "../../src/components/ui";
+import { EmptyState, LargeTitleHeader, ListRow, ListSection, SecondaryButton, StatusDot } from "../../src/components/ui";
 import { useSettings } from "../../src/state/SettingsContext";
-import { colors, statusStyle, type VerdictStatusKey } from "../../src/theme";
+import { spacing, useTheme, type VerdictStatusKey } from "../../src/theme";
 
+const STATUS_KEYS: VerdictStatusKey[] = ["haram", "supheli", "temiz_gorunuyor", "veri_yok"];
 function isStatus(s: string): s is VerdictStatusKey {
-  return s in statusStyle;
+  return (STATUS_KEYS as string[]).includes(s);
+}
+
+function relativeTime(ts: number, lang: "tr" | "de"): string {
+  const locale = lang === "de" ? "de-DE" : "tr-TR";
+  const diff = ts - Date.now();
+  const abs = Math.abs(diff);
+  try {
+    const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+    if (abs < 60_000) return rtf.format(0, "second");
+    if (abs < 3_600_000) return rtf.format(Math.round(diff / 60_000), "minute");
+    if (abs < 86_400_000) return rtf.format(Math.round(diff / 3_600_000), "hour");
+    if (abs < 7 * 86_400_000) return rtf.format(Math.round(diff / 86_400_000), "day");
+  } catch {
+    /* Intl.RelativeTimeFormat yoksa tarihe düş */
+  }
+  return new Date(ts).toLocaleDateString(locale);
 }
 
 export default function HistoryScreen() {
   const { t, lang } = useSettings();
+  const p = useTheme();
   const router = useRouter();
   const [rows, setRows] = useState<ScanRow[]>([]);
 
@@ -40,44 +57,38 @@ export default function HistoryScreen() {
   }
 
   return (
-    <FlatList
-      data={rows}
-      keyExtractor={(r) => r.barcode}
-      contentContainerStyle={{ padding: 16, gap: 8, flexGrow: 1 }}
-      ListEmptyComponent={<Text style={s.empty}>{t("history.empty")}</Text>}
-      ListFooterComponent={rows.length ? <Button label={t("history.clear")} variant="secondary" onPress={confirmClear} /> : undefined}
-      renderItem={({ item }) => {
-        const st = isStatus(item.status) ? item.status : "veri_yok";
-        const style = statusStyle[st];
-        const label = t(`status.${st}`);
-        return (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${item.name ?? item.barcode}: ${label}`}
-            style={s.item}
-            onPress={() => router.push({ pathname: "/result/[barcode]", params: { barcode: item.barcode } })}
-          >
-            <Ionicons name={style.icon} size={30} color={style.bg} />
-            <View style={{ flex: 1 }}>
-              <Text style={s.name} numberOfLines={1}>
-                {item.name ?? t("history.unknownProduct")}
-              </Text>
-              <Text style={s.sub}>
-                {item.barcode} · {new Date(item.scannedAt).toLocaleDateString(lang === "de" ? "de-DE" : "tr-TR")}
-              </Text>
-              <Text style={[s.status, { color: style.bg }]}>{label}</Text>
-            </View>
-          </Pressable>
-        );
-      }}
-    />
+    <ScrollView
+      style={{ backgroundColor: p.secondarySystemBackground }}
+      contentContainerStyle={{ paddingBottom: 32 + (Platform.OS === "ios" ? 90 : 0), gap: spacing.xl, flexGrow: 1 }}
+    >
+      <LargeTitleHeader title={t("tabs.history")} />
+      {rows.length === 0 ? (
+        <EmptyState icon="time-outline" title={t("history.empty")} />
+      ) : (
+        <>
+          <ListSection>
+            {rows.map((item) => {
+              const key = isStatus(item.status) ? item.status : "veri_yok";
+              const label = t(`status.${key}`);
+              return (
+                <ListRow
+                  key={item.barcode}
+                  leading={<StatusDot status={key} />}
+                  title={item.name ?? t("history.unknownProduct")}
+                  subtitle={`${label} · ${item.barcode}`}
+                  value={relativeTime(item.scannedAt, lang)}
+                  chevron
+                  accessibilityLabel={`${item.name ?? item.barcode}: ${label}, ${relativeTime(item.scannedAt, lang)}`}
+                  onPress={() => router.push({ pathname: "/result/[barcode]", params: { barcode: item.barcode } })}
+                />
+              );
+            })}
+          </ListSection>
+          <View style={{ marginHorizontal: spacing.lg }}>
+            <SecondaryButton label={t("history.clear")} destructive icon="trash-outline" onPress={confirmClear} />
+          </View>
+        </>
+      )}
+    </ScrollView>
   );
 }
-
-const s = StyleSheet.create({
-  empty: { textAlign: "center", color: colors.muted, marginTop: 40 },
-  item: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: "#fff", borderRadius: 12, padding: 12, borderWidth: 1, borderColor: colors.border },
-  name: { fontSize: 16, fontWeight: "600", color: colors.text },
-  sub: { fontSize: 12, color: colors.muted },
-  status: { fontSize: 12, fontWeight: "800", marginTop: 2 },
-});

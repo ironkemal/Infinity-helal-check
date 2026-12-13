@@ -23,6 +23,9 @@ export const de: Record<TranslationKey, string> = {
   "scan.grant": "Zugriff erlauben",
   "scan.manualTitle": "Oder Barcode manuell eingeben",
   "scan.manualPlaceholder": "Barcode (8–14 Ziffern)",
+  "scan.torchOn": "Taschenlampe einschalten",
+  "scan.torchOff": "Taschenlampe ausschalten",
+  "scan.manualOpen": "Barcode manuell eingeben",
   "scan.manualGo": "Suchen",
   "scan.invalidBarcode": "Ungültiger Barcode. Geben Sie eine Zahl mit 8 oder 12–14 Ziffern ein.",
 

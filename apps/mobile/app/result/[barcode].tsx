@@ -1,17 +1,16 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-} from "react-native";
+import { ActivityIndicator, Image, StyleSheet, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "../../src/api";
-import { Badge, Button, Card, SectionTitle, StatusBanner } from "../../src/components/ui";
 import { HighlightedText } from "../../src/components/HighlightedText";
 import { Disclaimer, VerdictView } from "../../src/components/VerdictView";
+import { Card, GroupedScroll, ListRow, ListSection, PrimaryButton, SecondaryButton, Sheet, StatusBadge } from "../../src/components/ui";
 import { getCachedResult, putCachedResult, recordScan } from "../../src/db";
 import type { TranslationKey } from "../../src/i18n";
 import type { ResultData } from "../../src/lib/cache";
 import { useSettings } from "../../src/state/SettingsContext";
-import { colors, statusStyle, type VerdictStatusKey } from "../../src/theme";
+import { radius, spacing, type, useStatusStyle, useTheme, type VerdictStatusKey } from "../../src/theme";
 
 const STATUSES: VerdictStatusKey[] = ["haram", "supheli", "temiz_gorunuyor", "veri_yok"];
 
@@ -19,6 +18,7 @@ export default function ResultScreen() {
   const { barcode = "" } = useLocalSearchParams<{ barcode: string }>();
   const { t, apiSettings } = useSettings();
   const router = useRouter();
+  const p = useTheme();
   const [data, setData] = useState<ResultData | null>(null);
   const [cached, setCached] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -83,23 +83,19 @@ export default function ResultScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={s.container}>
-      <Text style={s.barcode} accessibilityLabel={`${t("result.barcode")} ${barcode}`}>
-        {t("result.barcode")}: {barcode}
-      </Text>
-
+    <GroupedScroll contentStyle={{ paddingTop: spacing.sm }}>
       {loading && !data ? (
-        <View style={s.center}>
-          <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={s.muted}>{t("result.loading")}</Text>
+        <View style={s.center} accessibilityLiveRegion="polite">
+          <ActivityIndicator size="large" color={p.tint} />
+          <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("result.loading")}</Text>
         </View>
       ) : null}
 
       {errorKey && !data ? (
         <Card>
-          <Text style={s.body}>{t(errorKey)}</Text>
-          <Button label={t("common.retry")} onPress={() => setReload((n) => n + 1)} />
-          <Button label={t("result.photo")} variant="secondary" onPress={openOcr} />
+          <Text style={[type.body, { color: p.label }]}>{t(errorKey)}</Text>
+          <PrimaryButton label={t("common.retry")} icon="refresh" onPress={() => setReload((n) => n + 1)} />
+          <SecondaryButton label={t("result.photo")} icon="camera" onPress={openOcr} />
         </Card>
       ) : null}
 
@@ -107,57 +103,64 @@ export default function ResultScreen() {
         <>
           {cached ? (
             <Card>
-              <Badge label={t("result.cachedBadge")} color="#35607f" />
-              <Text style={s.muted}>{t("result.cachedNote")}</Text>
+              <StatusBadge label={t("result.cachedBadge")} color={p.blue} />
+              <Text style={[type.footnote, { color: p.secondaryLabel }]}>{t("result.cachedNote")}</Text>
             </Card>
           ) : null}
 
-          {product ? (
-            <View style={s.productRow}>
-              {product.imageUrl ? (
-                <Image source={{ uri: product.imageUrl }} style={s.image} accessibilityIgnoresInvertColors />
+          <VerdictView
+            verdict={verdict}
+            between={
+          <Card style={s.productRow}>
+              {product?.imageUrl ? (
+                <Image source={{ uri: product.imageUrl }} style={[s.image, { backgroundColor: p.fill }]} accessibilityIgnoresInvertColors />
               ) : null}
-              <View style={{ flex: 1 }}>
-                <Text style={s.name}>{product.name ?? t("result.unknownName")}</Text>
-                {product.brand ? <Text style={s.muted}>{product.brand}</Text> : null}
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[type.headline, { color: p.label }]}>{product ? (product.name ?? t("result.unknownName")) : t("result.notFound")}</Text>
+                {product?.brand ? <Text style={[type.subhead, { color: p.secondaryLabel }]}>{product.brand}</Text> : null}
+                <Text style={[type.footnote, { color: p.tertiaryLabel }]} accessibilityLabel={`${t("result.barcode")} ${barcode}`}>
+                  {t("result.barcode")}: {barcode}
+                </Text>
               </View>
-            </View>
-          ) : (
-            <Text style={s.muted}>{t("result.notFound")}</Text>
-          )}
-
-          <VerdictView verdict={verdict} />
+            </Card>
+              }
+          />
 
           {product ? (
-            <>
-              <SectionTitle>{t("result.ingredients")}</SectionTitle>
-              {product.ingredientsText ? (
-                <HighlightedText text={product.ingredientsText} findings={verdict.findings} />
-              ) : (
-                <Text style={s.muted}>{t("result.noIngredients")}</Text>
-              )}
-            </>
+            <ListSection header={t("result.ingredients")}>
+              <View style={{ padding: spacing.lg }}>
+                {product.ingredientsText ? (
+                  <HighlightedText text={product.ingredientsText} findings={verdict.findings} />
+                ) : (
+                  <Text style={[type.subhead, { color: p.secondaryLabel }]}>{t("result.noIngredients")}</Text>
+                )}
+              </View>
+            </ListSection>
           ) : null}
 
           {needsPhoto ? (
             <Card>
-              <Text style={s.body}>{t("result.photoHint")}</Text>
-              <Button label={t("result.photo")} onPress={openOcr} />
+              <Text style={[type.subhead, { color: p.label }]}>{t("result.photoHint")}</Text>
+              <PrimaryButton label={t("result.photo")} icon="camera" onPress={openOcr} />
             </Card>
           ) : null}
 
-          <Button label={t("result.report")} variant="secondary" onPress={() => setReportOpen(true)} />
+          <View style={{ marginHorizontal: spacing.lg }}>
+            <SecondaryButton label={t("result.report")} icon="flag-outline" onPress={() => setReportOpen(true)} />
+          </View>
           <Disclaimer />
         </>
       ) : null}
 
       <ReportModal visible={reportOpen} barcode={barcode} onClose={() => setReportOpen(false)} />
-    </ScrollView>
+    </GroupedScroll>
   );
 }
 
 function ReportModal({ visible, barcode, onClose }: { visible: boolean; barcode: string; onClose: () => void }) {
   const { t } = useSettings();
+  const p = useTheme();
+  const sv = useStatusStyle();
   const [expected, setExpected] = useState<VerdictStatusKey | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -184,54 +187,47 @@ function ReportModal({ visible, barcode, onClose }: { visible: boolean; barcode:
   }
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={close}>
-      <View style={s.modalBg}>
-        <View style={s.modal}>
-          <Text style={s.name}>{t("report.title")}</Text>
-          <Text style={s.body}>{t("report.expected")}</Text>
-          {STATUSES.map((st) => (
-            <Pressable
-              key={st}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: expected === st }}
-              onPress={() => setExpected(st)}
-              style={[s.opt, expected === st && { borderColor: statusStyle[st].bg, borderWidth: 3 }]}
-            >
-              <Text style={s.optText}>{(expected === st ? "✓ " : "") + t(`status.${st}`)}</Text>
-            </Pressable>
-          ))}
-          <Text style={s.body}>{t("report.message")}</Text>
-          <TextInput
-            style={s.input}
-            value={message}
-            onChangeText={setMessage}
-            placeholder={t("report.messagePlaceholder")}
-            multiline
-            maxLength={1000}
+    <Sheet visible={visible} onClose={close} title={t("report.title")} closeLabel={t("common.close")}>
+      <ListSection header={t("report.expected")}>
+        {STATUSES.map((st) => (
+          <ListRow
+            key={st}
+            title={t(`status.${st}`)}
+            leading={<Ionicons name={sv[st].icon} size={28} color={sv[st].color} />}
+            checked={expected === st}
+            role="radio"
+            onPress={() => setExpected(st)}
           />
-          {info ? <Text style={{ color: info.ok ? colors.primary : colors.danger }}>{info.text}</Text> : null}
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Button style={{ flex: 1 }} variant="secondary" label={t("common.close")} onPress={close} />
-            <Button style={{ flex: 1 }} label={t("common.send")} disabled={!expected || busy} onPress={() => void submit()} />
-          </View>
-        </View>
+        ))}
+      </ListSection>
+      <ListSection header={t("report.message")}>
+        <TextInput
+          style={[type.body, s.input, { color: p.label }]}
+          value={message}
+          onChangeText={setMessage}
+          placeholder={t("report.messagePlaceholder")}
+          placeholderTextColor={p.tertiaryLabel}
+          accessibilityLabel={t("report.message")}
+          multiline
+          maxLength={1000}
+        />
+      </ListSection>
+      {info ? (
+        <Text accessibilityLiveRegion="polite" style={[type.subhead, { color: info.ok ? p.green : p.red, marginHorizontal: spacing.xl }]}>
+          {info.text}
+        </Text>
+      ) : null}
+      <View style={{ flexDirection: "row", gap: spacing.sm, marginHorizontal: spacing.lg }}>
+        <SecondaryButton style={{ flex: 1 }} label={t("common.close")} onPress={close} />
+        <PrimaryButton style={{ flex: 1 }} label={t("common.send")} disabled={!expected} loading={busy} onPress={() => void submit()} />
       </View>
-    </Modal>
+    </Sheet>
   );
 }
 
 const s = StyleSheet.create({
-  container: { padding: 16, gap: 10 },
-  center: { alignItems: "center", gap: 8, padding: 24 },
-  barcode: { fontSize: 13, color: colors.muted },
-  productRow: { flexDirection: "row", gap: 12, alignItems: "center" },
-  image: { width: 80, height: 80, borderRadius: 8, backgroundColor: "#eee" },
-  name: { fontSize: 18, fontWeight: "700", color: colors.text },
-  muted: { fontSize: 14, color: colors.muted },
-  body: { fontSize: 15, color: colors.text },
-  modalBg: { flex: 1, backgroundColor: "#0008", justifyContent: "flex-end" },
-  modal: { backgroundColor: "#fff", borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 16, gap: 8 },
-  opt: { minHeight: 44, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, justifyContent: "center" },
-  optText: { fontSize: 15, fontWeight: "600", color: colors.text },
-  input: { minHeight: 80, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, textAlignVertical: "top", fontSize: 15 },
+  center: { alignItems: "center", gap: 8, padding: 40 },
+  productRow: { flexDirection: "row", gap: spacing.md, alignItems: "center" },
+  image: { width: 72, height: 72, borderRadius: radius.md },
+  input: { minHeight: 96, padding: spacing.lg, textAlignVertical: "top" },
 });
