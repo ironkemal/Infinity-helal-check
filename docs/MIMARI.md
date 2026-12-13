@@ -8,7 +8,7 @@ kullanılacak. Bu yüzden kararı ve ortak veriyi **sunucu** tutar.
 > Uygulama bir **fetva değil, ön eleme aracıdır**. Her sonuç, hangi maddenin neden
 > işaretlendiğini gösterir. Son karar kullanıcıya aittir.
 
-Kararlar: [docs/adr](adr/) · İş planı: [docs/IS-TASLAGI.md](IS-TASLAGI.md)
+Kararlar: [docs/adr](adr/) (barındırma: ADR-0005) · İş planı: [docs/IS-TASLAGI.md](IS-TASLAGI.md)
 
 ---
 
@@ -44,7 +44,7 @@ zaman gerekçesiyle geliyor ve kullanıcılar eksik ürünleri tamamlayabiliyor.
 └──────────────┬───────────────────────────────────────────┘
                │ HTTPS, JSON  (anonim cihaz anahtarı)
                ▼
-┌──────── API sunucusu (Node.js + Fastify, TS) ────────────┐
+┌──────── API (Cloudflare Workers + Hono, TS) ─────────────┐
 │  /v1/products/:barkod   ürün + karar                      │
 │  /v1/analyze            OCR metninden karar               │
 │  /v1/contributions      eksik ürün/içerik gönderme        │
@@ -56,11 +56,11 @@ zaman gerekçesiyle geliyor ve kullanıcılar eksik ürünleri tamamlayabiliyor.
 │  Hız sınırı · loglama (kişisel veri yok)                   │
 └──────┬──────────────────────────┬────────────────────────┘
        ▼                          ▼
-  PostgreSQL                 Open Food Facts API
+  Cloudflare D1 (SQLite)     Open Food Facts API
   (ürünler, OFF önbelleği,   (ODbL, dakikada 100 okuma)
    katkılar, bildirimler)
        ▲
-┌──────┴──────── Yönetim paneli (basit web, giriş zorunlu) ─┐
+┌──────┴── Yönetim paneli (Cloudflare Pages + Access) ──────┐
 │ Katkı onayı · yanlış sonuç bildirimleri · ürün düzeltme    │
 └───────────────────────────────────────────────────────────┘
 ```
@@ -91,10 +91,11 @@ zaman gerekçesiyle geliyor ve kullanıcılar eksik ürünleri tamamlayabiliyor.
 |---|---|---|
 | Mobil | Expo (React Native) + TypeScript | Tek kodla Android (ve ileride iOS). EAS Build ile Play'e AAB. |
 | Barkod / OCR | `expo-camera` / Google ML Kit Text Recognition | Ücretsiz, cihazda çalışıyor |
-| API | Node.js 22 + Fastify + TypeScript | Kural motoru uygulamayla aynı dilde; hızlı ve sade |
-| Veritabanı | PostgreSQL 16 (Drizzle ORM) | JSONB ile OFF verisi, ilişkisel katkı ve bildirim verisi |
+| API | Cloudflare Workers + Hono + TypeScript | Ücretsiz, uyumuyor, sunucu bakımı yok (bkz. ADR-0005) |
+| Veritabanı | Cloudflare D1 (SQLite) + Drizzle ORM | Ücretsiz plan: 5 GB depolama; JSON alanlar metin olarak tutulur |
 | Doğrulama | Zod şemaları (`packages/contracts`) | API sözleşmesini uygulama ve sunucu paylaşıyor |
-| Barındırma | Docker imajı; tek VPS ya da yönetilen servis (bkz. ADR-0002) | |
+| Barındırma | Cloudflare ücretsiz plan (`*.workers.dev`; istenirse kendi alan adı) | Yönetim paneli ve gizlilik politikası sayfası Cloudflare Pages'te |
+| Mobil derleme | EAS Build ücretsiz plan (ayda 30 derleme) ya da GitHub Actions ile yerel derleme | |
 | Test | Vitest; gerçek ürünlerle "golden" testler | |
 | CI | GitHub Actions: test, tip kontrolü, imaj | |
 
@@ -211,9 +212,9 @@ Sonuç durumları: 🔴 HARAM · 🟠 ŞÜPHELİ · 🟢 TEMİZ GÖRÜNÜYOR · 
 
 | Tablo | İçerik |
 |---|---|
-| `off_cache` | barcode (PK), raw JSONB, fetched_at, off_last_modified |
+| `off_cache` | barcode (PK), raw JSON (metin), fetched_at, off_last_modified |
 | `products` | barcode (PK), name, brand, ingredients_text, source (community/admin), verified_by, updated_at |
-| `verdicts` | barcode, madhab, rules_version, result JSONB, computed_at |
+| `verdicts` | barcode, madhab, rules_version, result JSON (metin), computed_at |
 | `contributions` | id, barcode, ingredients_text, name, brand, device_id, status (bekliyor/onaylandi/reddedildi), created_at |
 | `reports` | id, barcode, expected, message, device_id, status, created_at |
 | `devices` | id, key_hash, created_at, last_seen_at, blocked |
@@ -227,7 +228,7 @@ OFF verisi (`off_cache`) ile bizim verimiz (`products`) ayrı tutulur (ODbL).
 
 ```
 /apps/mobile          Expo uygulaması
-/apps/api             Fastify sunucu (+ Dockerfile)
+/apps/api             Cloudflare Worker (Hono) + wrangler.toml + D1 migration'ları
 /apps/admin           Yönetim paneli (ilk sürümde API içinde basit sayfalar olabilir)
 /packages/engine      Kural motoru + testler
 /packages/contracts   Zod şemaları ve API tipleri
@@ -257,7 +258,7 @@ pnpm workspaces ile tek repo.
 | Faz | Kapsam | Bitti sayılması için |
 |---|---|---|
 | **0** | Monorepo iskeleti, kural motoru, ilk kural listesi, golden testler, CI | 30 gerçek üründe beklenen sonuç |
-| **1** | API: ürün sorgulama + OFF önbelleği + karar, Postgres, Docker, yayına alma | `GET /v1/products/:barkod` canlıda 500 ms altında |
+| **1** | API: ürün sorgulama + OFF önbelleği + karar, D1, Workers'a yayın | `GET /v1/products/:barkod` canlıda 500 ms altında |
 | **2** | Mobil MVP: barkod → API → sonuç ekranı, geçmiş, mezhep ayarı | Dahili testte 5 telefonda çalışıyor |
 | **3** | OCR + `/v1/analyze` + katkı gönderme + yönetim paneli | Eksik ürün tamamlanıp onaylanabiliyor |
 | **4** | Play kapalı test → üretim, gizlilik politikası, yanlış sonuç bildirimi | Play Store'da yayında |
@@ -270,7 +271,8 @@ pnpm workspaces ile tek repo.
   ayrılır. Topluluk katkısı onaylanmadan "doğrulanmış" sayılmaz.
 - **Kötüye kullanım:** Hız sınırı, cihaz engelleme ve katkı onayı.
 - **Fıkhi farklılıklar:** Mezhep ayarı ve her kaydın kaynağı.
-- **Sunucu maliyeti ve bakımı:** Tek küçük sunucu yeterli. Yedekleme ve izleme Faz 1'e dahil.
+- **Ücretsiz plan sınırları:** Günde 100.000 istek, istek başına 10 ms CPU, D1'de günlük satır okuma/yazma sınırı (Eylül 2026'dan beri aşılınca sorgular hata veriyor). Aşılırsa Workers Paid (ayda 5 $) planına geçilir, kod değişmez. Kurallar sunucuda değişmeden önbellekteki kararlar kullanılır, motor CPU ölçümü CI'da yapılır.
+- **Yedekleme:** D1 Time Travel (ücretsiz planda 7 gün) + haftalık dışa aktarma (GitHub Actions).
 - **Lisans:** OFF verisi ODbL. Kural listemiz ayrı lisanslanabilir.
 
 ## Kaynaklar
