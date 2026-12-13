@@ -2,6 +2,7 @@ name: Android APK
 
 # Telefona kurulabilir test APK'sı üretir ve "Releases" sayfasına koyar.
 # Expo hesabı gerektirmez: native proje GitHub sunucusunda üretilip Gradle ile derlenir.
+# Yalnız 64-bit (arm64-v8a): günümüz telefonlarının neredeyse tamamı.
 # Not: Bu APK test içindir (debug anahtarıyla imzalı). Play Store için ayrı imza gerekir.
 
 on:
@@ -50,7 +51,7 @@ jobs:
 
       - name: APK derle
         working-directory: apps/mobile/android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
 
       - name: APK'yı adlandır
         run: |

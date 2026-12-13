@@ -22,6 +22,16 @@ const config: ExpoConfig = {
     supportsTablet: false,
   },
   plugins: [
+    [
+      "expo-build-properties",
+      {
+        android: {
+          // Kullanılmayan kod ve kaynakları at (APK küçülür).
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+        },
+      },
+    ],
     "expo-router",
     "expo-sqlite",
     "expo-secure-store",
