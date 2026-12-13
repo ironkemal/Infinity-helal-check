@@ -108,7 +108,7 @@ cihaz anahtarı** alır. Bu anahtar yalnız hız sınırı ve kötüye kullanım
 için var. İleride Play Integrity ile güçlendirilebilir.
 
 ```
-GET  /v1/products/:barcode?madhab=hanefi&meat=supheli&strict=0
+GET  /v1/products/:barcode?madhab=hanefi&meat=supheli&strict=1
 200 {
   barcode, name, brand, imageUrl,
   source: "off" | "community" | "admin",
@@ -126,10 +126,13 @@ GET  /v1/products/:barcode?madhab=hanefi&meat=supheli&strict=0
 404 { barcode, verdict: { status: "veri_yok" }, canContribute: true }
 
 POST /v1/analyze        { text, barcode?, madhab?, meat?, strict? } → verdict
+
 POST /v1/contributions  { barcode, ingredientsText, name?, brand? } → 202
 POST /v1/reports        { barcode, expected, message? }        → 202
 GET  /v1/rules/meta     → { rulesVersion, updatedAt }
 ```
+
+> **Sıkı mod varsayılan açıktır** (`strict=1`): kaynağı belirsiz maddeler (aroma, peynir altı suyu, peynir, şellak, enzim, belirsiz emülgatör…) şüpheli gösterilir. Kullanıcı ayarlardan kapatırsa (`strict=0`) bunlar yalnızca bilgi olarak görünür. Ürün verisi yoksa uygulama doğrudan içindekiler fotoğrafı ekranını açar.
 
 ---
 
