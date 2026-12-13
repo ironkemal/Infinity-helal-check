@@ -11,6 +11,7 @@ import {
   type VerdictT,
 } from "@helal/contracts";
 import type { ApiSettings } from "../lib/settings";
+import type { DeclaredLabel } from "../lib/localAnalyze";
 import type { ResultData } from "../lib/cache";
 
 export type ApiErrorKind = "offline" | "not_found" | "rate_limited" | "server";

@@ -224,5 +224,24 @@ describe("byMadhab", () => {
     expect(run("Schweinefett").findings[0]!.byMadhab).toBeUndefined();
     expect(run("Jelatin, schwein").findings.every((f) => f.byMadhab === undefined)).toBe(true);
   });
-  it("engine version", () => expect(ENGINE_VERSION).toBe("0.2.0"));
+  it("engine version", () => expect(ENGINE_VERSION).toBe("0.3.0"));
+});
+
+describe("vegetarian label and microbial rennet", () => {
+  it("label relaxes e471 but not wine; name word counts", () => {
+    const v = run("Mono- und Diglyceride, Wein", {}, { declaredLabels: ["vegetarian"] });
+    expect(v.findings.find((f) => f.ruleId === "e471")!.status).toBe("temiz");
+    expect(v.findings.find((f) => f.ruleId === "wein")!.status).toBe("haram");
+    expect(run("E471", {}, { productName: "Vegane Bonbons" }).findings[0]!.status).toBe("temiz");
+    expect(run("E471", {}, { productName: "Nonvegetarisch" }).findings[0]!.status).toBe("supheli");
+    expect(run("E471", {}, { analysisTags: ["en:vegetarian"] }).findings[0]!.status).toBe("supheli");
+    expect(run("E471", {}, { labelsTags: ["EN:V-Label-Vegan"] }).findings[0]!.status).toBe("temiz");
+  });
+  it("pork stays haram, byMadhab consistent", () => {
+    const v = run("Schweinegelatine", {}, { declaredLabels: ["vegan"] });
+    expect(v.status).toBe("haram");
+    const k = run("Karmin", {}, { declaredLabels: ["vegetarian"] });
+    expect(k.findings[0]!.status).toBe("haram");
+  });
+  it("engine version", () => expect(ENGINE_VERSION).toBe("0.3.0"));
 });

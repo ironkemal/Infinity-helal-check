@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { api, ApiError } from "../src/api";
 import { ScanFrame } from "../src/components/ScanFrame";
-import { Card, GroupedScroll, ListRow, ListSection, PrimaryButton, SecondaryButton } from "../src/components/ui";
+import { Card, GroupedScroll, ListRow, ListSection, PrimaryButton, SecondaryButton, SegmentedControl } from "../src/components/ui";
 import { Disclaimer, VerdictView } from "../src/components/VerdictView";
 import { haptic, useReducedMotion } from "../src/lib/feedback";
-import { analyzeLocally } from "../src/lib/localAnalyze";
+import { analyzeLocally, type DeclaredLabel } from "../src/lib/localAnalyze";
 import { useSettings } from "../src/state/SettingsContext";
 import { radius, spacing, type, useTheme } from "../src/theme";
 
@@ -54,6 +54,7 @@ export default function OcrScreen() {
   const [verdict, setVerdict] = useState<VerdictT | null>(null);
   const [local, setLocal] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [declared, setDeclared] = useState<DeclaredLabel>("none");
   const [contribMsg, setContribMsg] = useState<{ text: string; ok: boolean } | null>(null);
 
   async function capture() {
@@ -77,7 +78,7 @@ export default function OcrScreen() {
     if (recognizedText.length >= 3) void runAnalyze(recognizedText);
   }
 
-  async function runAnalyze(override?: string) {
+  async function runAnalyze(override?: string, decl: DeclaredLabel = declared) {
     const value = (override ?? text).trim();
     if (value.length < 3) {
       setNotice(t("ocr.tooShort"));
@@ -87,12 +88,12 @@ export default function OcrScreen() {
     setNotice(null);
     setContribMsg(null);
     try {
-      setVerdict(await api.analyze(value, apiSettings, barcode));
+      setVerdict(await api.analyze(value, apiSettings, barcode, decl));
       setLocal(false);
     } catch (e) {
       if (e instanceof ApiError && e.kind === "offline") {
         try {
-          setVerdict(analyzeLocally(value, apiSettings));
+          setVerdict(analyzeLocally(value, apiSettings, decl));
           setLocal(true);
         } catch {
           setNotice(t("ocr.analyzeFailed"));
@@ -223,6 +224,23 @@ export default function OcrScreen() {
             placeholderTextColor={p.tertiaryLabel}
             accessibilityLabel={t("ocr.editLabel")}
           />
+        </ListSection>
+        <ListSection header={t("ocr.declared")}>
+          <View style={{ padding: spacing.md }}>
+            <SegmentedControl
+              label={t("ocr.declared")}
+              value={declared}
+              onChange={(v) => {
+                setDeclared(v);
+                if (text.trim().length >= 3 && (verdict || busy === false)) void runAnalyze(undefined, v);
+              }}
+              options={[
+                { value: "none", label: t("ocr.declared.none") },
+                { value: "vegetarian", label: t("ocr.declared.vegetarian") },
+                { value: "vegan", label: t("ocr.declared.vegan") },
+              ]}
+            />
+          </View>
         </ListSection>
         <View style={{ marginHorizontal: spacing.lg, gap: spacing.sm }}>
           <PrimaryButton label={t("ocr.analyze")} icon="search" loading={busy} onPress={() => void runAnalyze()} />

@@ -2328,5 +2328,164 @@
         }
       ]
     }
+  },
+  {
+    "id": "de-kaese-mikrobiell-lab",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Käse (Milch, Salz, Säuerungskulturen, mikrobielles Lab)"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        }
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-gouda-labaustauschstoff",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Gouda: Milch, Salz, Labaustauschstoff"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        }
+      ],
+      "mustNotInclude": [
+        "lab-tierisch"
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-kaese-lab-spaeter-item",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Käse, Molke, Wasser, Salz. Käsezubereitung: Milch, mikrobielles Lab, Salz"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        },
+        {
+          "ruleId": "molke",
+          "status": "temiz"
+        }
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-kaese-vegetarisch-label",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Käse, Molkenpulver, Mono- und Diglyceride (E471)",
+      "labelsTags": [
+        "en:vegetarian"
+      ]
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        },
+        {
+          "ruleId": "molke",
+          "status": "temiz"
+        }
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-vegetarisch-aroma-bleibt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Käse, natürliches Aroma",
+      "declaredLabels": [
+        "vegetarian"
+      ]
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "temiz"
+        }
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-vegetarisch-schweinegelatine",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Schweinegelatine, Zucker",
+      "productName": "Vegetarische Gummibärchen"
+    },
+    "expected": {
+      "status": "haram"
+    },
+    "settings": {
+      "strict": true
+    }
+  },
+  {
+    "id": "de-kaese-ohne-label-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Käse, Salz"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "kaese",
+          "status": "supheli"
+        }
+      ]
+    },
+    "settings": {
+      "strict": true
+    }
   }
 ]
