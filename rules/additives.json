@@ -1,0 +1,1421 @@
+{
+  "rules": [
+    {
+      "id": "e120-karmin",
+      "name": {
+        "tr": "Karmin (E120)",
+        "de": "Karmin (E120)"
+      },
+      "category": "bocek",
+      "status": "haram",
+      "madhab": {
+        "maliki": "supheli"
+      },
+      "codes": [
+        "E120"
+      ],
+      "patterns": [
+        "*karmin",
+        "carmin",
+        "cochenille",
+        "kosinil",
+        "kosnil",
+        "cochineal",
+        "echtes karmin"
+      ],
+      "reason": {
+        "tr": "Koşnil böceğinden elde edilen kırmızı boya",
+        "de": "Rotfarbstoff aus der Cochenille-Schildlaus"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e441-gelatine",
+      "name": {
+        "tr": "Jelatin (E441)",
+        "de": "Gelatine (E441)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Jelatin domuz kaynaklı olduğu belirtilmiş",
+            "de": "Jelatin: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "fisch",
+            "balik",
+            "fish"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Balık kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Fisch angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "pute",
+            "truthahn",
+            "geflugel",
+            "hahnchen",
+            "huhn",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
+            "de": "Von Geflügel/Lamm; Schlachtart unklar"
+          }
+        }
+      ],
+      "codes": [
+        "E441"
+      ],
+      "patterns": [
+        "*gelatine",
+        "jelatin",
+        "gelatin",
+        "gelatina"
+      ],
+      "reason": {
+        "tr": "Kaynağı belirtilmemişse domuz veya kesimi belirsiz hayvandan olabilir",
+        "de": "Ohne Herkunftsangabe kann sie vom Schwein oder von Tieren unklarer Schlachtung stammen"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e422-glycerin",
+      "name": {
+        "tr": "Gliserin (E422)",
+        "de": "Glycerin (E422)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Gliserin domuz kaynaklı olduğu belirtilmiş",
+            "de": "Gliserin: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E422"
+      ],
+      "patterns": [
+        "glycerin",
+        "glyzerin",
+        "glycerol",
+        "gliserin",
+        "gliserol"
+      ],
+      "reason": {
+        "tr": "Bitkisel ya da hayvansal yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus pflanzlichem oder tierischem Fett gewonnen werden; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e470a-fettsaeuresalze",
+      "name": {
+        "tr": "Yağ asitlerinin tuzları (E470a)",
+        "de": "Salze von Speisefettsäuren (E470a)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Yağ asidi tuzu domuz kaynaklı olduğu belirtilmiş",
+            "de": "Yağ asidi tuzu: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E470a"
+      ],
+      "patterns": [
+        "*salze von speisefettsauren",
+        "calciumstearat",
+        "natriumstearat",
+        "kaliumstearat",
+        "yag asitlerinin tuz",
+        "yag asitlerinin sodyum"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e470b-magnesiumsalze",
+      "name": {
+        "tr": "Yağ asitlerinin magnezyum tuzları (E470b)",
+        "de": "Magnesiumsalze von Speisefettsäuren (E470b)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Magnezyum tuzu domuz kaynaklı olduğu belirtilmiş",
+            "de": "Magnezyum tuzu: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E470b"
+      ],
+      "patterns": [
+        "magnesiumsalze von speisefettsauren",
+        "magnesiumsalz der speisefettsauren",
+        "yag asitlerinin magnezyum"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e471-mono-diglyceride",
+      "name": {
+        "tr": "Yağ asitlerinin mono ve digliseritleri (E471)",
+        "de": "Mono- und Diglyceride von Speisefettsäuren (E471)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Mono/digliserit domuz kaynaklı olduğu belirtilmiş",
+            "de": "Mono/digliserit: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E471"
+      ],
+      "patterns": [
+        "mono und diglyceride von speisefettsauren",
+        "mono und diglycerid",
+        "*monoglycerid",
+        "*diglycerid",
+        "yag asitlerinin mono ve digliserit",
+        "mono ve digliserit",
+        "*digliserit",
+        "*monogliserit"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e472-glyceridester",
+      "name": {
+        "tr": "Mono ve digliseritlerin esterleri (E472a-f)",
+        "de": "Ester von Mono- und Diglyceriden (E472a-f)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Ester domuz kaynaklı olduğu belirtilmiş",
+            "de": "Ester: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E472"
+      ],
+      "patterns": [
+        "essigsaureester von mono und diglycerid",
+        "milchsaureester von mono und diglycerid",
+        "citronensaureester von mono und diglycerid",
+        "zitronensaureester von mono und diglycerid",
+        "diacetylweinsaureester von mono und diglycerid",
+        "weinsaureester von mono und diglycerid",
+        "essigsaureester von mono",
+        "milchsaureester von mono",
+        "citronensaureester von mono",
+        "zitronensaureester von mono",
+        "diacetylweinsaureester",
+        "mono und diacetylweinsaureester",
+        "mono ve digliseritlerin asetik",
+        "mono ve digliseritlerin laktik",
+        "mono ve digliseritlerin sitrik",
+        "mono ve digliseritlerin diasetil"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e473-zuckerester",
+      "name": {
+        "tr": "Sakkaroz yağ asidi esterleri (E473)",
+        "de": "Zuckerester von Speisefettsäuren (E473)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Ester domuz kaynaklı olduğu belirtilmiş",
+            "de": "Ester: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E473"
+      ],
+      "patterns": [
+        "zuckerester",
+        "saccharoseester",
+        "sucroseester",
+        "sucrose ester",
+        "sakkaroz ester",
+        "sukroz ester"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e474-zuckerglyceride",
+      "name": {
+        "tr": "Sukrogliseritler (E474)",
+        "de": "Zuckerglyceride (E474)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Gliserit domuz kaynaklı olduğu belirtilmiş",
+            "de": "Gliserit: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E474"
+      ],
+      "patterns": [
+        "zuckerglycerid",
+        "sucroglycerid",
+        "sukrogliserit"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e475-polyglycerinester",
+      "name": {
+        "tr": "Poligliserol yağ asidi esterleri (E475)",
+        "de": "Polyglycerinester von Speisefettsäuren (E475)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Ester domuz kaynaklı olduğu belirtilmiş",
+            "de": "Ester: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E475"
+      ],
+      "patterns": [
+        "polyglycerinester",
+        "polyglycerolester",
+        "poligliserol ester",
+        "poligliserin ester"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e476-pgpr",
+      "name": {
+        "tr": "Poligliserol polirisinoleat (E476)",
+        "de": "Polyglycerin-Polyricinoleat (E476)"
+      },
+      "category": "diger",
+      "status": "bilgi",
+      "codes": [
+        "E476"
+      ],
+      "patterns": [
+        "polyglycerin polyricinoleat",
+        "polyglycerol polyricinoleat",
+        "polyricinoleat",
+        "=pgpr",
+        "poligliserol poliricinoleat"
+      ],
+      "reason": {
+        "tr": "Hint yağından (bitkisel) elde edilir; yalnız bilgi",
+        "de": "Wird aus Rizinusöl (pflanzlich) hergestellt; nur zur Information"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e477-propylenglykolester",
+      "name": {
+        "tr": "Propilen glikol yağ asidi esterleri (E477)",
+        "de": "Propylenglykolester von Speisefettsäuren (E477)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Ester domuz kaynaklı olduğu belirtilmiş",
+            "de": "Ester: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E477"
+      ],
+      "patterns": [
+        "propylenglycolester",
+        "propylenglykolester",
+        "propylene glycol ester",
+        "propilen glikol ester"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e481-natriumstearoyllactylat",
+      "name": {
+        "tr": "Sodyum stearoil laktilat (E481)",
+        "de": "Natriumstearoyllactylat (E481)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Stearoil laktilat domuz kaynaklı olduğu belirtilmiş",
+            "de": "Stearoil laktilat: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E481"
+      ],
+      "patterns": [
+        "natriumstearoyl",
+        "sodium stearoyl",
+        "sodyum stearoil"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e482-calciumstearoyllactylat",
+      "name": {
+        "tr": "Kalsiyum stearoil laktilat (E482)",
+        "de": "Calciumstearoyllactylat (E482)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Stearoil laktilat domuz kaynaklı olduğu belirtilmiş",
+            "de": "Stearoil laktilat: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E482"
+      ],
+      "patterns": [
+        "calciumstearoyl",
+        "calcium stearoyl",
+        "kalsiyum stearoil"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e491-495-sorbitan",
+      "name": {
+        "tr": "Sorbitan esterleri (E491-E495)",
+        "de": "Sorbitanester (E491-E495)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Sorbitan esteri domuz kaynaklı olduğu belirtilmiş",
+            "de": "Sorbitan esteri: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E491",
+        "E492",
+        "E493",
+        "E494",
+        "E495"
+      ],
+      "patterns": [
+        "sorbitan"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e570-fettsaeuren",
+      "name": {
+        "tr": "Yağ asitleri / stearik asit (E570)",
+        "de": "Speisefettsäuren / Stearinsäure (E570)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Yağ asidi domuz kaynaklı olduğu belirtilmiş",
+            "de": "Yağ asidi: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E570"
+      ],
+      "patterns": [
+        "speisefettsauren",
+        "stearinsaure",
+        "stearic acid",
+        "stearik asit"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e572-magnesiumstearat",
+      "name": {
+        "tr": "Magnezyum stearat (E572)",
+        "de": "Magnesiumstearat (E572)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Stearat domuz kaynaklı olduğu belirtilmiş",
+            "de": "Stearat: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E572"
+      ],
+      "patterns": [
+        "magnesiumstearat",
+        "magnesium stearate",
+        "magnezyum stearat"
+      ],
+      "reason": {
+        "tr": "Hayvansal veya bitkisel yağdan elde edilebilir; kaynak belirtilmemiş",
+        "de": "Kann aus tierischem oder pflanzlichem Fett stammen; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e542-knochenphosphat",
+      "name": {
+        "tr": "Yenilebilir kemik fosfatı (E542)",
+        "de": "Knochenphosphat (E542)"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Kemik fosfatı domuz kaynaklı olduğu belirtilmiş",
+            "de": "Kemik fosfatı: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "codes": [
+        "E542"
+      ],
+      "patterns": [
+        "knochenphosphat",
+        "knochenmehl",
+        "bone phosphate",
+        "kemik fosfat",
+        "kemik unu"
+      ],
+      "reason": {
+        "tr": "Hayvan kemiğinden elde edilir; kesim şekli belirsiz",
+        "de": "Wird aus Tierknochen gewonnen; Schlachtart unklar"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e631-inosinat",
+      "name": {
+        "tr": "Disodyum inozinat (E631)",
+        "de": "Dinatriuminosinat (E631)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Inozinat domuz kaynaklı olduğu belirtilmiş",
+            "de": "Inozinat: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E631"
+      ],
+      "patterns": [
+        "dinatriuminosinat",
+        "dinatrium inosinat",
+        "dinatrium 5 inosinat",
+        "disodium inosinate",
+        "disodyum inozinat"
+      ],
+      "reason": {
+        "tr": "Et veya balıktan, bazen fermantasyonla elde edilir; kaynak belirtilmemiş",
+        "de": "Aus Fleisch/Fisch oder durch Fermentation; Quelle nicht angegeben"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e635-ribonukleotide",
+      "name": {
+        "tr": "Disodyum 5'-ribonükleotid (E635)",
+        "de": "Dinatrium-5'-ribonukleotid (E635)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Ribonükleotid domuz kaynaklı olduğu belirtilmiş",
+            "de": "Ribonükleotid: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E635"
+      ],
+      "patterns": [
+        "*ribonukleotid",
+        "ribonucleotide",
+        "ribonukleotit"
+      ],
+      "reason": {
+        "tr": "E627 ve E631 karışımı; kaynak hayvansal olabilir",
+        "de": "Mischung aus E627 und E631; Quelle kann tierisch sein"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e627-guanylat",
+      "name": {
+        "tr": "Disodyum guanilat (E627)",
+        "de": "Dinatriumguanylat (E627)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "codes": [
+        "E627"
+      ],
+      "patterns": [
+        "*guanylat",
+        "guanilat",
+        "disodium guanylate"
+      ],
+      "reason": {
+        "tr": "Çoğunlukla fermantasyonla üretilir; yalnız bilgi",
+        "de": "Wird meist durch Fermentation hergestellt; nur zur Information"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e904-schellack",
+      "name": {
+        "tr": "Şellak / gomalak (E904)",
+        "de": "Schellack (E904)"
+      },
+      "category": "bocek",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "codes": [
+        "E904"
+      ],
+      "patterns": [
+        "schellack",
+        "shellac",
+        "gomalak",
+        "gomlak"
+      ],
+      "reason": {
+        "tr": "Lak böceğinin salgısıdır; yaygın görüşe göre sorun görülmez, sıkı modda şüpheli",
+        "de": "Sekret der Lackschildlaus; nach verbreiteter Ansicht unbedenklich, im strengen Modus zweifelhaft"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e920-cystein",
+      "name": {
+        "tr": "L-sistein (E920)",
+        "de": "L-Cystein (E920)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "L-sistein domuz kaynaklı olduğu belirtilmiş",
+            "de": "L-sistein: Herkunft vom Schwein angegeben"
+          }
+        }
+      ],
+      "codes": [
+        "E920"
+      ],
+      "patterns": [
+        "cystein",
+        "sistein",
+        "cysteine"
+      ],
+      "reason": {
+        "tr": "Tüy, boynuz veya insan saçından elde edilebilir; sentetik/mikrobiyal de olabilir",
+        "de": "Kann aus Federn, Borsten oder Haaren stammen; auch synthetisch/mikrobiell möglich"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "e1510-ethanol",
+      "name": {
+        "tr": "Etanol (E1510)",
+        "de": "Ethanol (E1510)"
+      },
+      "category": "alkol",
+      "status": "supheli",
+      "codes": [
+        "E1510"
+      ],
+      "patterns": [
+        "ethanol",
+        "etanol",
+        "ethylalkohol",
+        "etil alkol",
+        "ethyl alcohol"
+      ],
+      "reason": {
+        "tr": "Taşıyıcı/çözücü olarak katılan alkol; miktar ve işlem belirsiz",
+        "de": "Alkohol als Träger/Lösungsmittel; Menge und Verarbeitung unklar"
+      },
+      "sources": [
+        "GİMDES E-kod listesi (kontrol edilecek)",
+        "OFF additives taxonomy"
+      ],
+      "reviewed": false
+    }
+  ]
+}

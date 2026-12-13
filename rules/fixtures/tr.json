@@ -1,0 +1,746 @@
+[
+  {
+    "id": "tr-jelatin",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, glikoz şurubu, jelatin, asitlik düzenleyici: sitrik asit, aroma verici."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "supheli"
+        },
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-sigir-jelatini",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, glikoz şurubu, sığır jelatini, sitrik asit."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-domuz-jelatini",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, domuz jelatini, sitrik asit."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        },
+        {
+          "ruleId": "e441-gelatine",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-balik-jelatini",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, glikoz şurubu, balık jelatini."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-alkolsuz",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, üzüm suyu, karbondioksit. Alkolsüz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "tr-seker-alkolu",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Tatlandırıcı: şeker alkolleri (sorbitol, ksilitol), kakao."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "tr-karmin",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, su, renklendirici: karmin (E120)."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kosinil",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, su, koşinil."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-domuz-yagi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, domuz yağı, tuz."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-sarap-sirkesi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Salatalık, su, şarap sirkesi, tuz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "tr-sarap",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Domates, kırmızı şarap %3, soğan."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-wein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-peynir-mayasi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Pastörize süt, tuz, peynir mayası."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "lab-tierisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-mikrobiyal-maya",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Pastörize süt, tuz, mikrobiyal peynir mayası."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "lab-tierisch",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-hayvansal-yag",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, hayvansal yağ, tuz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "tierfett",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-tavuk-helal",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Tavuk eti (helal), tuz, baharat."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor"
+    }
+  },
+  {
+    "id": "tr-tavuk-sertifikasiz",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Tavuk eti, tuz, baharat."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-gefluegel",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-hindistan-cevizi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Hindistan cevizi, şeker, glikoz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "fleisch-gefluegel"
+      ]
+    }
+  },
+  {
+    "id": "tr-vanilya-ekstrakti",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Süt, şeker, vanilya ekstraktı."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "vanille-extrakt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-bitkisel-gliserin",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, şeker, bitkisel gliserin."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "e422-glycerin"
+      ]
+    }
+  },
+  {
+    "id": "tr-gliserin",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, şeker, nemlendirici: gliserin."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e422-glycerin",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-e471-bitkisel",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Buğday unu, şeker, emülgatör: E471 (bitkisel kaynaklı)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-mono-digliserit",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Buğday unu, su, emülgatör: yağ asitlerinin mono ve digliseritleri."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-bos",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "",
+      "additivesTags": []
+    },
+    "expected": {
+      "status": "veri_yok"
+    }
+  },
+  {
+    "id": "tr-aroma-normal",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, su, doğal aroma verici, sitrik asit."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-aroma-siki",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, su, doğal aroma verici, sitrik asit."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-kuzu-kabul",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Kuzu eti, tuz, baharat."
+    },
+    "settings": {
+      "meatPolicy": "kabul"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-lamm",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-dana-eti",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Dana eti %70, tuz, baharat."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-peynir-alti-suyu",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Süt tozu, peynir altı suyu tozu, şeker."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "molke",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-peynir-alti-suyu-siki",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Süt tozu, peynir altı suyu tozu, şeker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "molke",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-salamura",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Zeytin, su, tuz. Salamura zeytin."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "domuz-salami"
+      ]
+    }
+  },
+  {
+    "id": "tr-salam-sigir",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Sığır eti, tuz, salam baharatı."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-gomalak",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, kakao, kaplama maddesi: gomalak (E904)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e904-schellack",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-sistein",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Buğday unu, su, un işleme maddesi: L-sistein (E920)."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e920-cystein",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-karides-safii",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Karides %60, su, tuz."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor"
+    }
+  },
+  {
+    "id": "tr-karides-hanefi",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Karides %60, su, tuz."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "garnele",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-helal-etiket-domuz",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Un, domuz yağı, tuz.",
+      "labelsTags": [
+        "en:halal"
+      ]
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-bira",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, bira %5, şeker."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-bier",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-alkollu",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, alkollü içki %2."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-allgemein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-etil-alkol",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Su, aroma, etil alkol."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e1510-ethanol",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-off-e120",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": null,
+      "additivesTags": [
+        "en:e120"
+      ]
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tr-off-e441-helal-etiket",
+    "lang": "tr",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "İçindekiler: Şeker, su.",
+      "additivesTags": [
+        "en:e441"
+      ],
+      "labelsTags": [
+        "en:halal"
+      ]
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "bilgi"
+        }
+      ]
+    }
+  }
+]

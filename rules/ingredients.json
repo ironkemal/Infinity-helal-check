@@ -1,0 +1,1310 @@
+{
+  "rules": [
+    {
+      "id": "domuz-schwein",
+      "name": {
+        "tr": "Domuz ve türevleri",
+        "de": "Schwein und Schweineprodukte"
+      },
+      "category": "domuz",
+      "status": "haram",
+      "patterns": [
+        "*schwein",
+        "domuz",
+        "=pork",
+        "=porc",
+        "=varken",
+        "=lard",
+        "=saindoux",
+        "=cerdo",
+        "=maiale"
+      ],
+      "reason": {
+        "tr": "Domuz ve domuz ürünleri haramdır",
+        "de": "Schwein und Schweineprodukte sind haram"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-speck",
+      "name": {
+        "tr": "Speck / pastırma tipi domuz yağlı et",
+        "de": "Speck"
+      },
+      "category": "domuz",
+      "status": "haram",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Speck / pastırma tipi domuz yağlı et domuz kaynaklı olduğu belirtilmiş",
+            "de": "Speck / pastırma tipi domuz yağlı et: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pute",
+            "truthahn",
+            "geflugel",
+            "hahnchen",
+            "huhn",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
+            "de": "Von Geflügel/Lamm; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        }
+      ],
+      "patterns": [
+        "*speck"
+      ],
+      "reason": {
+        "tr": "Geleneksel olarak domuz etinden yapılır",
+        "de": "Wird traditionell aus Schweinefleisch hergestellt"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-schinken",
+      "name": {
+        "tr": "Jambon (Schinken)",
+        "de": "Schinken"
+      },
+      "category": "domuz",
+      "status": "haram",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Jambon (Schinken) domuz kaynaklı olduğu belirtilmiş",
+            "de": "Jambon (Schinken): Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pute",
+            "truthahn",
+            "geflugel",
+            "hahnchen",
+            "huhn",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
+            "de": "Von Geflügel/Lamm; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        }
+      ],
+      "patterns": [
+        "*schinken",
+        "jambon"
+      ],
+      "reason": {
+        "tr": "Geleneksel olarak domuz etinden yapılır",
+        "de": "Wird traditionell aus Schweinefleisch hergestellt"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-bacon",
+      "name": {
+        "tr": "Bacon",
+        "de": "Bacon"
+      },
+      "category": "domuz",
+      "status": "haram",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Bacon domuz kaynaklı olduğu belirtilmiş",
+            "de": "Bacon: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pute",
+            "truthahn",
+            "geflugel",
+            "hahnchen",
+            "huhn",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
+            "de": "Von Geflügel/Lamm; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        }
+      ],
+      "patterns": [
+        "*bacon"
+      ],
+      "reason": {
+        "tr": "Geleneksel olarak domuz etinden yapılır",
+        "de": "Wird traditionell aus Schweinefleisch hergestellt"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "domuz-salami",
+      "name": {
+        "tr": "Salam",
+        "de": "Salami"
+      },
+      "category": "domuz",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Salam domuz kaynaklı olduğu belirtilmiş",
+            "de": "Salam: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        },
+        {
+          "if_near": [
+            "pute",
+            "truthahn",
+            "geflugel",
+            "hahnchen",
+            "huhn",
+            "tavuk",
+            "hindi",
+            "lamm",
+            "kuzu"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Hayvansal et kaynaklı; kesim şekli belirsiz",
+            "de": "Von Geflügel/Lamm; Schlachtart unklar"
+          }
+        }
+      ],
+      "patterns": [
+        "*salami",
+        "=salam"
+      ],
+      "reason": {
+        "tr": "Çoğunlukla domuz etiyle yapılır; hayvan türü belirtilmemiş",
+        "de": "Wird häufig mit Schweinefleisch hergestellt; Tierart nicht angegeben"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "schmalz",
+      "name": {
+        "tr": "Hayvansal sade yağ (Schmalz)",
+        "de": "Schmalz"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Schmalz domuz kaynaklı olduğu belirtilmiş",
+            "de": "Schmalz: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "patterns": [
+        "*schmalz"
+      ],
+      "reason": {
+        "tr": "Hayvansal yağ; çoğunlukla domuz veya kaz yağı",
+        "de": "Tierisches Fett; meist von Schwein oder Gans"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-butterschmalz",
+      "name": {
+        "tr": "Tereyağı (Butterschmalz)",
+        "de": "Butterschmalz"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "butterschmalz",
+        "ghee"
+      ],
+      "reason": {
+        "tr": "Süt yağıdır, hayvansal domuz yağı değildir",
+        "de": "Milchfett, kein Schweineschmalz"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-wein",
+      "name": {
+        "tr": "Şarap",
+        "de": "Wein"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*wein",
+        "sarap",
+        "=wine"
+      ],
+      "reason": {
+        "tr": "Alkollü içki",
+        "de": "Alkoholisches Getränk"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-bier",
+      "name": {
+        "tr": "Bira",
+        "de": "Bier"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*bier",
+        "=bira",
+        "=beer"
+      ],
+      "reason": {
+        "tr": "Alkollü içki",
+        "de": "Alkoholisches Getränk"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-likoer",
+      "name": {
+        "tr": "Likör",
+        "de": "Likör"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*likor"
+      ],
+      "reason": {
+        "tr": "Alkollü içki",
+        "de": "Alkoholisches Getränk"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-rum",
+      "name": {
+        "tr": "Rom",
+        "de": "Rum"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "=rum",
+        "=rom"
+      ],
+      "reason": {
+        "tr": "Alkollü içki",
+        "de": "Alkoholisches Getränk"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-spirituosen",
+      "name": {
+        "tr": "Damıtık alkollü içkiler",
+        "de": "Spirituosen"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "weinbrand",
+        "branntwein",
+        "=sekt",
+        "=prosecco",
+        "whisky",
+        "whiskey",
+        "cognac",
+        "konyak",
+        "wodka",
+        "vodka",
+        "votka",
+        "viski",
+        "=raki",
+        "spirituose"
+      ],
+      "reason": {
+        "tr": "Alkollü içki",
+        "de": "Alkoholisches Getränk"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-allgemein",
+      "name": {
+        "tr": "Alkol",
+        "de": "Alkohol"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "alkohol",
+        "alcohol",
+        "alkol",
+        "weingeist"
+      ],
+      "reason": {
+        "tr": "İçerik olarak alkol",
+        "de": "Alkohol als Zutat"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-alkoholfrei",
+      "name": {
+        "tr": "Alkolsüz",
+        "de": "Alkoholfrei"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "alkoholfrei",
+        "alkolsuz",
+        "ohne alkohol",
+        "alcohol free"
+      ],
+      "reason": {
+        "tr": "Alkolsüz olduğu belirtilmiş",
+        "de": "Als alkoholfrei angegeben"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-zuckeralkohol",
+      "name": {
+        "tr": "Şeker alkolü (polyol)",
+        "de": "Zuckeralkohol"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "zuckeralkohol",
+        "seker alkol",
+        "sugar alcohol",
+        "polyalkohol"
+      ],
+      "reason": {
+        "tr": "Sorbitol, ksilitol gibi tatlandırıcılar; etil alkol değildir",
+        "de": "Süßungsmittel wie Sorbit/Xylit; kein Ethanol"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-weinsaeure",
+      "name": {
+        "tr": "Tartarik asit / şarap taşı / üzüm",
+        "de": "Weinsäure, Weinstein, Weintraube"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "weinsaure",
+        "weinstein",
+        "weintraube",
+        "weinbeere",
+        "weinblatt",
+        "weinberg",
+        "tartaric"
+      ],
+      "reason": {
+        "tr": "Alkol içermeyen üzüm/tartarik asit türevi",
+        "de": "Alkoholfreie Traubenbestandteile/Weinsäure"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "essig-wein",
+      "name": {
+        "tr": "Şarap/alkol sirkesi",
+        "de": "Weinessig / Branntweinessig"
+      },
+      "category": "diger",
+      "status": "bilgi",
+      "patterns": [
+        "weinessig",
+        "branntweinessig",
+        "spirituosenessig",
+        "sarap sirkesi",
+        "wine vinegar",
+        "alkol sirkesi"
+      ],
+      "reason": {
+        "tr": "Sirke istihale görüşüne göre çoğunlukla sorun görülmez; yalnız bilgi",
+        "de": "Essig: Nach der Umwandlungs-Ansicht (Istihala) mehrheitlich unbedenklich; nur zur Information"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "vanille-extrakt",
+      "name": {
+        "tr": "Vanilya ekstraktı",
+        "de": "Vanilleextrakt"
+      },
+      "category": "alkol",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "alkoholfrei",
+            "alkolsuz",
+            "ohne alkohol",
+            "glycerin",
+            "gliserin"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Alkolsüz/gliserinli olduğu belirtilmiş",
+            "de": "Alkoholfrei/glycerinbasiert angegeben"
+          }
+        }
+      ],
+      "patterns": [
+        "*vanilleextrakt",
+        "vanilla extract",
+        "vanilya ekstrakt"
+      ],
+      "reason": {
+        "tr": "Genellikle alkol bazlıdır",
+        "de": "Meist auf Alkoholbasis"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "aroma",
+      "name": {
+        "tr": "Aroma",
+        "de": "Aroma"
+      },
+      "category": "diger",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "patterns": [
+        "*aroma",
+        "aromen"
+      ],
+      "reason": {
+        "tr": "Aroma taşıyıcısı alkol olabilir; sıkı modda şüpheli",
+        "de": "Trägerstoff kann Alkohol sein; im strengen Modus zweifelhaft"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "bierhefe",
+      "name": {
+        "tr": "Bira mayası",
+        "de": "Bierhefe"
+      },
+      "category": "diger",
+      "status": "bilgi",
+      "patterns": [
+        "*bierhefe",
+        "bira mayasi"
+      ],
+      "reason": {
+        "tr": "Bira mayası alkol içermez; görüşler ayrılır, yalnız bilgi",
+        "de": "Bierhefe enthält keinen Alkohol; Ansichten gehen auseinander, nur Info"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "fleisch-rind",
+      "name": {
+        "tr": "Sığır eti",
+        "de": "Rindfleisch"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "patterns": [
+        "=rind",
+        "rinder",
+        "rindfleisch",
+        "rindfett",
+        "sigir",
+        "dana",
+        "=beef",
+        "=veal",
+        "kalb",
+        "rumpsteak",
+        "entrecote"
+      ],
+      "reason": {
+        "tr": "Sertifikasız etin kesim şekli belirsiz",
+        "de": "Schlachtart bei Fleisch ohne Zertifikat unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "fleisch-gefluegel",
+      "name": {
+        "tr": "Kümes hayvanı eti",
+        "de": "Geflügelfleisch"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "patterns": [
+        "*hahnchen",
+        "huhn",
+        "pute",
+        "truthahn",
+        "geflugel",
+        "=ente",
+        "=enten",
+        "=gans",
+        "tavuk",
+        "tavug",
+        "=hindi",
+        "=ordek",
+        "=chicken",
+        "=turkey",
+        "=poultry"
+      ],
+      "reason": {
+        "tr": "Sertifikasız etin kesim şekli belirsiz",
+        "de": "Schlachtart bei Fleisch ohne Zertifikat unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "fleisch-lamm",
+      "name": {
+        "tr": "Kuzu/koyun eti",
+        "de": "Lammfleisch"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "patterns": [
+        "lamm",
+        "kuzu",
+        "=lamb",
+        "hammel",
+        "koyun"
+      ],
+      "reason": {
+        "tr": "Sertifikasız etin kesim şekli belirsiz",
+        "de": "Schlachtart bei Fleisch ohne Zertifikat unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "fleisch-allgemein",
+      "name": {
+        "tr": "Et",
+        "de": "Fleisch"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        }
+      ],
+      "patterns": [
+        "*fleisch",
+        "=et",
+        "=wild",
+        "=meat",
+        "*wurst"
+      ],
+      "reason": {
+        "tr": "Sertifikasız etin kesim şekli belirsiz",
+        "de": "Schlachtart bei Fleisch ohne Zertifikat unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-fleisch-falsch",
+      "name": {
+        "tr": "Et içermeyen ürünler",
+        "de": "Fleischtomate, Fleischersatz"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "fleischtomate",
+        "fleischersatz",
+        "fleischlos",
+        "fleischfrei",
+        "huhnerei",
+        "hindistan cevizi"
+      ],
+      "reason": {
+        "tr": "Hayvansal et içermez",
+        "de": "Enthält kein Fleisch"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "lab-tierisch",
+      "name": {
+        "tr": "Hayvansal peynir mayası (Lab)",
+        "de": "Tierisches Lab"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Maya domuz kaynaklı olduğu belirtilmiş",
+            "de": "Maya: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "synthetisch",
+            "sentetik",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/sentetik kaynaklı olduğu belirtilmiş",
+            "de": "Mikrobielle/synthetische Herkunft angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "patterns": [
+        "=lab",
+        "tierisches lab",
+        "peynir mayasi",
+        "sirden",
+        "rennet",
+        "stremsel"
+      ],
+      "reason": {
+        "tr": "Buzağı/kuzu midesinden elde edilebilir; kesim şekli belirsiz",
+        "de": "Kann aus Kälber-/Lämmermagen stammen; Schlachtart unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-lab-mikrobiell",
+      "name": {
+        "tr": "Mikrobiyal peynir mayası",
+        "de": "Mikrobielles Lab"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "mikrobielles lab",
+        "mikrobielle lab",
+        "microbial rennet",
+        "mikrobiyal maya",
+        "pflanzliches lab",
+        "vegetarisches lab",
+        "bitkisel maya"
+      ],
+      "reason": {
+        "tr": "Mikrobiyal/bitkisel maya, hayvansal değildir",
+        "de": "Mikrobielles/pflanzliches Lab, nicht tierisch"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "molke",
+      "name": {
+        "tr": "Peynir altı suyu",
+        "de": "Molke"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "patterns": [
+        "*molke",
+        "peynir alti suyu",
+        "=whey",
+        "whey protein"
+      ],
+      "reason": {
+        "tr": "Peynir mayası kaynağı belirsiz olabilir; yalnız bilgi, sıkı modda şüpheli",
+        "de": "Lab-Herkunft kann unklar sein; nur Info, im strengen Modus zweifelhaft"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "kaese",
+      "name": {
+        "tr": "Peynir",
+        "de": "Käse"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "bilgi",
+      "strict_status": "supheli",
+      "patterns": [
+        "=kase",
+        "*frischkase",
+        "*schmelzkase",
+        "*hartkase",
+        "*weichkase",
+        "*schnittkase",
+        "*reibekase",
+        "*kasepulver",
+        "peynir",
+        "=cheese"
+      ],
+      "reason": {
+        "tr": "Peynir mayası kaynağı belirsiz olabilir; yalnız bilgi, sıkı modda şüpheli",
+        "de": "Lab-Herkunft kann unklar sein; nur Info, im strengen Modus zweifelhaft"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "tierfett",
+      "name": {
+        "tr": "Hayvansal yağ",
+        "de": "Tierisches Fett"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Yağ domuz kaynaklı olduğu belirtilmiş",
+            "de": "Yağ: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "vegetal",
+            "raps",
+            "palm",
+            "sonnenblume",
+            "soja",
+            "kokos",
+            "sunflower"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Bitkisel kaynaklı olduğu belirtilmiş",
+            "de": "Pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "patterns": [
+        "tierisches fett",
+        "tierische fette",
+        "tierfett",
+        "=talg",
+        "hayvansal yag",
+        "don yag",
+        "animal fat",
+        "=tallow"
+      ],
+      "reason": {
+        "tr": "Hayvan türü ve kesim şekli belirsiz",
+        "de": "Tierart und Schlachtart unklar"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "kollagen",
+      "name": {
+        "tr": "Kolajen",
+        "de": "Kollagen"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz",
+          "reason": {
+            "tr": "Kolajen domuz kaynaklı olduğu belirtilmiş",
+            "de": "Kolajen: Herkunft vom Schwein angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Helal ibaresi var (sertifika doğrulanmadı)",
+            "de": "Halal-Hinweis vorhanden (Zertifikat nicht geprüft)"
+          }
+        },
+        {
+          "if_near": [
+            "fisch",
+            "balik",
+            "fish"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Balık kaynaklı olduğu belirtilmiş",
+            "de": "Herkunft vom Fisch angegeben"
+          }
+        },
+        {
+          "if_near": [
+            "rind",
+            "sigir",
+            "beef",
+            "kalb",
+            "dana",
+            "veal"
+          ],
+          "status": "supheli",
+          "category": "kesim",
+          "reason": {
+            "tr": "Sığır kaynaklı; kesim şekli belirsiz",
+            "de": "Vom Rind; Schlachtart unklar"
+          }
+        }
+      ],
+      "patterns": [
+        "*kollagen",
+        "kolajen",
+        "collagen"
+      ],
+      "reason": {
+        "tr": "Domuz, sığır veya balıktan elde edilebilir",
+        "de": "Kann von Schwein, Rind oder Fisch stammen"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "garnele",
+      "name": {
+        "tr": "Karides",
+        "de": "Garnelen"
+      },
+      "category": "deniz",
+      "status": "temiz",
+      "madhab": {
+        "hanefi": "supheli"
+      },
+      "patterns": [
+        "*garnele",
+        "karides",
+        "=shrimp",
+        "=prawn",
+        "=prawns",
+        "=shrimps"
+      ],
+      "reason": {
+        "tr": "Mezhebe göre karides hakkında görüş ayrılığı vardır (Hanefi: şüpheli)",
+        "de": "Je nach Rechtsschule unterschiedlich beurteilt (Hanafiten: zweifelhaft)"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    }
+  ]
+}

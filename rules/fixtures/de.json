@@ -1,0 +1,976 @@
+[
+  {
+    "id": "de-gelatine-rind",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Glukosesirup, Gelatine (Rind), Säuerungsmittel: Citronensäure, Aroma, Überzugsmittel: Bienenwachs, Carnaubawachs."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "supheli"
+        },
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-schweinegelatine",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Glukosesirup, Schweinegelatine, Säuerungsmittel: Citronensäure, Farbstoff: E120."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        },
+        {
+          "ruleId": "e441-gelatine",
+          "status": "haram"
+        },
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-putenschinken",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Putenschinken (Putenfleisch 92%), Salz, Dextrose, Gewürze."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schinken",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "domuz-schwein"
+      ]
+    }
+  },
+  {
+    "id": "de-alkoholfrei",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Traubensaft, Kohlensäure, Aroma. Alkoholfrei."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "de-weinsaeure",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Glukosesirup, Säuerungsmittel: Weinsäure, Citronensäure, Farbstoff: Anthocyane."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-weinstein-weintrauben",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weintrauben 40%, Weinstein, Zucker."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-weinessig",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Senfsaat, Weinessig, Salz, Zucker."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "essig-wein",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-wein"
+      ]
+    }
+  },
+  {
+    "id": "de-branntweinessig",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Gurken, Wasser, Branntweinessig, Salz, Dill."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-spirituosen"
+      ]
+    }
+  },
+  {
+    "id": "de-butterschmalz",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Butterschmalz (Milch)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "schmalz"
+      ]
+    }
+  },
+  {
+    "id": "de-schweineschmalz",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Schweineschmalz, Salz."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-fleischtomate",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Fleischtomaten 95%, Salz, Zwiebeln."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "fleisch-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "de-mikrobielles-lab",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Pasteurisierte Milch, Salz, mikrobielles Lab, Käsekulturen."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "lab-tierisch"
+      ]
+    }
+  },
+  {
+    "id": "de-tierisches-lab",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Milch, Salz, tierisches Lab, Milchsäurekulturen."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "lab-tierisch",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rindergelatine",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Glukosesirup, Rindergelatine, Citronensäure."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "domuz-schwein"
+      ]
+    }
+  },
+  {
+    "id": "de-e471-pflanzlich",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Zucker, Emulgator: E 471 (pflanzlich), Backtriebmittel: Natron."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-mono-diglyceride",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Emulgator: Mono- und Diglyceride von Speisefettsäuren, Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "e570-fettsaeuren"
+      ]
+    }
+  },
+  {
+    "id": "de-halal-haehnchen-etikett",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Hähnchenbrust 95%, Salz, Gewürze.",
+      "labelsTags": [
+        "en:halal"
+      ]
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-gefluegel",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-haehnchen-ohne-zertifikat",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Hähnchenbrust 95%, Salz, Gewürze."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-gefluegel",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-vegan-glycerin",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Zucker, Feuchthaltemittel: Glycerin, Aroma.",
+      "analysisTags": [
+        "en:vegan"
+      ]
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e422-glycerin",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-glycerin-ohne-angabe",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Zucker, Feuchthaltemittel: Glycerin."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e422-glycerin",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-glycerin-pflanzlich",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Zucker, pflanzliches Glycerin."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "e422-glycerin"
+      ]
+    }
+  },
+  {
+    "id": "de-leer",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": ""
+    },
+    "expected": {
+      "status": "veri_yok"
+    }
+  },
+  {
+    "id": "de-null",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": null
+    },
+    "expected": {
+      "status": "veri_yok"
+    }
+  },
+  {
+    "id": "de-aroma-normal",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, natürliches Aroma, Citronensäure."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-aroma-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, natürliches Aroma, Citronensäure."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "aroma",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-fleisch-kabul",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Rindfleisch 80%, Salz, Pfeffer."
+    },
+    "settings": {
+      "meatPolicy": "kabul"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-fleisch-supheli",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Rindfleisch 80%, Salz, Pfeffer."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-verschachtelt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Teig (Weizenmehl, Wasser), Füllung (Rindfleisch, Gelatine), Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-speck",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kartoffeln, Speck, Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-speck",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-putenspeck",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Kartoffeln, Putenspeck, Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-speck",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-rotwein",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Tomaten, Rotwein 3%, Zwiebeln, Salz."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-wein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-eierlikoer",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Sahne, Eierlikör 5%, Zucker."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "alkohol-likoer",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-huehnerei",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Hühnereier, Zucker, Backpulver."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "fleisch-gefluegel"
+      ]
+    }
+  },
+  {
+    "id": "de-rumpsteak",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Rumpsteak 150g, Salz."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "fleisch-rind",
+          "status": "supheli"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-rum"
+      ]
+    }
+  },
+  {
+    "id": "de-zuckeralkohol",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Süßungsmittel: Zuckeralkohole (Sorbit, Xylit), Aroma."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "alkohol-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "de-schellack",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Kakaomasse, Überzugsmittel: Schellack."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e904-schellack",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-schellack-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Kakaomasse, Überzugsmittel: Schellack."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e904-schellack",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-karmin",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, Farbstoff: Echtes Karmin."
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-e120-maliki",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Zucker, Wasser, Farbstoff: E120."
+    },
+    "settings": {
+      "madhab": "maliki"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-molke",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Magermilchpulver, Molkenpulver, Zucker."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "molke",
+          "status": "bilgi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-molke-strict",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Magermilchpulver, Molkenpulver, Zucker."
+    },
+    "settings": {
+      "strict": true
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "molke",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-cystein",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Hefe, Mehlbehandlungsmittel: L-Cystein."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e920-cystein",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-cystein-synthetisch",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Hefe, L-Cystein (synthetisch)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e920-cystein",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-garnelen-safii",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Garnelen 60%, Wasser, Salz."
+    },
+    "settings": {
+      "madhab": "safii"
+    },
+    "expected": {
+      "status": "temiz_gorunuyor"
+    }
+  },
+  {
+    "id": "de-garnelen-hanefi",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Garnelen 60%, Wasser, Salz."
+    },
+    "settings": {
+      "madhab": "hanefi"
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "garnele",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-bierhefe",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Bierhefe, Salz."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "bierhefe",
+          "status": "bilgi"
+        }
+      ],
+      "mustNotInclude": [
+        "alkohol-bier"
+      ]
+    }
+  },
+  {
+    "id": "de-vanilleextrakt",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Sahne, Zucker, Vanilleextrakt."
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "vanille-extrakt",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-fleischersatz",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Erbsenprotein, Rapsöl, Fleischersatz-Basis."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustNotInclude": [
+        "fleisch-allgemein"
+      ]
+    }
+  },
+  {
+    "id": "de-halal-label-schwein",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Schweinefleisch 80%, Salz.",
+      "labelsTags": [
+        "en:halal"
+      ]
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "domuz-schwein",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-fisch-gelatine",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Wasser, Zucker, Gelatine (Fisch)."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [
+        {
+          "ruleId": "e441-gelatine",
+          "status": "temiz"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-off-e120",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": null,
+      "additivesTags": [
+        "en:e120"
+      ]
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [
+        {
+          "ruleId": "e120-karmin",
+          "status": "haram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-off-e471-e472e",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Salz.",
+      "additivesTags": [
+        "en:e471",
+        "en:e472e"
+      ]
+    },
+    "expected": {
+      "status": "supheli",
+      "mustInclude": [
+        {
+          "ruleId": "e471-mono-diglyceride",
+          "status": "supheli"
+        },
+        {
+          "ruleId": "e472-glyceridester",
+          "status": "supheli"
+        }
+      ]
+    }
+  },
+  {
+    "id": "de-off-e471-vegan",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek, gerçek ürün değil",
+    "input": {
+      "ingredientsText": "Zutaten: Weizenmehl, Wasser, Salz.",
+      "additivesTags": [
+        "en:e471"
+      ],
+      "analysisTags": [
+        "en:vegan"
+      ]
+    },
+    "expected": {
+      "status": "temiz_gorunuyor"
+    }
+  }
+]
