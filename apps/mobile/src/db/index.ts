@@ -2,7 +2,7 @@ import * as SQLite from "expo-sqlite";
 import type { VerdictT } from "@helal/contracts";
 import { cacheKey, parseCachedResult, serializeResult, type ResultData } from "../lib/cache";
 import type { ApiSettings, AppSettings } from "../lib/settings";
-import { isMadhab, isMeatPolicy } from "../lib/settings";
+import { isMadhab, isMeatPolicy, migrateSettings } from "../lib/settings";
 import type { Lang } from "../i18n";
 
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
@@ -46,7 +46,13 @@ export async function loadSettings(): Promise<Partial<AppSettings>> {
   if (strict === "1" || strict === "0") out.strict = strict === "1";
   const lang = m.get("language");
   if (lang === "tr" || lang === "de") out.language = lang as Lang;
-  return out;
+  const version = Number(m.get("settingsVersion") ?? 0) || 0;
+  const mig = migrateSettings(out, version);
+  if (mig.changed) {
+    await db.runAsync("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)", ["strict", "1"]);
+    await db.runAsync("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)", ["settingsVersion", String(mig.version)]);
+  }
+  return mig.settings;
 }
 
 export async function saveSetting(key: keyof AppSettings, value: string | boolean): Promise<void> {

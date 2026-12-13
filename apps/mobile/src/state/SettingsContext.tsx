@@ -2,7 +2,7 @@ import * as Localization from "expo-localization";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { loadSettings, saveSetting } from "../db";
 import { pickLang, translate, type Lang, type TranslationKey } from "../i18n";
-import type { ApiSettings, AppSettings } from "../lib/settings";
+import { DEFAULT_SETTINGS, type ApiSettings, type AppSettings } from "../lib/settings";
 
 interface Ctx {
   settings: AppSettings;
@@ -32,9 +32,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       .then((saved) => {
         if (!alive) return;
         setSettings({
-          madhab: "hanefi",
-          meatPolicy: "supheli",
-          strict: false,
+          ...DEFAULT_SETTINGS,
           language: deviceLang(),
           ...saved,
         });

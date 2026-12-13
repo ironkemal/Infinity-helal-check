@@ -17,11 +17,11 @@ export const Category = z.enum([
 /** EAN-8, UPC-A (12), EAN-13, GTIN-14 */
 export const Barcode = z.string().regex(/^\d{8}$|^\d{12,14}$/, "gecersiz barkod");
 
-/** Sorgu parametreleri: ?madhab=hanefi&meat=supheli&strict=0 */
+/** Sorgu parametreleri: ?madhab=hanefi&meat=supheli&strict=0 (varsayilan: strict acik; gevsetmek icin strict=0) */
 export const SettingsQuery = z.object({
   madhab: Madhab.default("hanefi"),
   meat: MeatPolicy.default("supheli"),
-  strict: z.enum(["0", "1"]).default("0").transform((v) => v === "1"),
+  strict: z.enum(["0", "1"]).default("1").transform((v) => v === "1"),
 });
 
 export const Finding = z.object({
@@ -82,7 +82,7 @@ export const AnalyzeRequest = z.object({
   barcode: Barcode.optional(),
   madhab: Madhab.default("hanefi"),
   meat: MeatPolicy.default("supheli"),
-  strict: z.boolean().default(false),
+  strict: z.boolean().default(true),
 });
 
 export const ContributionRequest = z.object({

@@ -1321,8 +1321,8 @@
         "gomlak"
       ],
       "reason": {
-        "tr": "Lak böceğinin salgısıdır; yaygın görüşe göre sorun görülmez, sıkı modda şüpheli",
-        "de": "Sekret der Lackschildlaus; nach verbreiteter Ansicht unbedenklich, im strengen Modus zweifelhaft"
+        "tr": "Lak böceğinin salgısıdır (hayvansal); çoğu alim sorun görmez ancak şüpheli sayılabilir, varsayılan olarak şüpheli",
+        "de": "Sekret der Lackschildlaus (tierisch); von vielen Gelehrten als unbedenklich gesehen, standardmäßig zweifelhaft"
       },
       "sources": [
         "GİMDES E-kod listesi (kontrol edilecek)",

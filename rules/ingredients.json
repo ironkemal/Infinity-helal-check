@@ -746,13 +746,27 @@
         "aromen"
       ],
       "reason": {
-        "tr": "Aroma taşıyıcısı alkol olabilir; sıkı modda şüpheli",
-        "de": "Trägerstoff kann Alkohol sein; im strengen Modus zweifelhaft"
+        "tr": "Aroma taşıyıcısı alkol (etanol) ya da hayvansal kaynaklı olabilir; kaynak belirtilmediği için varsayılan olarak şüpheli",
+        "de": "Trägerstoff kann Alkohol (Ethanol) sein oder tierisch; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
         "Genel bilgi"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "overrides": [
+        {
+          "if_near": [
+            "alkoholfrei",
+            "alkolsuz",
+            "ohne alkohol"
+          ],
+          "status": "bilgi",
+          "reason": {
+            "tr": "Alkolsüz olduğu belirtilmiş",
+            "de": "Als alkoholfrei gekennzeichnet"
+          }
+        }
+      ]
     },
     {
       "id": "bierhefe",
@@ -1094,13 +1108,33 @@
         "whey protein"
       ],
       "reason": {
-        "tr": "Peynir mayası kaynağı belirsiz olabilir; yalnız bilgi, sıkı modda şüpheli",
-        "de": "Lab-Herkunft kann unklar sein; nur Info, im strengen Modus zweifelhaft"
+        "tr": "Peynir mayası (rennet) hayvansal kaynaklı olabilir; kaynak belirtilmediği için varsayılan olarak şüpheli",
+        "de": "Lab kann tierischer Herkunft sein; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
         "Genel bilgi"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "overrides": [
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "vegetarisch",
+            "vejetaryen",
+            "pflanzliches lab",
+            "bitkisel maya",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/vejetaryen maya belirtilmiş",
+            "de": "Mikrobielles/vegetarisches Lab angegeben"
+          }
+        }
+      ]
     },
     {
       "id": "kaese",
@@ -1121,16 +1155,47 @@
         "*reibekase",
         "*kasepulver",
         "peynir",
-        "=cheese"
+        "=cheese",
+        "*mozzarella",
+        "*parmesan",
+        "*gouda",
+        "*emmentaler",
+        "*cheddar",
+        "=feta",
+        "=edamer",
+        "kasar",
+        "*grana padano",
+        "*pecorino",
+        "*raclette"
       ],
       "reason": {
-        "tr": "Peynir mayası kaynağı belirsiz olabilir; yalnız bilgi, sıkı modda şüpheli",
-        "de": "Lab-Herkunft kann unklar sein; nur Info, im strengen Modus zweifelhaft"
+        "tr": "Peynir mayası (rennet) hayvansal kaynaklı olabilir; kaynak belirtilmediği için varsayılan olarak şüpheli",
+        "de": "Lab kann tierischer Herkunft sein; Herkunft nicht angegeben, daher standardmäßig zweifelhaft"
       },
       "sources": [
         "Genel bilgi"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "overrides": [
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "vegetarisch",
+            "vejetaryen",
+            "pflanzliches lab",
+            "bitkisel maya",
+            "fermentation",
+            "fermentasyon"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/vejetaryen maya belirtilmiş",
+            "de": "Mikrobielles/vegetarisches Lab angegeben"
+          }
+        }
+      ]
     },
     {
       "id": "tierfett",
@@ -1191,11 +1256,17 @@
         "tierisches fett",
         "tierische fette",
         "tierfett",
-        "=talg",
         "hayvansal yag",
         "don yag",
         "animal fat",
-        "=tallow"
+        "=tallow",
+        "*talg",
+        "*gansefett",
+        "*entenfett",
+        "*huhnerfett",
+        "*hammelfett",
+        "ic yag",
+        "kuyruk yag"
       ],
       "reason": {
         "tr": "Hayvan türü ve kesim şekli belirsiz",
@@ -1309,6 +1380,340 @@
       },
       "sources": [
         "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-rumaroma",
+      "name": {
+        "tr": "Rom aroması / rom kuru üzümü",
+        "de": "Rum-Aroma / Rumrosinen"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*rumaroma",
+        "rum aroma",
+        "rum-aroma",
+        "rom aromasi",
+        "rom aroma",
+        "rum flavour",
+        "rum flavor",
+        "*rumrosinen",
+        "*rumtopf",
+        "rum extrakt",
+        "*rumextrakt"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "alkoholfrei",
+            "alkolsuz",
+            "ohne alkohol"
+          ],
+          "status": "supheli",
+          "reason": {
+            "tr": "Alkolsüz denmiş ama romdan türetilmiş; kontrol edin",
+            "de": "Als alkoholfrei angegeben, aber rumbasiert; bitte prüfen"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Rom aroması ve romda bekletilmiş ürünler alkol içerir",
+        "de": "Rum-Aroma und in Rum eingelegte Zutaten enthalten Alkohol"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "alkohol-weitere",
+      "name": {
+        "tr": "Alkollü içkiler (amaretto, brandy, sake...)",
+        "de": "Weitere alkoholische Getränke (Amaretto, Brandy, Sake ...)"
+      },
+      "category": "alkol",
+      "status": "haram",
+      "patterns": [
+        "*likoer",
+        "=arrak",
+        "=amaretto",
+        "*kirschwasser",
+        "=grappa",
+        "=brandy",
+        "=sake",
+        "=mirin",
+        "=marsala",
+        "=sherry",
+        "=schnaps",
+        "*schnaps",
+        "=gin",
+        "=tequila",
+        "=bourbon",
+        "=absinth",
+        "=ouzo",
+        "=pastis",
+        "*obstbrand",
+        "=likor",
+        "=cidre",
+        "=sarap",
+        "alkollu",
+        "alkoholhaltig"
+      ],
+      "reason": {
+        "tr": "Alkollü içki ya da alkol içeren bileşen haramdır",
+        "de": "Alkoholisches Getränk bzw. alkoholhaltige Zutat ist haram"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "enzym-unbestimmt",
+      "name": {
+        "tr": "Enzim (kaynağı belirsiz)",
+        "de": "Enzym (Herkunft unklar)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "patterns": [
+        "*enzym",
+        "enzim",
+        "=pepsin",
+        "*pepsin",
+        "lipase",
+        "lipaz",
+        "trypsin",
+        "tripsin",
+        "pankreatin",
+        "pancreatin"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz"
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz"
+        },
+        {
+          "if_near": [
+            "mikrobiell",
+            "mikrobiyal",
+            "microbial",
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "fermentation",
+            "fermentasyon",
+            "pilz",
+            "mantar",
+            "schimmel",
+            "aspergillus",
+            "bacillus"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Mikrobiyal/bitkisel kaynak belirtilmiş",
+            "de": "Mikrobielle/pflanzliche Herkunft angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Enzimler hayvansal (ör. domuz pankreası/mide) kaynaklı olabilir; kaynak belirtilmemiş",
+        "de": "Enzyme können tierischer (z. B. Schwein) Herkunft sein; Herkunft nicht angegeben"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-enzym-attribut",
+      "name": {
+        "tr": "Enzimatik (yanlış pozitif kalkanı)",
+        "de": "Enzymatisch (Schutz)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "enzymatisch",
+        "enzimatik",
+        "enzymaktivitat",
+        "enzymfrei",
+        "enzimsiz"
+      ],
+      "reason": {
+        "tr": "Yanlış pozitif kalkanı",
+        "de": "Schutz vor Fehlalarm"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "bruehe-tierisch",
+      "name": {
+        "tr": "Et/kemik suyu",
+        "de": "Fleisch-/Knochenbrühe"
+      },
+      "category": "kesim",
+      "status": "supheli",
+      "patterns": [
+        "*huhnerbruhe",
+        "*hahnchenbruhe",
+        "*rinderbruhe",
+        "*knochenbruhe",
+        "*fleischbruhe",
+        "tavuk suyu",
+        "et suyu",
+        "kemik suyu",
+        "*bouillon"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "schwein",
+            "domuz",
+            "pork",
+            "porc",
+            "varken"
+          ],
+          "status": "haram",
+          "category": "domuz"
+        },
+        {
+          "if_near": [
+            "halal",
+            "helal"
+          ],
+          "status": "temiz"
+        },
+        {
+          "if_near": [
+            "gemuse",
+            "sebze",
+            "vegetable",
+            "pflanzlich",
+            "bitkisel",
+            "vegan"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Sebze bazlı belirtilmiş",
+            "de": "Gemüsebasis angegeben"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Et suyu/kemik suyu kesim şekli belirsiz hayvandan elde edilir",
+        "de": "Brühe aus Tierteilen; Schlachtungsart ungeklärt"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "blut",
+      "name": {
+        "tr": "Kan ve türevleri",
+        "de": "Blut und Blutprodukte"
+      },
+      "category": "diger",
+      "status": "haram",
+      "patterns": [
+        "=blut",
+        "*blutplasma",
+        "*blutmehl",
+        "*blutserum",
+        "=blood",
+        "kan plazma",
+        "=kan",
+        "kan proteini"
+      ],
+      "reason": {
+        "tr": "Akıtılmış kan haramdır",
+        "de": "Fließendes Blut ist haram"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "emulgator-unbestimmt",
+      "name": {
+        "tr": "Emülgatör (kaynağı belirsiz)",
+        "de": "Emulgator (ohne Angabe)"
+      },
+      "category": "hayvansal_kaynak",
+      "status": "supheli",
+      "patterns": [
+        "emulgator",
+        "emulsifier"
+      ],
+      "overrides": [
+        {
+          "if_near": [
+            "lecithin",
+            "lezithin",
+            "lesitin",
+            "soja",
+            "sonnenblume",
+            "raps",
+            "pflanzlich",
+            "bitkisel",
+            "vegetable",
+            "glycerid",
+            "gliserit",
+            "sorbitan",
+            "polysorbat",
+            "ester",
+            "stearoyl",
+            "e3",
+            "e4",
+            "e 3",
+            "e 4",
+            "pektin",
+            "guar",
+            "xanthan",
+            "johannisbrot",
+            "cellulose",
+            "carrageen",
+            "agar",
+            "alginat",
+            "phosphat",
+            "saponin",
+            "quillaja"
+          ],
+          "status": "temiz",
+          "reason": {
+            "tr": "Tür/kaynak belirtilmiş ya da başka kural kapsıyor",
+            "de": "Art/Herkunft angegeben bzw. durch andere Regel erfasst"
+          }
+        }
+      ],
+      "reason": {
+        "tr": "Emülgatör türü/kaynağı belirtilmemiş; hayvansal yağ asitlerinden olabilir",
+        "de": "Emulgator ohne Angabe von Art/Herkunft; kann aus tierischen Fettsäuren stammen"
+      },
+      "sources": [
+        "Genel bilgi (kontrol edilecek)"
       ],
       "reviewed": false
     }

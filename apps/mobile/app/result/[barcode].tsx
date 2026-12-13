@@ -8,6 +8,7 @@ import { Card, GroupedScroll, IconSquare, ListRow, ListSection, PrimaryButton, S
 import type { VerdictT } from "@helal/contracts";
 import { getCachedResult, putCachedResult, recordScan } from "../../src/db";
 import { pickText, type TranslationKey } from "../../src/i18n";
+import { needsIngredientsPhoto, shouldGoToOcr } from "../../src/lib/nodata";
 import type { ResultData } from "../../src/lib/cache";
 import { useSettings } from "../../src/state/SettingsContext";
 import { radius, spacing, type, useFindingStyle, useStatusStyle, useTheme, type VerdictStatusKey } from "../../src/theme";
@@ -75,8 +76,16 @@ export default function ResultScreen() {
 
   const product = data?.kind === "found" ? data.product : null;
   const verdict = data ? (data.kind === "found" ? data.product.verdict : data.data.verdict) : null;
-  const needsPhoto =
-    !!data && (verdict?.status === "veri_yok" || !product?.ingredientsText?.trim());
+  const needsPhoto = !!data && needsIngredientsPhoto(data);
+  const redirected = useRef(false);
+  useEffect(() => {
+    if (!data || redirected.current || !shouldGoToOcr(data)) return;
+    redirected.current = true;
+    router.replace({
+      pathname: "/ocr",
+      params: { barcode, name: product?.name ?? "", reason: "nodata" },
+    });
+  }, [data, barcode, product?.name, router]);
 
   const fs = useFindingStyle();
   const findings = verdict?.findings ?? [];
@@ -90,7 +99,7 @@ export default function ResultScreen() {
   const isVerdictText = !!shownText && shownText === product?.ingredientsText;
 
   function openOcr() {
-    router.push({ pathname: "/ocr", params: { barcode } });
+    router.push({ pathname: "/ocr", params: { barcode, name: product?.name ?? "" } });
   }
 
   return (
@@ -135,6 +144,12 @@ export default function ResultScreen() {
 
           <StatusHero status={verdict.status} label={t(`status.${verdict.status}`)} sub={t(`status.sub.${verdict.status}`)} />
 
+          {needsPhoto ? (
+            <View style={{ marginHorizontal: spacing.lg }}>
+              <PrimaryButton label={t("result.photoIngredients")} icon="camera" onPress={openOcr} />
+            </View>
+          ) : null}
+
           <View style={s.productRow}>
             {product?.imageUrl ? (
               <Image source={{ uri: product.imageUrl }} style={[s.image, { backgroundColor: p.fill }]} accessibilityIgnoresInvertColors />
@@ -155,12 +170,6 @@ export default function ResultScreen() {
                 <ProblemRow key={`${f.ruleId}-${i}`} finding={f} />
               ))}
             </ListSection>
-          ) : null}
-
-          {needsPhoto ? (
-            <View style={{ marginHorizontal: spacing.lg }}>
-              <PrimaryButton label={t("result.photo")} icon="camera" onPress={openOcr} />
-            </View>
           ) : null}
 
           <Collapsible title={t("result.details")}>
