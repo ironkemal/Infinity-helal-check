@@ -9,14 +9,18 @@ on:
     inputs:
       tag:
         description: "Release etiketi (ör. apk-3)"
-        default: "apk-3"
+        default: "apk-6"
 
 jobs:
   diagnose:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35, 36]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      TAG: ${{ github.event.inputs.tag || 'apk-3' }}
+      TAG: ${{ github.event.inputs.tag || 'apk-6' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: APK'yı indir
@@ -36,13 +40,15 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Emülatöre kur (Android 14)
+      - name: Emülatöre kur (API ${{ matrix.api }})
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           script: |
-            adb install -r app.apk || true
+            adb install -r app.apk 2>&1 | tee install.txt || true
+            adb shell pm install-create 2>&1 | head -1 || true
+            adb shell getprop ro.build.version.release
             adb shell pm list packages | grep helal || true
             adb logcat -d | grep -iE "PackageManager|PackageInstaller|INSTALL_|helalcheck" | tail -40 || true
