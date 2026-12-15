@@ -13,14 +13,40 @@ tip kontrolü temiz). **Yayına engel olan eksikler kod dışı.**
 | Diller | Türkçe (varsayılan), Almanca |
 
 ## Engelleyiciler (yayından önce şart)
-- [ ] **Gizlilik politikası ve Impressum URL'leri**: `apps/mobile/app/about.tsx` içinde hâlâ `https://example.com/...`. Play, gizlilik politikası URL'si olmadan kamera izni isteyen uygulamayı reddeder.
-- [ ] **Yükleme anahtarı (upload key)**: Play'e giden AAB kalıcı bir anahtarla imzalanmalı. CI'daki otomatik üretilen anahtar 7 gün kullanılmazsa siliniyor; `HELAL_KEYSTORE_B64` / `HELAL_KEYSTORE_PASSWORD` / `HELAL_KEY_ALIAS` secret'ları tanımlanmalı ve anahtar güvenli yerde yedeklenmeli. Play App Signing açılmalı.
-- [ ] **AAB üretimi**: CI yalnız APK (`assembleRelease`) üretiyor. Play için `bundleRelease` (AAB) adımı ya da `eas build --profile production` gerekli.
+- [x] **Gizlilik politikası ve Impressum sayfaları** (TR/DE) Worker'da hazır: `/privacy`, `/impressum` (`apps/api/src/legal.ts`). Uygulama bunlara bağlanıyor.
+  - [ ] `apps/api/wrangler.toml` içinde `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL` doldurulup `npx wrangler deploy` yapılmalı. Boşken sayfalar 503 döner (yer tutucu asla yayımlanmaz). Metni bir hukukçuya kontrol ettirin.
+  - Play'e verilecek adres: `https://helal-check-api.ironkemal30.workers.dev/privacy`
+- [x] **AAB üretimi**: `.github/workflows/android-aab.yml` (elle çalıştırılır, sürüm kodu = çalışma numarası, taslak Release'e koyar). Not: elle çalıştırma düğmesi yalnız dosya **varsayılan dalda** olunca görünür.
+- [ ] **Yükleme anahtarı (upload key)**: aşağıdaki gibi üretip secret olarak ekleyin.
 - [ ] **Fıkhi kontrol**: kurallar `reviewed: false`. Teknik engel değil ama "fetva değildir" uyarısı mağaza metninde de olmalı (aşağıda var).
 - [ ] **Hesap türü**: kişisel geliştirici hesabıysa üretimden önce 12 test kullanıcısıyla 14 gün kapalı test zorunlu.
 - [ ] **DSA tacir beyanı** + Impressum için şirket ülkesi/adresi.
 - [ ] **Mağaza görselleri**: 512×512 ikon, 1024×500 öne çıkan görsel, en az 2 telefon ekran görüntüsü (TR ve DE).
 - [ ] **Cihazda deneme**: barkod ve OCR akışları gerçek cihazda henüz uçtan uca denenmedi (IS-TASLAGI).
+
+## Yükleme anahtarı
+Kendi bilgisayarınızda (JDK gerekir) bir kez çalıştırın; dosyayı ve parolayı **iki ayrı güvenli yerde yedekleyin**:
+
+```bash
+keytool -genkeypair -v -keystore helal-scan-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Helal Scan, O=InfinityMade"
+```
+
+```bash
+base64 -w0 helal-scan-upload.jks > helal-scan-upload.b64
+```
+
+GitHub → Settings → Secrets and variables → Actions: `HELAL_KEYSTORE_B64` (b64 dosyasının içeriği),
+`HELAL_KEYSTORE_PASSWORD`, `HELAL_KEY_ALIAS` = `upload`. Play Console'da **Play App Signing** açık kalsın
+(Google uygulama imza anahtarını tutar; yükleme anahtarı kaybolursa sıfırlatılabilir).
+Test APK iş akışı da bu secret'lar varsa aynı anahtarı kullanır.
+
+## İlk yükleme adımları
+1. Play Console → Uygulama oluştur: ad "Helal Scan", varsayılan dil Türkçe, ücretsiz, uygulama.
+2. Actions → "Android AAB (Google Play)" → Run workflow → taslak Release'deki `.aab` dosyasını indir.
+3. Test ve yayınla → Dahili test → yeni sürüm → AAB'yi yükle.
+4. Uygulama içeriği: gizlilik politikası URL'si, reklam yok, içerik derecelendirmesi, hedef kitle (13+), veri güvenliği (aşağıda), haber uygulaması değil.
+5. Mağaza kaydı: başlık, kısa/tam açıklama (aşağıda), ikon, öne çıkan görsel, ekran görüntüleri; Almanca çeviri ekle.
+6. Kişisel hesapsa: kapalı test, 12 test kullanıcısı, 14 gün → üretim başvurusu.
 
 ## Not: paket adı değişti
 Eski test APK'ları (`com.infinitymade.helalcheck`) yeni sürümle güncellenmez; telefondan kaldırıp yenisini kurun.

@@ -54,4 +54,4 @@ Profiller (`eas.json`): `development` (developmentClient, apk), `preview` (apk),
 ## Yapılacaklar
 
 - `assets/` içine uygulama ikonu ve adaptive icon eklenip `app.config.ts`'e (`icon`, `android.adaptiveIcon`) bağlanmalı.
-- Gizlilik/Impressum URL'leri yer tutucu.
+- Gizlilik/Impressum sayfaları Worker'da (`/privacy`, `/impressum`); işletmeci bilgileri `wrangler.toml`'da doldurulmalı.

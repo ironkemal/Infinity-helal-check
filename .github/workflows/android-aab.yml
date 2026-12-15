@@ -1,0 +1,95 @@
+name: Android AAB (Google Play)
+
+# Play Console'a yüklenecek imzalı AAB üretir ve taslak bir GitHub Release'e koyar.
+# Elle çalıştırılır: Actions → "Android AAB (Google Play)" → Run workflow.
+#
+# Gerekli secret'lar (yükleme anahtarı; KAYBEDİLMEMELİ, güvenli yerde yedekleyin):
+#   HELAL_KEYSTORE_B64       base64 kodlu .jks / .p12 dosyası
+#   HELAL_KEYSTORE_PASSWORD  anahtar deposu ve anahtar parolası
+#   HELAL_KEY_ALIAS          anahtar adı (varsayılan: upload)
+# Anahtar üretimi: docs/PLAY-STORE.md → "Yükleme anahtarı".
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Sürüm adı (kullanıcının gördüğü), ör. 1.0.0"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-aab
+  cancel-in-progress: false
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_API_URL: https://helal-check-api.ironkemal30.workers.dev
+      EXPO_NO_TELEMETRY: "1"
+      # Her çalıştırmada artar; Play aynı sürüm kodunu ikinci kez kabul etmez.
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: ${{ inputs.version_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Yükleme anahtarını hazırla
+        env:
+          KS_B64: ${{ secrets.HELAL_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.HELAL_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.HELAL_KEY_ALIAS }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::HELAL_KEYSTORE_B64 ve HELAL_KEYSTORE_PASSWORD secret'ları tanımlı değil. Play için kalıcı yükleme anahtarı şart (docs/PLAY-STORE.md)."
+            exit 1
+          fi
+          DIR="$RUNNER_TEMP/signing"; mkdir -p "$DIR"
+          echo "$KS_B64" | base64 -d > "$DIR/upload.keystore"
+          echo "::add-mask::$KS_PASS"
+          { echo "HELAL_KS=$DIR/upload.keystore"; echo "HELAL_KS_PASS=$KS_PASS"; echo "HELAL_KS_ALIAS=${KS_ALIAS:-upload}"; } >> "$GITHUB_ENV"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm validate:rules
+      - run: pnpm test
+
+      - name: Native Android projesini üret
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+
+      # Play, cihaza göre parçaladığı için AAB'de tüm mimariler bulunur (32-bit cihazlar dahil).
+      - name: AAB derle
+        working-directory: apps/mobile/android
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Yükleme anahtarıyla imzala ve doğrula
+        working-directory: apps/mobile/android/app/build/outputs/bundle/release
+        run: |
+          jarsigner -keystore "$HELAL_KS" -storepass:env HELAL_KS_PASS -keypass:env HELAL_KS_PASS \
+            -sigalg SHA256withRSA -digestalg SHA-256 -signedjar signed.aab app-release.aab "$HELAL_KS_ALIAS"
+          jarsigner -verify signed.aab | tail -1
+          keytool -printcert -jarfile signed.aab | grep -E "Owner|SHA256:" | head -2
+          mv signed.aab "$GITHUB_WORKSPACE/helal-scan-${APP_VERSION_NAME}-${ANDROID_VERSION_CODE}.aab"
+
+      - name: Taslak Release olarak yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="helal-scan-${APP_VERSION_NAME}-${ANDROID_VERSION_CODE}.aab"
+          gh release create "play-${APP_VERSION_NAME}-${ANDROID_VERSION_CODE}" "$F" \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" --draft \
+            --title "Play AAB ${APP_VERSION_NAME} (${ANDROID_VERSION_CODE})" \
+            --notes "Play Console → Test ve yayınla → Dahili test'e yükleyin. Sürüm kodu: ${ANDROID_VERSION_CODE}, commit: ${{ github.sha }}."

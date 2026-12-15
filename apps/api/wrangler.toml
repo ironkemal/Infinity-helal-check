@@ -24,3 +24,9 @@ OFF_USER_AGENT = "HelalScan/0.1 (+https://github.com/ironkemal/Infinity-helal-ch
 # Cloudflare Access (yönetim API'si). Boşsa /admin/v1 503 döner.
 ACCESS_TEAM_DOMAIN = ""
 ACCESS_AUD = ""
+
+# Gizlilik politikası ve Impressum (/privacy, /impressum). Üçü de doluysa sayfalar yayında; boşsa 503.
+# Adres satırlarını " | " ile ayırın. Örn: "Musterstraße 1 | 12345 Berlin | Deutschland"
+OPERATOR_NAME = ""
+OPERATOR_ADDRESS = ""
+OPERATOR_EMAIL = ""

@@ -1,13 +1,14 @@
 import Constants from "expo-constants";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { GroupedScroll, ListRow, ListSection } from "../src/components/ui";
+import { API_BASE_URL } from "../src/api";
 import { Disclaimer } from "../src/components/VerdictView";
 import { useSettings } from "../src/state/SettingsContext";
 import { spacing, type, useTheme } from "../src/theme";
 
-// TODO: yayımlanan gerçek adreslerle değiştirin (Cloudflare Pages).
-const PRIVACY_URL = "https://example.com/privacy";
-const IMPRINT_URL = "https://example.com/impressum";
+// Yasal sayfalar API Worker'ından sunulur (apps/api/src/legal.ts).
+const PRIVACY_URL = `${API_BASE_URL}/privacy`;
+const IMPRINT_URL = `${API_BASE_URL}/impressum`;
 
 export default function AboutScreen() {
   const { t } = useSettings();

@@ -16,6 +16,7 @@ import { deviceAuth, registerDevice } from "./devices";
 import { fetchOffRaw, OffError } from "./off";
 import { submitContribution } from "./consensus";
 import { getProduct } from "./products";
+import { imprintHtml, operatorFrom, privacyHtml } from "./legal";
 import type { Repos } from "./repos";
 
 export interface AppDeps {
@@ -31,6 +32,8 @@ export interface AppDeps {
 
 type AppEnv = { Bindings: Env; Variables: Variables };
 type Ctx = Context<AppEnv>;
+
+const LEGAL_UPDATED = "15.12.2026";
 
 const err = (error: string, message?: string) => ({ error, ...(message ? { message } : {}) });
 
@@ -52,6 +55,17 @@ export function createApp(deps: AppDeps) {
   const repos = (env: Env) => deps.makeRepos(env);
 
   app.get("/health", (c) => c.json({ ok: true }));
+
+  // Yasal sayfalar (Play mağaza kaydı ve uygulama içi bağlantılar bunları gösterir).
+  const notConfigured = (c: Ctx) => c.text("Noch nicht verfügbar / Henüz yayında değil", 503);
+  app.get("/privacy", (c) => {
+    const o = operatorFrom(c.env);
+    return o ? c.html(privacyHtml(o, LEGAL_UPDATED)) : notConfigured(c);
+  });
+  app.get("/impressum", (c) => {
+    const o = operatorFrom(c.env);
+    return o ? c.html(imprintHtml(o)) : notConfigured(c);
+  });
 
   app.use("/v1/*", cors({ origin: "*", allowMethods: ["GET", "POST", "OPTIONS"], allowHeaders: ["content-type", "x-device-key"] }));
 
