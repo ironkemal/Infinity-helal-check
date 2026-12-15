@@ -1,4 +1,4 @@
-# @helal/mobile — Helal Check (Expo, Android öncelikli)
+# @helal/mobile — Helal Scan (Expo, Android öncelikli)
 
 Expo SDK 58 + expo-router + TypeScript. Arayüz Türkçe ve Almanca. Hesap yok; ilk açılışta
 `POST /v1/devices` ile anonim cihaz anahtarı alınır ve `expo-secure-store` içinde tutulur.

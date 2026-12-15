@@ -51,4 +51,4 @@ jobs:
             adb shell pm install-create 2>&1 | head -1 || true
             adb shell getprop ro.build.version.release
             adb shell pm list packages | grep helal || true
-            adb logcat -d | grep -iE "PackageManager|PackageInstaller|INSTALL_|helalcheck" | tail -40 || true
+            adb logcat -d | grep -iE "PackageManager|PackageInstaller|INSTALL_|helalscan" | tail -40 || true

@@ -1,4 +1,4 @@
-# Infinity Helal Check — Mimari
+# Helal Scan — Mimari
 
 Amaç: Marketteki bir ürünün barkodunu okutunca, içindekiler listesinde **haram** veya
 **şüpheli** bir madde olup olmadığını reklamsız, hızlı ve gerekçesiyle göstermek.
@@ -266,7 +266,7 @@ pnpm workspaces ile tek repo.
 
 ## 8. Yayın (Google Play, InfinityMade hesabı)
 
-- EAS Build ile AAB. Paket adı önerisi: `com.infinitymade.helalcheck`.
+- EAS Build ile AAB. Paket adı önerisi: `com.infinitymade.helalscan` (ad: Helal Scan).
 - Yayın yolu: Dahili test → Kapalı test → Üretim. (Kişisel geliştirici hesaplarında
   üretimden önce 12 test kullanıcısıyla 14 gün kapalı test zorunlu. Kurum hesapları
   bundan muaf. Play Console'da hesabın türünü kontrol edin.)

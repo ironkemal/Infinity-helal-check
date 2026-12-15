@@ -94,7 +94,7 @@ describe("getProduct", () => {
     };
     const { repos } = fakeRepos({ product });
     const r = await getProduct(deps(repos, vi.fn()), "12345678", settings);
-    expect(r.found && r.body.attribution).toBe("Infinity Helal Check topluluğu");
+    expect(r.found && r.body.attribution).toBe("Helal Scan topluluğu");
   });
 
   it("dataQuality eksik / yok", async () => {

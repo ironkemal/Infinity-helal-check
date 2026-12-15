@@ -20,7 +20,7 @@ namespace_id = "1001"
 
 [vars]
 OFF_BASE_URL = "https://world.openfoodfacts.org"
-OFF_USER_AGENT = "InfinityHelalCheck/0.1 (+https://github.com/ironkemal/Infinity-helal-check)"
+OFF_USER_AGENT = "HelalScan/0.1 (+https://github.com/ironkemal/Infinity-helal-check)"
 # Cloudflare Access (yönetim API'si). Boşsa /admin/v1 503 döner.
 ACCESS_TEAM_DOMAIN = ""
 ACCESS_AUD = ""

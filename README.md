@@ -1,4 +1,4 @@
-# Infinity Helal Check
+# Helal Scan (Infinity Helal Check)
 
 Marketteki ürünün barkodunu okutunca içindekiler listesinde **haram** veya **şüpheli**
 madde olup olmadığını gerekçesiyle gösteren, reklamsız uygulama. Avrupa (önce Almanya)

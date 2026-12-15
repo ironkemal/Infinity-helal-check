@@ -71,7 +71,7 @@ jobs:
           if [ ! -f "$DIR/helal.jks" ]; then
             openssl rand -hex 24 > "$DIR/pass"
             keytool -genkeypair -keystore "$DIR/helal.jks" -alias helal -keyalg RSA -keysize 2048 -validity 20000 \
-              -storepass "$(cat "$DIR/pass")" -keypass "$(cat "$DIR/pass")" -dname "CN=InfinityMade Helal Check"
+              -storepass "$(cat "$DIR/pass")" -keypass "$(cat "$DIR/pass")" -dname "CN=InfinityMade Helal Scan"
             GENERATED=true
           fi
           PASS="$(cat "$DIR/pass")"; echo "::add-mask::$PASS"
@@ -109,13 +109,13 @@ jobs:
       - name: APK'yı adlandır
         run: |
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk \
-             "helal-check-${{ github.run_number }}.apk"
+             "helal-scan-${{ github.run_number }}.apk"
 
       - name: Release olarak yayımla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "apk-${{ github.run_number }}" "helal-check-${{ github.run_number }}.apk" \
+          gh release create "apk-${{ github.run_number }}" "helal-scan-${{ github.run_number }}.apk" \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
             --prerelease \

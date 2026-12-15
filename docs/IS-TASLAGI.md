@@ -44,4 +44,4 @@ bırakıldı. Sahibi lider seçecek.
 - Soru: InfinityMade hangi ülkede kayıtlı (Impressum ve DSA bilgileri buna göre)?
 - Soru: Sertifikasız et ürünlerinde varsayılan görüş ne olsun ("şüpheli" önerisi)? Kesim konusunda hangi kurumun görüşü esas alınacak?
 - Soru: Yönetim paneline kimler girecek? Katkıları kim onaylayacak?
-- Soru: Uygulamanın Play'deki adı ve paket adı (`com.infinitymade.helalcheck` önerisi) uygun mu?
+- ~~Play adı ve paket adı~~ → Cevap (2026-12-15): **Helal Scan**, `com.infinitymade.helalscan`; Play başlığı "Helal Scan: Halal E-Kod Check".

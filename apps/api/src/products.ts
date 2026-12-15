@@ -46,7 +46,7 @@ export type ProductResult =
   | { found: false; body: NotFoundResponse };
 
 const OFF_ATTRIBUTION = "Open Food Facts (ODbL)";
-const COMMUNITY_ATTRIBUTION = "Infinity Helal Check topluluğu";
+const COMMUNITY_ATTRIBUTION = "Helal Scan topluluğu";
 
 /** OFF verisini önbellekten ya da ağdan getirir. Önbellek ömrü dolmuşsa yeniler. */
 async function loadOff(

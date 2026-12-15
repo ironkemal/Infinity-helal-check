@@ -3,22 +3,22 @@ import type { ExpoConfig } from "expo/config";
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL ?? "https://helal-check-api.ironkemal30.workers.dev";
 
 const config: ExpoConfig = {
-  name: "Helal Check",
-  slug: "infinity-helal-check",
+  name: "Helal Scan",
+  slug: "helal-scan",
   version: "0.1.0",
-  scheme: "helalcheck",
+  scheme: "helalscan",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
   icon: "./assets/icon.png",
   android: {
-    package: "com.infinitymade.helalcheck",
+    package: "com.infinitymade.helalscan",
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#1E9E4F" },
     versionCode: 1,
     permissions: ["CAMERA"],
     blockedPermissions: ["RECORD_AUDIO"],
   },
   ios: {
-    bundleIdentifier: "com.infinitymade.helalcheck",
+    bundleIdentifier: "com.infinitymade.helalscan",
     supportsTablet: false,
   },
   plugins: [
