@@ -5,9 +5,13 @@ Play Console'daki her soru için cevabımız ve bir satır gerekçe. Konsol **Al
 Uygulama değişirse (yeni izin, hesap, reklam, fotoğraf gönderimi…) önce bu dosyayı ve gizlilik sayfasını güncelle.
 
 ## Durum (15.12.2026)
-Henüz Play Console'da **uygulama oluşturulmadı**. Gönderime engel eksikler:
+Play Console'da uygulama **oluşturuldu** (app ID `4972500466326339523`, `A/app-content/overview`). Tamamlanan formlar: Anzeigen (Nein),
+Anmeldedaten (Nein), Werbe-ID (Nein), Behörden (Nein), Finanz (keine), Gesundheit (keine), Händlerstatus (Ja), Zielgruppe (13+),
+Altersfreigaben (IARC → USK 12 / PEGI Elternaufsicht / ESRB Teen; "Betäubungsmittel" Ja çünkü alkol içerikleri geçiyor),
+Datensicherheit (§4'teki gibi kaydedildi). **Bekleyen:** Datenschutzerklärung (URL yok), Store-Eintrag, Kategorie/Kontakt, AAB.
+Gönderime engel eksikler:
 - [ ] Yükleme anahtarı + GitHub secret'ları (`HELAL_KEYSTORE_B64`, `HELAL_KEYSTORE_PASSWORD`, `HELAL_KEY_ALIAS`) — Kemal (§1)
-- [ ] Gizlilik politikası + Impressum sayfaları yayında (TR/DE/EN) ve `apps/mobile/app/about.tsx` → `PRIVACY_URL`, `IMPRINT_URL` (şu an `example.com`)
+- [x] Gizlilik politikası yayında; Impressum zaten vardı (`/impressum.html`); `about.tsx` güncellendi
 - [ ] Mağaza görselleri: simge 512, öne çıkan 1024×500, telefon + 7" + 10" ekran görüntüleri
 - [ ] Kurallar fıkhi kontrolden geçmedi (`reviewed: false`) — uygulamada "fetva değildir" uyarısı var; yayından önce kontrol önerilir
 - [ ] İlk imzalı AAB'yi gerçek cihazda dene (kamera, OCR, sonuç ekranı)
@@ -54,7 +58,7 @@ Henüz Play Console'da **uygulama oluşturulmadı**. Gönderime engel eksikler:
 ## 3. App-Inhalte
 | Görev | Cevap | Gerekçe |
 |---|---|---|
-| Datenschutzerklärung | `https://infinitymade.de/halal-check-datenschutz.html` (**henüz yok**) | Gönderimden önce 200 dönmeli |
+| Datenschutzerklärung | `https://infinitymade.de/halal-check-datenschutz.html` (yayında, 15.12.2026) | Gönderimden önce 200 dönmeli |
 | Anmeldedaten | Alle Funktionen ohne besonderen Zugriff | Hesap yok |
 | Anzeigen | Nein | |
 | Einstufung des Inhalts | Alle anderen App-Typen; **Teilen von Benutzerinhalten → Nein** (katkılar herkese açık profil/sohbet değil, yalnız ürün verisi; yönetici onaylar). Online-Inhalte → Nein. Rest Nein. | |
@@ -99,4 +103,5 @@ Tr-TR açıklamada "helal" kelimesi, de-DE'de "halal", "E-Nummern", "Zutaten" ge
 3. **Veröffentlichungen – Übersicht** → **zur Überprüfung senden** ⚠️ (geri çekilemez).
 
 ## Değişiklik günlüğü
+- 15.12.2026: uygulama Play Console'da oluşturuldu, 9 form dolduruldu (IARC'ta alkol 'Ja' → USK 12).
 - 15.12.2026: belge oluşturuldu. Uygulama adı "Helal Check" → **"Halal Check"**. CI'a imzalı AAB eklendi.

@@ -6,8 +6,8 @@ import { useSettings } from "../src/state/SettingsContext";
 import { spacing, type, useTheme } from "../src/theme";
 
 // TODO: yayımlanan gerçek adreslerle değiştirin (Cloudflare Pages).
-const PRIVACY_URL = "https://example.com/privacy";
-const IMPRINT_URL = "https://example.com/impressum";
+const PRIVACY_URL = "https://infinitymade.de/halal-check-datenschutz.html";
+const IMPRINT_URL = "https://infinitymade.de/impressum.html";
 
 export default function AboutScreen() {
   const { t } = useSettings();
