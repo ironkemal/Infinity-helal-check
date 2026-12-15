@@ -15,6 +15,7 @@ export const OFF_FIELDS = [
   "additives_tags",
   "labels_tags",
   "ingredients_analysis_tags",
+  "ingredients_tags",
   "image_front_url",
   "last_modified_t",
 ].join(",");
@@ -31,6 +32,11 @@ export interface MappedOff {
   additivesTags: string[];
   labelsTags: string[];
   analysisTags: string[];
+  /**
+   * OFF ingredients_tags; yalnız içerik metni desenlerimizin kapsamadığı bir dildeyse
+   * (fr, nl ya da başka) dolu, aksi halde boş. Motor "en:" etiketlerini ek olarak tarar.
+   */
+  ingredientTags: string[];
   /** unix saniye */
   lastModified: number | null;
 }
@@ -44,6 +50,14 @@ export class OffError extends Error {
 
 function str(v: unknown): string | null {
   return typeof v === "string" && v.trim() !== "" ? v.trim() : null;
+}
+
+/** Gerçek bir içerik listesine benziyor mu? (OFF'ta "实验-Ingredients-EN" gibi deneme/çöp girdiler var.) */
+export function plausibleIngredients(t: string | null): t is string {
+  if (!t) return false;
+  if (/[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(t)) return false;
+  if (/^\s*ingredients?[\s\-_:]*(?:[a-z]{2})?\s*$/i.test(t)) return false;
+  return /\p{L}{3,}/u.test(t);
 }
 
 function strArr(v: unknown): string[] {
@@ -64,21 +78,25 @@ export function mapOffProduct(json: unknown): MappedOff | null {
 
   let ingredientsText: string | null = null;
   let ingredientsLang: string | null = null;
-  for (const lang of ["de", "tr", "fr", "nl", "en"]) {
+  // Kural desenleri DE/TR/EN; FR/NL ancak bunlar yoksa kullanılır.
+  for (const lang of ["de", "tr", "en", "fr", "nl"]) {
     const t = str(o[`ingredients_text_${lang}`]);
-    if (t) {
+    if (plausibleIngredients(t)) {
       ingredientsText = t;
       ingredientsLang = lang;
       break;
     }
   }
-  if (!ingredientsText) ingredientsText = str(o.ingredients_text);
+  if (!ingredientsText) {
+    const g = str(o.ingredients_text);
+    if (plausibleIngredients(g)) ingredientsText = g;
+  }
 
   const ingredientsTexts: { lang: string; text: string }[] = [];
   const seen = new Set<string>();
   for (const lang of ["de", "tr", "en", "fr", "nl"]) {
     const t = str(o[`ingredients_text_${lang}`]);
-    if (t && !seen.has(t)) {
+    if (plausibleIngredients(t) && !seen.has(t)) {
       seen.add(t);
       ingredientsTexts.push({ lang, text: t });
     }
@@ -100,6 +118,8 @@ export function mapOffProduct(json: unknown): MappedOff | null {
     additivesTags: strArr(o.additives_tags),
     labelsTags: strArr(o.labels_tags),
     analysisTags: strArr(o.ingredients_analysis_tags),
+    ingredientTags:
+      ingredientsText && !["de", "tr", "en"].includes(ingredientsLang ?? "") ? strArr(o.ingredients_tags) : [],
     lastModified: typeof o.last_modified_t === "number" ? o.last_modified_t : null,
   };
 }

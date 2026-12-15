@@ -3,7 +3,7 @@ import type { ExpoConfig } from "expo/config";
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL ?? "https://helal-check-api.ironkemal30.workers.dev";
 
 const config: ExpoConfig = {
-  name: "Helal Check",
+  name: "Halal Check",
   slug: "infinity-helal-check",
   version: "0.1.0",
   scheme: "helalcheck",
@@ -13,7 +13,8 @@ const config: ExpoConfig = {
   android: {
     package: "com.infinitymade.helalcheck",
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#1E9E4F" },
-    versionCode: 1,
+    // CI çalıştırma numarası (Play her yüklemede daha büyük sayı ister); yerelde 1.
+    versionCode: Number(process.env.ANDROID_VERSION_CODE ?? 1),
     permissions: ["CAMERA"],
     blockedPermissions: ["RECORD_AUDIO"],
   },

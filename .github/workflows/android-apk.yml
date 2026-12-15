@@ -26,10 +26,12 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       EXPO_PUBLIC_API_URL: https://helal-check-api.ironkemal30.workers.dev
       EXPO_NO_TELEMETRY: "1"
+      # Play her yüklemede daha büyük versionCode ister: çalıştırma numarası kullanılır.
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -71,7 +73,7 @@ jobs:
           if [ ! -f "$DIR/helal.jks" ]; then
             openssl rand -hex 24 > "$DIR/pass"
             keytool -genkeypair -keystore "$DIR/helal.jks" -alias helal -keyalg RSA -keysize 2048 -validity 20000 \
-              -storepass "$(cat "$DIR/pass")" -keypass "$(cat "$DIR/pass")" -dname "CN=InfinityMade Helal Check"
+              -storepass "$(cat "$DIR/pass")" -keypass "$(cat "$DIR/pass")" -dname "CN=InfinityMade Halal Check"
             GENERATED=true
           fi
           PASS="$(cat "$DIR/pass")"; echo "::add-mask::$PASS"
@@ -106,6 +108,31 @@ jobs:
           mv signed.apk "$OUT"
           $BT/apksigner verify --print-certs "$OUT" | grep -E "certificate DN|SHA-256"
 
+      # Play Store için AAB: tüm mimariler. Yalnız gerçek yükleme anahtarı (HELAL_KEYSTORE_B64 secret'ı)
+      # varsa imzalanır; yoksa AAB yine üretilir ama Play'e YÜKLENEMEZ (uyarı basılır).
+      - name: AAB derle (Play Store)
+        working-directory: apps/mobile/android
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: AAB'yi yükleme anahtarıyla imzala
+        working-directory: apps/mobile/android/app
+        run: |
+          AAB=build/outputs/bundle/release/app-release.aab
+          if [ "${{ steps.signing.outputs.generated }}" = "false" ] && [ -f "$HOME/.helal-signing/secret.p12" ]; then
+            # Expo şablonu release'i debug anahtarıyla imzalar: tek imza kalsın diye önce onu sil.
+            zip -q -d "$AAB" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' || true
+            jarsigner -keystore "$HELAL_KS" -storetype PKCS12 -storepass:env HELAL_KS_PASS -keypass:env HELAL_KS_PASS               -sigalg SHA256withRSA -digestalg SHA-256 "$AAB" "$HELAL_KS_ALIAS"
+            jarsigner -verify -verbose -certs "$AAB" | grep -m1 -E "X.509|Owner" || true
+          else
+            echo "::warning::AAB yükleme anahtarıyla imzalı DEĞİL (HELAL_KEYSTORE_B64 secret'ı yok) - Play'e yüklenmez."
+          fi
+          cp "$AAB" "$GITHUB_WORKSPACE/halal-check-${{ github.run_number }}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: halal-check-aab
+          path: halal-check-${{ github.run_number }}.aab
+
       - name: APK'yı adlandır
         run: |
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk \
@@ -115,7 +142,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "apk-${{ github.run_number }}" "helal-check-${{ github.run_number }}.apk" \
+          gh release create "apk-${{ github.run_number }}" "helal-check-${{ github.run_number }}.apk" "halal-check-${{ github.run_number }}.aab" \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
             --prerelease \

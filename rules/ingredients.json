@@ -471,7 +471,8 @@
       "patterns": [
         "*wein",
         "sarap",
-        "=wine"
+        "=wine",
+        "=vin"
       ],
       "reason": {
         "tr": "Alkollü içki",
@@ -491,9 +492,11 @@
       "category": "alkol",
       "status": "haram",
       "patterns": [
-        "*bier",
         "=bira",
-        "=beer"
+        "=beer",
+        "*bier=",
+        "=biere",
+        "*biers="
       ],
       "reason": {
         "tr": "Alkollü içki",
@@ -534,7 +537,8 @@
       "status": "haram",
       "patterns": [
         "=rum",
-        "=rom"
+        "=rom",
+        "=rhum"
       ],
       "reason": {
         "tr": "Alkollü içki",
@@ -590,7 +594,9 @@
         "alkohol",
         "alcohol",
         "alkol",
-        "weingeist"
+        "weingeist",
+        "=alcool",
+        "alcool ethylique"
       ],
       "reason": {
         "tr": "İçerik olarak alkol",
@@ -694,7 +700,18 @@
         "balsamico",
         "balsamessig",
         "aceto balsamico",
-        "balsamik sirke"
+        "balsamik sirke",
+        "*weingeistessig",
+        "*alkoholessig",
+        "spirit vinegar",
+        "spirits vinegar",
+        "alcohol vinegar",
+        "distilled vinegar",
+        "vinaigre d alcool",
+        "vinaigre de vin",
+        "alkol sirke",
+        "vinaigre d'alcool",
+        "vinaigre d’alcool"
       ],
       "reason": {
         "tr": "Şarabın sirkeye dönüşmesi (istihale): Hanefiler caiz sayar; diğer mezheplerde şarap kasıtlı sirkeye çevrildiyse görüş ayrılığı var; bu yüzden Hanefi dışında şüpheli",
@@ -975,10 +992,19 @@
       ],
       "patterns": [
         "*fleisch",
-        "=et",
-        "=wild",
         "=meat",
-        "*wurst"
+        "*wurst",
+        "=eti",
+        "et ozu",
+        "et ozutu",
+        "kirmizi et",
+        "beyaz et",
+        "et urun",
+        "islenmis et",
+        "*wildfleisch",
+        "=wildragout",
+        "=viande",
+        "=viandes"
       ],
       "reason": {
         "tr": "Sertifikasız etin kesim şekli belirsiz",
@@ -1157,7 +1183,8 @@
         "*molke",
         "peynir alti suyu",
         "=whey",
-        "whey protein"
+        "whey protein",
+        "*lactoserum"
       ],
       "reason": {
         "tr": "Peynir mayası (rennet) hayvansal kaynaklı olabilir; kaynak belirtilmediği için varsayılan olarak şüpheli",
@@ -1220,7 +1247,9 @@
         "kasar",
         "*grana padano",
         "*pecorino",
-        "*raclette"
+        "*raclette",
+        "=fromage",
+        "=fromages"
       ],
       "reason": {
         "tr": "Peynir mayası (rennet) hayvansal kaynaklı olabilir; kaynak belirtilmediği için varsayılan olarak şüpheli",
@@ -1718,12 +1747,13 @@
         "*blutserum",
         "=blood",
         "kan plazma",
-        "=kan",
         "kan proteini",
         "=blood",
         "*blutwurst",
         "kan plazmasi",
-        "*blutprodukt"
+        "*blutprodukt",
+        "kan urun",
+        "=kan tozu"
       ],
       "reason": {
         "tr": "Akıtılmış kan haramdır",
@@ -2944,6 +2974,79 @@
       },
       "sources": [
         "Genel fıkıh bilgisi (bu oturumda kaynak doğrulanamadı; docs/KAYNAKLAR-HELAL.md)"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-turkey-ulke",
+      "name": {
+        "tr": "Türkiye (ülke adı)",
+        "de": "Türkei (Ländername)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "made in turkey",
+        "product of turkey",
+        "produced in turkey",
+        "manufactured in turkey",
+        "origin turkey",
+        "country of origin turkey",
+        "uretim yeri turkey",
+        "turkey/turkiye",
+        "turkiye/turkey",
+        "turkey gida",
+        "turkey a s",
+        "turkey ltd",
+        "turkey san",
+        "turkey tic"
+      ],
+      "reason": {
+        "tr": "Ülke adı, hindi eti değil",
+        "de": "Ländername, kein Truthahn"
+      },
+      "sources": [
+        "Genel bilgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "istisna-yag-alkolu",
+      "name": {
+        "tr": "Yağ alkolleri (kozmetik)",
+        "de": "Fettalkohole (Kosmetik)"
+      },
+      "category": "istisna",
+      "status": "temiz",
+      "patterns": [
+        "cetyl alcohol",
+        "cetearyl alcohol",
+        "stearyl alcohol",
+        "lanolin alcohol",
+        "benzyl alcohol",
+        "cinnamyl alcohol",
+        "behenyl alcohol",
+        "myristyl alcohol",
+        "oleyl alcohol",
+        "lauryl alcohol",
+        "*cetylalkohol",
+        "*cetearylalkohol",
+        "*stearylalkohol",
+        "*benzylalkohol",
+        "setil alkol",
+        "setearil alkol",
+        "stearil alkol",
+        "benzil alkol",
+        "alcool cetylique",
+        "alcool benzylique"
+      ],
+      "reason": {
+        "tr": "Yağ alkolü / aromatik alkol: etanol (içki alkolü) değildir",
+        "de": "Fett-/aromatischer Alkohol: kein Ethanol (Trinkalkohol)"
+      },
+      "sources": [
+        "CosIng (EU kozmetik içerik veritabanı)",
+        "Genel kimya bilgisi"
       ],
       "reviewed": false
     }

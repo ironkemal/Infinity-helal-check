@@ -24,6 +24,18 @@ describe("pattern modes", () => {
     expect(ids(run("Rumpsteak"))).toEqual([]);
     expect(ids(run("Rum"))).toEqual(["wein"]);
   });
+  it("infix + end-anchored mode (*x=)", () => {
+    const rs: RuleSet = { version: "t", rules: [rule({ id: "bier", status: "haram", patterns: ["*bier="] })] };
+    const f = (t: string) => analyze({ ingredientsText: t }, rs).findings.map((x) => x.ruleId);
+    expect(f("Weizenbier")).toEqual(["bier"]);
+    expect(f("Bier, Hopfen")).toEqual(["bier"]);
+    expect(f("una vez abierto")).toEqual([]);
+  });
+  it("negation in the same item clears the finding", () => {
+    expect(run("Zucker. Ohne Schwein.").findings[0]!.status).toBe("temiz");
+    expect(run("Ürünlerimizde domuz yağı yoktur").status).toBe("temiz_gorunuyor");
+    expect(run("Zucker, Schweinegelatine, ohne Farbstoffe").status).toBe("haram");
+  });
   it("multi-word patterns tolerate whitespace and hyphen runs", () => {
     expect(ids(run("Mono-  und   Diglyceride von Speisefettsäuren"))).toEqual(["e471"]);
     expect(ids(run("Mono- und Diglyceride"))).toEqual(["e471"]);
@@ -224,7 +236,7 @@ describe("byMadhab", () => {
     expect(run("Schweinefett").findings[0]!.byMadhab).toBeUndefined();
     expect(run("Jelatin, schwein").findings.every((f) => f.byMadhab === undefined)).toBe(true);
   });
-  it("engine version", () => expect(ENGINE_VERSION).toBe("0.3.0"));
+  it("engine version", () => expect(ENGINE_VERSION).toBe("0.4.0"));
 });
 
 describe("vegetarian label and microbial rennet", () => {
@@ -243,5 +255,5 @@ describe("vegetarian label and microbial rennet", () => {
     const k = run("Karmin", {}, { declaredLabels: ["vegetarian"] });
     expect(k.findings[0]!.status).toBe("haram");
   });
-  it("engine version", () => expect(ENGINE_VERSION).toBe("0.3.0"));
+  it("engine version", () => expect(ENGINE_VERSION).toBe("0.4.0"));
 });

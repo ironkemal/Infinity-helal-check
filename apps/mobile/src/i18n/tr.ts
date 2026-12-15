@@ -1,5 +1,5 @@
 export const tr = {
-  "app.name": "Helal Check",
+  "app.name": "Halal Check",
 
   "tabs.scan": "Tara",
   "tabs.history": "Geçmiş",

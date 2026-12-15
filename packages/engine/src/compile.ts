@@ -37,6 +37,9 @@ export function compilePattern(pattern: string): RegExp | null {
   let mode: "prefix" | "infix" | "whole" = "prefix";
   if (p.startsWith("*")) { mode = "infix"; p = p.slice(1); }
   else if (p.startsWith("=")) { mode = "whole"; p = p.slice(1); }
+  // "*bier=" -> kelime içinde olabilir ama kelimenin SONUNDA bitmeli (Weizenbier evet, abierto hayır).
+  let endAnchored = mode === "whole";
+  if (p.endsWith("=")) { endAnchored = true; p = p.slice(0, -1); }
   p = fold(p).trim();
   if (!p) return null;
   const body = p
@@ -44,7 +47,7 @@ export function compilePattern(pattern: string): RegExp | null {
     .map((w) => w.split("-").map(escapeRe).join("[\\s\\-]*"))
     .join("[\\s\\-]+");
   const pre = mode === "infix" ? "" : `(?<![${WORD}])`;
-  const post = mode === "whole" ? `(?![${WORD}])` : "";
+  const post = endAnchored ? `(?![${WORD}])` : "";
   return new RegExp(pre + body + post, "gu");
 }
 

@@ -46,7 +46,7 @@ export type ProductResult =
   | { found: false; body: NotFoundResponse };
 
 const OFF_ATTRIBUTION = "Open Food Facts (ODbL)";
-const COMMUNITY_ATTRIBUTION = "Infinity Helal Check topluluğu";
+const COMMUNITY_ATTRIBUTION = "Halal Check topluluğu";
 
 /** OFF verisini önbellekten ya da ağdan getirir. Önbellek ömrü dolmuşsa yeniler. */
 async function loadOff(
@@ -117,6 +117,8 @@ export async function getProduct(
   const additivesTags = off?.additivesTags ?? [];
   const labelsTags = off?.labelsTags ?? [];
   const analysisTags = off?.analysisTags ?? [];
+  // OFF içerik etiketleri yalnız metin OFF'tan geldiyse ve desteklenmeyen dildeyse
+  const ingredientTags = !rowHasText && !prov ? (off?.ingredientTags ?? []) : [];
 
   if (!row && !off && !prov) {
     const verdict = deps.analyze({}, settings);
@@ -127,7 +129,7 @@ export async function getProduct(
   }
 
   const verdict = deps.analyze(
-    { ingredientsText, additivesTags, labelsTags, analysisTags, productName: row?.name ?? off?.name ?? prov?.name ?? null },
+    { ingredientsText, additivesTags, labelsTags, analysisTags, ingredientTags, productName: row?.name ?? off?.name ?? prov?.name ?? null },
     settings,
   );
 

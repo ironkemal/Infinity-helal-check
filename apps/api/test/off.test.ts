@@ -19,21 +19,30 @@ const full = {
 };
 
 describe("mapOffProduct", () => {
-  it("dil onceligi de > tr > fr > nl > en > genel", () => {
-    expect(mapOffProduct(full)).toMatchObject({ ingredientsText: "francais", ingredientsLang: "fr", name: "Turkce", brand: "Haribo" });
-    const withDe = { ...full, product: { ...full.product, ingredients_text_de: "deutsch", ingredients_text_tr: "tr", product_name_de: "Name" } };
+  it("dil onceligi de > tr > en > fr > nl > genel", () => {
+    expect(mapOffProduct(full)).toMatchObject({ ingredientsText: "english", ingredientsLang: "en", name: "Turkce", brand: "Haribo" });
+    const withDe = { ...full, product: { ...full.product, ingredients_text_de: "deutsch", ingredients_text_tr: "seker", product_name_de: "Name" } };
     expect(mapOffProduct(withDe)).toMatchObject({ ingredientsText: "deutsch", ingredientsLang: "de", name: "Name" });
-    const tr = { ...full, product: { ...full.product, ingredients_text_tr: "tr" } };
+    const tr = { ...full, product: { ...full.product, ingredients_text_tr: "seker" } };
     expect(mapOffProduct(tr)).toMatchObject({ ingredientsLang: "tr" });
-    const en = { ...full, product: { ...full.product, ingredients_text_fr: undefined } };
-    expect(mapOffProduct(en)).toMatchObject({ ingredientsLang: "en" });
-    const generic = { status: 1, product: { ingredients_text: "x", ingredients_text_de: "  " } };
-    expect(mapOffProduct(generic)).toMatchObject({ ingredientsText: "x", ingredientsLang: null });
+    const fr = { ...full, product: { ...full.product, ingredients_text_en: undefined } };
+    expect(mapOffProduct(fr)).toMatchObject({ ingredientsText: "francais", ingredientsLang: "fr" });
+    const generic = { status: 1, product: { ingredients_text: "Zucker", ingredients_text_de: "  " } };
+    expect(mapOffProduct(generic)).toMatchObject({ ingredientsText: "Zucker", ingredientsLang: null });
+    const junk = { status: 1, product: { ingredients_text_en: "实验-Ingredients-EN", ingredients_text_fr: "sucre, sel" } };
+    expect(mapOffProduct(junk)).toMatchObject({ ingredientsText: "sucre, sel", ingredientsLang: "fr" });
+  });
+  it("icerik etiketleri yalniz desteklenmeyen dilde tasinir", () => {
+    const tags = ["en:whey", "en:alcohol"];
+    const fr = { status: 1, product: { ingredients_text_fr: "lactoserum", ingredients_tags: tags } };
+    expect(mapOffProduct(fr)!.ingredientTags).toEqual(tags);
+    const de = { status: 1, product: { ingredients_text_de: "Molke", ingredients_tags: tags } };
+    expect(mapOffProduct(de)!.ingredientTags).toEqual([]);
   });
   it("tum dillerdeki icindekileri toplar ve tekrarlari eler", () => {
-    const j = { status: 1, product: { product_name_de: "N", product_name_tr: "T", ingredients_text_de: "a", ingredients_text_tr: "b", ingredients_text_en: "a", ingredients_text_fr: " " } };
+    const j = { status: 1, product: { product_name_de: "N", product_name_tr: "T", ingredients_text_de: "Zucker", ingredients_text_tr: "seker", ingredients_text_en: "Zucker", ingredients_text_fr: " " } };
     const m = mapOffProduct(j)!;
-    expect(m.ingredientsTexts).toEqual([{ lang: "de", text: "a" }, { lang: "tr", text: "b" }]);
+    expect(m.ingredientsTexts).toEqual([{ lang: "de", text: "Zucker" }, { lang: "tr", text: "seker" }]);
     expect(m.names).toEqual([{ lang: "de", text: "N" }, { lang: "tr", text: "T" }]);
   });
   it("etiketleri ve tarihi tasir", () => {

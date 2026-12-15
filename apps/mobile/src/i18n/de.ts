@@ -1,7 +1,7 @@
 import type { TranslationKey } from "./tr";
 
 export const de: Record<TranslationKey, string> = {
-  "app.name": "Helal Check",
+  "app.name": "Halal Check",
 
   "tabs.scan": "Scannen",
   "tabs.history": "Verlauf",

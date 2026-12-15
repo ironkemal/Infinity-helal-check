@@ -1,0 +1,138 @@
+[
+  {
+    "id": "off-heinz-beanz-branntweinessig",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 5000157024671 (Heinz Beanz). Weingeistessig = sirke, alkol değil (eskiden haram çıkıyordu).",
+    "input": {
+      "ingredientsText": "Weiße Bohnen (50%), Tomaten (36%), Wasser, Zucker, Branntweinessig*, modifizierte Stärke, Speisesalz, Gewürzextrakte, Kräuterextrakte. *Österreich: Weingeistessig."
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["alkohol-allgemein"] }
+  },
+  {
+    "id": "off-maille-senf-weingeistessig",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 3036810201280 (Maille Senf). Weingeistessig sirkedir.",
+    "input": {
+      "ingredientsText": "Wasser, SENFKÖRNER (26%), Branntweinessig (AT: Weingeistessig), Speisesalz, Säuerungsmittel: Citronensäure, Konservierungsstoff: KALIUMMETABISULFIT"
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["alkohol-allgemein"] }
+  },
+  {
+    "id": "off-heinz-ketcap-domuz-yoktur",
+    "lang": "tr",
+    "synthetic": false,
+    "note": "Open Food Facts 8696362804718 (Heinz ketçap TR). 'Domuz yağı ... yoktur' olumsuzlama; 'KHC Turkey' firma adı, hindi değil.",
+    "input": {
+      "ingredientsText": "İçindekiler: Domates püresi, sirke, şeker, tuz, baharat ve bitki özütleri (kereviz içerir), baharat. ÜRÜNLERİMİZDE DOMUZ YAĞI VE KATKILARI YOKTUR. Üretici Firma: KHC Turkey Gıda Sanayi A.Ş."
+    },
+    "expected": {
+      "status": "temiz_gorunuyor",
+      "mustInclude": [{ "ruleId": "domuz-schwein", "status": "temiz" }],
+      "mustNotInclude": ["fleisch-gefluegel"]
+    }
+  },
+  {
+    "id": "off-rummo-cok-dilli-kan",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 8008343200660 (Rummo Penne). Danca 'kan' (=können) Türkçe 'kan' (blut) sanılıyordu.",
+    "input": {
+      "ingredientsText": "Semola de trigo duro. Puede contener rastros de soja. / Griesmeel van harde tarwe. Kan sporen soja bevatten. / Durumhvede. Den kan indeholde spormængder af soja."
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["blut"] }
+  },
+  {
+    "id": "off-fistik-ezmesi-abierto",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 4056489424918. İspanyolca 'abierto' içindeki 'bier' bira sanılıyordu.",
+    "input": {
+      "ingredientsText": "Ingredientes: 95% cacahuetes tostados, 1,7% aceite de cacahuete, azúcar de caña, sal. Conservar en un lugar seco y protegido del calor, incluso una vez abierto."
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["alkohol-bier"] }
+  },
+  {
+    "id": "off-bjorg-fransizca-et",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 3229820100234 (Bjorg). Fransızca 'et' (=ve) Türkçe 'et' sanılıyordu.",
+    "input": {
+      "ingredientsText": "Farine de blé 41%, Chocolat noir 22% (pâte de cacao, sucre de canne, beurre de cacao), Sucre de canne roux non raffiné, Huile de tournesol oléique, Lait écrémé en poudre, Sel de mer, carbonates d'ammonium et de sodium"
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["fleisch-allgemein"] }
+  },
+  {
+    "id": "off-prince-fransizca-lactoserum",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 7622210449283 (LU Prince). Fransızca 'lactosérum' (Molke) kaçıyordu.",
+    "input": {
+      "ingredientsText": "Farine de blé, sucre, huiles végétales (palme, colza), cacao maigre en poudre 4,5 %, sirop de glucose, émulsifiant (lécithines de soja), sel, lait écrémé en poudre, perméat de lactosérum (de lait)."
+    },
+    "settings": { "strict": true },
+    "expected": { "status": "supheli", "mustInclude": [{ "ruleId": "molke", "status": "supheli" }] }
+  },
+  {
+    "id": "off-etiket-yedegi-italyanca",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek: desteklenmeyen dilde metin, OFF en: içerik etiketleri yedek olarak taranır.",
+    "input": {
+      "ingredientsText": "farina di frumento, siero di latte in polvere, sale",
+      "ingredientTags": ["en:wheat-flour", "en:whey-powder", "en:whey", "en:salt"]
+    },
+    "settings": { "strict": true },
+    "expected": { "status": "supheli", "mustInclude": [{ "ruleId": "molke", "status": "supheli" }] }
+  },
+  {
+    "id": "off-etiket-ebeveyn-alcohol",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek: OFF 'en:alcohol-vinegar' yanında ebeveyn 'en:alcohol' etiketini de verir; bu alkol sayılmaz.",
+    "input": {
+      "ingredientsText": "pomodori, aceto di alcol, zucchero",
+      "ingredientTags": ["en:tomato", "en:alcohol-vinegar", "en:alcohol", "en:vinegar", "en:sugar"]
+    },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["alkohol-allgemein"] }
+  },
+  {
+    "id": "de-frei-von-schwein",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek: 'frei von Schweinefleisch' olumsuzlaması.",
+    "input": { "ingredientsText": "Zucker, Glukosesirup, Maisstärke. Frei von Schweinefleisch." },
+    "expected": { "status": "temiz_gorunuyor", "mustInclude": [{ "ruleId": "domuz-schwein", "status": "temiz" }] }
+  },
+  {
+    "id": "de-ohne-baska-ogede-olumsuzlama-yok",
+    "lang": "de",
+    "synthetic": true,
+    "note": "Sentetik örnek: başka öğedeki 'ohne' domuzu temizlememeli.",
+    "input": { "ingredientsText": "Zucker, Gelatine (Schwein), ohne Konservierungsstoffe" },
+    "expected": { "status": "haram" }
+  },
+  {
+    "id": "kozmetik-cetearyl-alcohol",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 40058153 (Nivea Creme). Yağ alkolleri etanol değildir.",
+    "input": { "ingredientsText": "Aqua, Paraffinum Liquidum, Cera Microcristallina, Lanolin Alcohol, Paraffin, Panthenol, Decyl Oleate, Octyldodecanol, Citric Acid, Cetearyl Alcohol" },
+    "expected": { "status": "temiz_gorunuyor", "mustNotInclude": ["alkohol-allgemein"] }
+  },
+  {
+    "id": "fr-vinaigrette-alcool",
+    "lang": "de",
+    "synthetic": false,
+    "note": "Open Food Facts 8711200584383 (Maille vinaigrette). 'vinaigre d'alcool' sirke; ayrıca açıkça 'alcool' var.",
+    "input": {
+      "ingredientsText": "Huile de colza 29%, vinaigre de vin rouge, sauce soja 17% (eau, graines de SOJA, BLÉ, sel, vinaigre d'alcool, alcool, sucre), eau, vinaigre de vin blanc"
+    },
+    "expected": {
+      "status": "haram",
+      "mustInclude": [{ "ruleId": "alkohol-allgemein", "status": "haram" }],
+      "mustNotInclude": ["alkohol-wein"]
+    }
+  }
+]

@@ -29,6 +29,7 @@ export type Category =
  *  "gelatine"  -> kelime başında başlar, sonu serbest (Türkçe ekler, Almanca çekimler)
  *  "*gelatine" -> kelimenin içinde de olabilir (Almanca bileşik: Rindergelatine)
  *  "=rum"      -> yalnız tam kelime
+ *  "*bier="    -> kelimenin içinde olabilir ama kelime sonunda biter (Weizenbier; abierto değil)
  * Desen birden çok kelime içerebilir ("seker alkol").
  */
 export type Pattern = string;
@@ -90,6 +91,11 @@ export interface AnalyzeInput {
   productName?: string | null;
   /** Ambalaj beyanı (OCR için kullanıcı seçimi). */
   declaredLabels?: ("vegetarian" | "vegan")[];
+  /**
+   * OFF ingredients_tags (ör. ["en:whey", "fr:xyz"]). Yalnız metin desenlerimizin kapsamadığı
+   * bir dildeyse (fr, nl, it...) verilir: "en:" etiketleri İngilizce desenlerle ek olarak taranır.
+   */
+  ingredientTags?: string[];
 }
 
 export interface Finding {

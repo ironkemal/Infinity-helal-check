@@ -14,7 +14,7 @@ import type {
   Verdict,
 } from "./types";
 
-export const ENGINE_VERSION = "0.3.0";
+export const ENGINE_VERSION = "0.4.0";
 
 const MADHABS: Madhab[] = ["hanefi", "safii", "maliki", "hanbeli"];
 const RANK: Record<RuleStatus, number> = { haram: 0, supheli: 1, bilgi: 2, temiz: 3 };
@@ -25,6 +25,10 @@ interface RawMatch {
   end: number;
   code?: string;
   tag?: string;
+  /** OFF içerik etiketinden gelen eşleşmede override bağlamı ve etiket metnindeki konum. */
+  ctxText?: string;
+  tStart?: number;
+  tEnd?: number;
 }
 
 const VEG_LABEL_TAGS = new Set([
@@ -41,6 +45,43 @@ const MICROBIAL_RENNET_RE =
 const ANIMAL_RENNET_RE = /tierische[sn]?\s+lab|kalberlab|animal\s+rennet|hayvansal\s+(?:peynir\s+)?maya/u;
 
 const HALAL_RE = /(?<![\p{L}\p{N}])(?:halal|helal)(?![\p{L}\p{N}])/u;
+/** OFF etiket varyantları: en:halal, fr:halal, en:halal-certified, de:halal-zertifiziert, tr:helal... */
+const HALAL_TAG_RE = /^[a-z]{2}:(?:halal|helal)(?:-|$)/;
+
+/**
+ * Olumsuzlama: "domuz yağı ... yoktur", "ohne Schweinefleisch", "kein Alkohol", "frei von Gelatine".
+ * Yalnız aynı içerik öğesinde (virgül/nokta arası) ve eşleşmeye yakınsa sayılır.
+ */
+const NEG_BEFORE_RE =
+  /(?:^|[^\p{L}])(?:ohne|kein\p{L}*|frei\s+von|free\s+from|without|contains\s+no|sans|icermeyen|kullanilmayan)\s+(?:[\p{L}\-]+\s+){0,2}[\p{L}\-]*$/u;
+const NEG_AFTER_RE =
+  /^[\p{L}\s\-]{0,40}?(?<![\p{L}])(?:yoktur|yok|icermez|icermemektedir|bulunmaz|bulunmamaktadir|kullanilmamistir|kullanilmaz|frei|free)(?![\p{L}])/u;
+
+function isNegated(folded: string, start: number, end: number): boolean {
+  const [a, b] = itemContext(folded, start, end);
+  return NEG_BEFORE_RE.test(folded.slice(Math.max(a, start - 40), start)) ||
+    NEG_AFTER_RE.test(folded.slice(end, b));
+}
+
+/** OFF "en:" içerik etiketlerinden aranabilir metin ("en:whey-permeate" -> "whey permeate"). */
+function tagsToText(tags: string[]): { text: string; items: { start: number; end: number; tag: string }[] } {
+  let text = "";
+  const items: { start: number; end: number; tag: string }[] = [];
+  // OFF taksonomi ebeveynlerini de listeler ("en:alcohol-vinegar" yanında "en:alcohol").
+  // Daha özel bir etiketin parçası olan etiket atlanır.
+  const en = tags.filter((t) => t.startsWith("en:")).map((t) => t.slice(3));
+  for (const t of tags) {
+    if (!t.startsWith("en:")) continue;
+    const id = t.slice(3);
+    if (en.some((o) => o !== id && `-${o}-`.includes(`-${id}-`))) continue;
+    const w = t.slice(3).replace(/-/g, " ").trim();
+    if (!w) continue;
+    if (text) text += ", ";
+    items.push({ start: text.length, end: text.length + w.length, tag: t });
+    text += w;
+  }
+  return { text, items };
+}
 
 export function analyze(
   input: AnalyzeInput,
@@ -58,7 +99,7 @@ export function analyze(
 
   // Sertifika sinyali
   let certificate: Verdict["certificate"] = { signal: "yok" };
-  const halalTag = (input.labelsTags ?? []).find((t) => t.toLowerCase() === "en:halal");
+  const halalTag = (input.labelsTags ?? []).find((t) => HALAL_TAG_RE.test(t.toLowerCase()));
   if (halalTag) certificate = { signal: "etiket", detail: halalTag };
   else if (hasText) {
     const m = HALAL_RE.exec(folded);
@@ -99,6 +140,36 @@ export function analyze(
     }
   }
 
+  // 2b. Desteklenmeyen dildeki metin için OFF "en:" içerik etiketleri (konum yok; metinde
+  // aynı kural zaten eşleştiyse eklenmez).
+  if (input.ingredientTags?.length) {
+    const { text: tagText, items } = tagsToText(input.ingredientTags);
+    const tf = fold(tagText);
+    const tagMatches: RawMatch[] = [];
+    // Tüm kurallar taranır (metinde eşleşmiş olanlar da kalkan olabilsin: "wine vinegar" > "wine"),
+    // ama yalnız metinde eşleşmemiş kurallar sonuca eklenir.
+    const inText = new Set(matches.map((m) => m.cr));
+    for (const cr of compiled.rules) {
+      for (const re of cr.regexes) {
+        re.lastIndex = 0;
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(tf)) !== null) {
+          if (m[0].length === 0) { re.lastIndex++; continue; }
+          const it = items.find((i) => m!.index >= i.start && m!.index < i.end);
+          if (it) tagMatches.push({ cr, start: -1, end: -1, tag: it.tag, ctxText: tf.slice(it.start, it.end), tStart: m.index, tEnd: m.index + m[0].length });
+        }
+      }
+    }
+    // Etiket metninde de en uzun eşleşme kuralı (whey permeate > whey; istisnalar kalkan olur)
+    for (const m of tagMatches) {
+      const len = m.tEnd! - m.tStart!;
+      const shadowed = tagMatches.some(
+        (o) => o.cr !== m.cr && o.tStart! <= m.tStart! && o.tEnd! >= m.tEnd! && o.tEnd! - o.tStart! > len,
+      );
+      if (!shadowed && !inText.has(m.cr)) matches.push(m);
+    }
+  }
+
   // 3. En uzun eşleşme
   const spanned = matches.filter((m) => m.start >= 0);
   const survivors = matches.filter((m) => {
@@ -127,8 +198,11 @@ export function analyze(
     const rule = m.cr.rule;
     if (rule.category === "istisna") continue;
     const ctx =
-      m.start >= 0 ? folded.slice(...itemContext(folded, m.start, m.end)) : "";
+      m.start >= 0 ? folded.slice(...itemContext(folded, m.start, m.end)) : (m.ctxText ?? "");
     const ov = m.cr.overrides.find((o) => o.terms.some((t) => ctx.includes(t)));
+    const negated =
+      m.start >= 0 && (rule.status === "haram" || rule.status === "supheli" || rule.strict_status === "supheli") &&
+      isNegated(folded, m.start, m.end);
 
     const evaluate = (mh: Madhab) => {
       let status: RuleStatus = rule.status;
@@ -136,6 +210,18 @@ export function analyze(
       let reason: Text = rule.reason;
       let note: Text | undefined;
       let explained = false;
+      if (negated) {
+        return {
+          status: "temiz" as RuleStatus,
+          category,
+          reason: {
+            tr: "Ambalajda bu maddenin bulunmadığı yazıyor (ör. \"... içermez\", \"ohne ...\")",
+            de: "Laut Verpackung nicht enthalten (z. B. \"ohne ...\", \"frei von ...\")",
+          },
+          note,
+          explained: true,
+        };
+      }
       if (ov) {
         status = ov.override.status;
         if (ov.override.category) category = ov.override.category;
