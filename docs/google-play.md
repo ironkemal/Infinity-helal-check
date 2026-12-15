@@ -4,15 +4,14 @@ Play Console'daki her soru için cevabımız ve bir satır gerekçe. Konsol **Al
 Şablon: `Desktop/claude/infinityfiles/docs/google-play.md`. Bir soru burada yoksa "Gerçekler"den türet, buraya tarihle ekle.
 Uygulama değişirse (yeni izin, hesap, reklam, fotoğraf gönderimi…) önce bu dosyayı ve gizlilik sayfasını güncelle.
 
-## Durum (15.12.2026)
-Play Console'da uygulama **oluşturuldu** (app ID `4972500466326339523`, `A/app-content/overview`). Tamamlanan formlar: Anzeigen (Nein),
-Anmeldedaten (Nein), Werbe-ID (Nein), Behörden (Nein), Finanz (keine), Gesundheit (keine), Händlerstatus (Ja), Zielgruppe (13+),
-Altersfreigaben (IARC → USK 12 / PEGI Elternaufsicht / ESRB Teen; "Betäubungsmittel" Ja çünkü alkol içerikleri geçiyor),
-Datensicherheit (§4'teki gibi kaydedildi). **Bekleyen:** Datenschutzerklärung (URL yok), Store-Eintrag, Kategorie/Kontakt, AAB.
-Gönderime engel eksikler:
-- [ ] Yükleme anahtarı + GitHub secret'ları (`HELAL_KEYSTORE_B64`, `HELAL_KEYSTORE_PASSWORD`, `HELAL_KEY_ALIAS`) — Kemal (§1)
+## Durum (15.12.2026, akşam)
+**İncelemeye GÖNDERİLDİ** (13 değişiklik, Produktion release 15 (0.1.0), 30 ülke: AB + TR + CH + GB). Google incelemesi genelde ≤7 gün; sonucu `Veröffentlichungen – Übersicht` ve e-posta ile gelir.
+Tüm App-Inhalte, Kategorie (Essen & Trinken), Kontakt, Store-Eintrag (en-US/de-DE/tr-TR), AAB (yükleme anahtarıyla imzalı) tamam.
+Mağaza görselleri `docs/store/` (üreten betik: `gen.py`; **ekran görüntüleri kod arayüzünden üretilmiş taslak — gerçek cihaz görüntüleriyle değiştirilmesi önerilir**; de-DE listesi şimdilik TR görüntüleri devralıyor).
+Beklerken kalanlar:
+- [x] Yükleme anahtarı + GitHub secret'ları (15.12.2026; anahtar `Documents\HalalCheck-imza`, şifre `sifre.txt` → KeePassXC'ye taşı)
 - [x] Gizlilik politikası yayında; Impressum zaten vardı (`/impressum.html`); `about.tsx` güncellendi
-- [ ] Mağaza görselleri: simge 512, öne çıkan 1024×500, telefon + 7" + 10" ekran görüntüleri
+- [x] Mağaza görselleri yüklendi (simge, öne çıkan, 5 telefon ekranı); 7"/10" tablet ekranları yok (zorunlu değil)
 - [ ] Kurallar fıkhi kontrolden geçmedi (`reviewed: false`) — uygulamada "fetva değildir" uyarısı var; yayından önce kontrol önerilir
 - [ ] İlk imzalı AAB'yi gerçek cihazda dene (kamera, OCR, sonuç ekranı)
 
@@ -151,3 +150,5 @@ Bu uygulama bir fetva değildir; ön eleme aracıdır. Kesin karar için helal s
 - 15.12.2026: §6'ya en/de/tr uzun açıklama metinleri eklendi.
 - 15.12.2026: uygulama Play Console'da oluşturuldu, 9 form dolduruldu (IARC'ta alkol 'Ja' → USK 12).
 - 15.12.2026: belge oluşturuldu. Uygulama adı "Helal Check" → **"Halal Check"**. CI'a imzalı AAB eklendi.
+- 15.12.2026 (akşam): Datensicherheit kaydedildi (Console'da fazladan 'Andere App-Leistungsdaten' işaretli — belgedeki 4 türe ek), Kategorie + Kontakt girildi, en-US Store-Eintrag metni taslak.
+- 15.12.2026 (gece): Store-Eintrag üç dilde dolduruldu, görseller yüklendi, 30 ülke seçildi, AAB 15 (0.1.0) yüklendi, 13 değişiklik incelemeye gönderildi.
