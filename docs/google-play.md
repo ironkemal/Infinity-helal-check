@@ -97,11 +97,57 @@ Uzun açıklamada geçmesi gereken: reklamsız, hesapsız, ücretsiz; Almanya/Av
 Maliki, Hanbeli); OCR ile içindekiler okuma; E-kod listesi; "Bu bir fetva değildir"; "Veri: Open Food Facts (ODbL)".
 Tr-TR açıklamada "helal" kelimesi, de-DE'de "halal", "E-Nummern", "Zutaten" geçmeli (arama).
 
+### Uzun açıklama — en-US (varsayılan)
+```
+Halal Check reads the ingredient list and E-numbers (E120, E441, E471 …) of a product when you scan its barcode, and shows haram or doubtful ingredients with the reason.
+
+• Barcode scanner for millions of products sold in Germany and Europe (data: Open Food Facts)
+• Checks E-numbers and ingredients: gelatine, carmine, alcohol, pork-derived additives and more
+• Product not found? Read the ingredient label with your camera – the analysis also works offline
+• School of thought setting (Hanafi, Shafi'i, Maliki, Hanbali) and a strict mode
+• German and Turkish interface
+• Free, no ads, no account, no location tracking
+
+This app is not a fatwa; it is a pre-check. For a binding decision, look for a halal certificate and ask a scholar.
+Product data: Open Food Facts (ODbL).
+```
+
+### Uzun açıklama — de-DE
+```
+Halal Check prüft beim Scannen des Barcodes die Zutatenliste und E-Nummern (E120, E441, E471 …) und zeigt haram oder zweifelhafte Zutaten mit Begründung an.
+
+• Barcode-Scanner für Millionen Produkte aus deutschen und europäischen Supermärkten (Daten: Open Food Facts)
+• Halal-Check von E-Nummern und Zutaten: Gelatine, Karmin, Alkohol, Schweinebestandteile und mehr
+• Produkt nicht gefunden? Zutatenliste mit der Kamera lesen – die Analyse funktioniert auch offline
+• Einstellung der Rechtsschule (Hanafi, Schafii, Maliki, Hanbali) und strenger Modus
+• Deutsch und Türkisch
+• Kostenlos, keine Werbung, kein Konto, kein Standort
+
+Diese App ist keine Fatwa, sondern eine Vorprüfung. Für eine verbindliche Entscheidung achten Sie auf Halal-Zertifikate und fragen Sie einen Gelehrten.
+Produktdaten: Open Food Facts (ODbL).
+```
+
+### Uzun açıklama — tr-TR
+```
+Halal Check, marketteki ürünün barkodunu okuttuğunuzda içindekiler listesini ve E-kodlarını (E120, E441, E471 …) inceler; haram ya da şüpheli maddeleri gerekçesiyle gösterir. Ürün helal mi, tek bakışta görün.
+
+• Almanya ve Avrupa marketlerindeki milyonlarca ürün için barkod tarama (veri: Open Food Facts)
+• E-kod ve içerik analizi: jelatin, karmin, alkol, domuz kaynaklı katkılar ve daha fazlası
+• Ürün kayıtlı değil mi? İçindekiler etiketini kamerayla okutun; analiz internetsiz de çalışır
+• Mezhep ayarı (Hanefi, Şafii, Maliki, Hanbeli) ve sıkı mod
+• Türkçe ve Almanca arayüz
+• Ücretsiz, reklamsız, hesap yok, konum toplanmaz
+
+Bu uygulama bir fetva değildir; ön eleme aracıdır. Kesin karar için helal sertifikasına bakın ve bir âlime danışın.
+Ürün verisi: Open Food Facts (ODbL).
+```
+
 ## 7. Yayın
 1. Länder/Regionen: önce AB + TR + CH + GB (sonra tüm ülkeler).
 2. Produktion → Neuen Release erstellen → AAB → Versionshinweise (en/de/tr) → Vorschau → Speichern.
 3. **Veröffentlichungen – Übersicht** → **zur Überprüfung senden** ⚠️ (geri çekilemez).
 
 ## Değişiklik günlüğü
+- 15.12.2026: §6'ya en/de/tr uzun açıklama metinleri eklendi.
 - 15.12.2026: uygulama Play Console'da oluşturuldu, 9 form dolduruldu (IARC'ta alkol 'Ja' → USK 12).
 - 15.12.2026: belge oluşturuldu. Uygulama adı "Helal Check" → **"Halal Check"**. CI'a imzalı AAB eklendi.
