@@ -152,3 +152,6 @@ Bu uygulama bir fetva değildir; ön eleme aracıdır. Kesin karar için helal s
 - 15.12.2026: belge oluşturuldu. Uygulama adı "Helal Check" → **"Halal Check"**. CI'a imzalı AAB eklendi.
 - 15.12.2026 (akşam): Datensicherheit kaydedildi (Console'da fazladan 'Andere App-Leistungsdaten' işaretli — belgedeki 4 türe ek), Kategorie + Kontakt girildi, en-US Store-Eintrag metni taslak.
 - 15.12.2026 (gece): Store-Eintrag üç dilde dolduruldu, görseller yüklendi, 30 ülke seçildi, AAB 15 (0.1.0) yüklendi, 13 değişiklik incelemeye gönderildi.
+- 25.12.2026: **16 (0.1.1) incelemeye gönderildi** (1 değişiklik, %100, 3 dilde not). "Şimdi güncelle" uyarısı eklendi: `apps/mobile/plugins/withAppUpdate.js`
+  (Play In-App Updates; ancak bundan sonraki sürümde görünür, telefonda denenmedi). Yeni izin yok, cihaz kaybı 0, uyarı yok. Konsol app ID `4972500466326339523`.
+  AAB 104 MB: Playwright `set_input_files` 50 MB sınırına takılır → CDP `DOM.setFileInputFiles` ile yerel yol verilir.
