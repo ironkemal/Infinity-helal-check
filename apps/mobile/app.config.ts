@@ -5,7 +5,7 @@ const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL ?? "https://helal-check-api.i
 const config: ExpoConfig = {
   name: "Halal Check",
   slug: "infinity-helal-check",
-  version: "0.1.0",
+  version: "0.1.1",
   scheme: "helalcheck",
   orientation: "portrait",
   userInterfaceStyle: "automatic",
@@ -23,6 +23,7 @@ const config: ExpoConfig = {
     supportsTablet: false,
   },
   plugins: [
+    "./plugins/withAppUpdate",
     [
       "expo-build-properties",
       {
